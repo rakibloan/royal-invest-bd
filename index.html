@@ -1,38 +1,47 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102d70">
 <title>Royal Invest BD</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5fb;color:#17233d;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#102d70,#1769ee);color:white;padding:25px 18px;text-align:center}
+header{background:linear-gradient(120deg,#102d70,#1769ee);color:white;padding:22px 15px;text-align:center}
 header h1{margin:0 0 7px;font-size:25px}
 header p{margin:0;font-size:13px}
-main{max-width:650px;margin:22px auto;padding:0 14px}
-.card{background:white;border-radius:15px;padding:20px;margin-bottom:16px;box-shadow:0 4px 18px #102d7012}
-h2{font-size:19px;margin:0 0 15px;color:#102d70}
-input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #d5deed;border-radius:9px;font-size:15px}
-textarea{min-height:85px;resize:vertical}
-button{border:0;border-radius:9px;padding:12px 15px;background:#1769ee;color:white;font-size:15px;font-weight:bold;margin:5px 3px 5px 0}
+main{max-width:720px;margin:18px auto;padding:0 12px}
+.card{background:white;border-radius:15px;padding:17px;margin-bottom:14px;box-shadow:0 4px 18px #102d7010}
+h2{font-size:19px;color:#102d70;margin:0 0 14px}
+h3{font-size:16px;margin:8px 0}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #d5deed;border-radius:9px;font-size:15px}
+textarea{min-height:75px}
+button{border:0;border-radius:9px;padding:11px 14px;background:#1769ee;color:white;font-size:14px;font-weight:bold;margin:4px 3px 4px 0}
 button.secondary{background:#e8efff;color:#174a9a}
 button.danger{background:#d9364f}
-button:disabled{opacity:.6}
-.small{font-size:13px;color:#66738b;line-height:1.6}
-.info{background:#eef4ff;padding:12px;border-radius:9px;margin:10px 0;overflow-wrap:anywhere}
-.item{border:1px solid #e1e7f0;padding:12px;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+button:disabled{opacity:.5}
 .hidden{display:none!important}
-#message{padding:10px;border-radius:8px;margin:10px 0;font-size:14px}
-.member-row{border-bottom:1px solid #e5eaf2;padding:10px 0;font-size:14px}
+.small{font-size:12px;color:#68758c;line-height:1.6}
+.info{background:#eef4ff;padding:12px;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+.notice{background:#fff5dc;color:#795400;padding:11px;border-radius:9px;font-size:13px;line-height:1.6}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;min-width:90px}
+.balance{background:linear-gradient(120deg,#102d70,#1769ee);color:white;padding:20px;border-radius:13px}
+.balance strong{font-size:28px;display:block;margin-top:8px}
+.item{border:1px solid #e1e7f0;padding:12px;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+.member-row{border-bottom:1px solid #e5eaf2;padding:10px 0;font-size:13px;overflow-wrap:anywhere}
+#wheel{width:min(280px,75vw);height:min(280px,75vw);border:8px solid #183c80;border-radius:50%;margin:12px auto;background:conic-gradient(#ffca45 0 45deg,#1769ee 45deg 90deg,#e84d68 90deg 135deg,#20a878 135deg 180deg,#ffca45 180deg 225deg,#1769ee 225deg 270deg,#e84d68 270deg 315deg,#20a878 315deg 360deg);display:flex;align-items:center;justify-content:center;transition:transform 3s cubic-bezier(.12,.7,.15,1)}
+#wheel span{background:white;color:#102d70;padding:14px;border-radius:50%;font-weight:bold}
+.result{font-size:22px;font-weight:bold;text-align:center;color:#1769ee;padding:12px}
+.game{border:1px solid #e1e7f0;border-radius:12px;padding:14px;margin:10px 0}
+#message{padding:11px;border-radius:9px;margin:10px 0;font-size:14px}
 </style>
 </head>
 <body>
 <header>
 <h1>Royal Invest BD</h1>
-<p>সদস্য ব্যবস্থাপনা ও তথ্য ড্যাশবোর্ড</p>
+<p>সদস্য ড্যাশবোর্ড ও বিনামূল্যের ডেমো গেম</p>
 </header>
 
 <main>
@@ -40,41 +49,113 @@ button:disabled{opacity:.6}
 
 <section id="authSection" class="card">
 <h2>অ্যাকাউন্ট তৈরি / লগইন</h2>
-<input id="name" placeholder="আপনার নাম (নতুন অ্যাকাউন্টের জন্য)">
+<input id="name" placeholder="আপনার নাম">
 <input id="email" type="email" placeholder="ইমেইল ঠিকানা">
 <input id="password" type="password" placeholder="পাসওয়ার্ড">
 <button id="registerBtn">নতুন অ্যাকাউন্ট খুলুন</button>
 <button id="loginBtn" class="secondary">লগইন করুন</button>
 <button id="resetBtn" class="secondary">পাসওয়ার্ড ভুলে গেছেন?</button>
-<p class="small">নিবন্ধনের জন্য বৈধ ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড ব্যবহার করুন।</p>
+<p class="small">পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।</p>
 </section>
 
 <section id="dashboard" class="hidden">
 <div class="card">
 <h2>সদস্য ড্যাশবোর্ড</h2>
-<div class="info">নাম: <strong id="memberName">—</strong></div>
-<div class="info">ইমেইল: <strong id="memberEmail">—</strong></div>
-<div class="info">সদস্য কোড: <strong id="memberCode">—</strong></div>
-<h2 style="margin-top:18px">আপনার রেফারেল লিংক</h2>
+<div class="info">নাম: <b id="memberName">—</b></div>
+<div class="info">ইমেইল: <b id="memberEmail">—</b></div>
+<div class="info">সদস্য কোড: <b id="memberCode">—</b></div>
+<h3>আপনার রেফারেল লিংক</h3>
 <div class="info" id="referralLink"></div>
 <button id="copyBtn">লিংক কপি করুন</button>
-<button id="logoutBtn" class="secondary">লগআউট</button>
+<div class="balance">
+ডেমো ব্যালেন্স
+<strong id="balance">৳১০,০০০</strong>
+<span class="small" style="color:white">শুধু পরীক্ষার জন্য, বাস্তব টাকা নয়</span>
+</div>
+</div>
+
+<div class="card">
+<div class="tabs">
+<button class="secondary" data-page="homePage">হোম</button>
+<button class="secondary" data-page="depositPage">Deposit</button>
+<button class="secondary" data-page="withdrawPage">Withdrawal</button>
+<button class="secondary" data-page="gamesPage">🎮 Games</button>
+<button class="secondary" data-page="historyPage">History</button>
+</div>
+
+<div id="homePage" class="subpage">
+<h2>স্বাগতম!</h2>
+<p>আপনার ডেমো অ্যাকাউন্ট থেকে গেম খেলুন এবং পরীক্ষামূলক লেনদেন দেখুন।</p>
+<div class="notice">এখানে কোনো বাস্তব টাকা জমা, উত্তোলন, বিনিয়োগ বা পুরস্কার দেওয়া হয় না। ডেমো ব্যালেন্স শুধু এই ব্রাউজারেই সংরক্ষিত থাকে।</div>
+</div>
+
+<div id="depositPage" class="subpage hidden">
+<h2>ডেমো Deposit</h2>
+<p class="small">এটি শুধু নমুনা ব্যালেন্স যোগ করার অনুশীলন। কোনো পেমেন্ট হবে না।</p>
+<input id="depositAmount" type="number" min="1" max="100000" placeholder="পরিমাণ লিখুন">
+<button id="depositBtn">ডেমো ব্যালেন্স যোগ করুন</button>
+</div>
+
+<div id="withdrawPage" class="subpage hidden">
+<h2>ডেমো Withdrawal</h2>
+<p class="small">এটি বাস্তব টাকা উত্তোলন নয়। আপনার ডেমো ব্যালেন্স থেকে নমুনা পরিমাণ বাদ যাবে।</p>
+<input id="withdrawAmount" type="number" min="1" placeholder="পরিমাণ লিখুন">
+<button id="withdrawBtn">ডেমো উত্তোলন</button>
+</div>
+
+<div id="gamesPage" class="subpage hidden">
+<h2>🎮 Lottery Games</h2>
+<div class="notice">তিনটি গেমই বিনামূল্যের ডেমো। কোনো টিকিট কেনা বা টাকা দিয়ে খেলার ব্যবস্থা নেই। ফলাফল দৈবচয়নে তৈরি হয়; কোনো বাস্তব পুরস্কার নেই।</div>
+
+<div class="game">
+<h3>১. 🎡 চাকা ঘুরিয়ে লটারি</h3>
+<div style="text-align:center;color:#d9364f;font-size:25px">▼</div>
+<div id="wheel"><span>SPIN</span></div>
+<button id="spinBtn" style="display:block;margin:10px auto">চাকা ঘোরান</button>
+<div id="wheelResult" class="result">ফলাফলের অপেক্ষায়</div>
+</div>
+
+<div class="game">
+<h3>২. 🎟️ টিকিট নম্বর লটারি</h3>
+<p class="small">একটি বিনামূল্যের ডেমো টিকিট নম্বর তৈরি করুন। এরপর দৈবচয়নে ফলাফল দেখুন।</p>
+<button id="ticketBtn">আমার টিকিট তৈরি করুন</button>
+<div id="ticketNumber" class="result">টিকিট নম্বর: —</div>
+<button id="ticketDrawBtn" class="secondary">ডেমো ড্র করুন</button>
+<div id="ticketResult" class="result"></div>
+</div>
+
+<div class="game">
+<h3>৩. 🎰 ডিজিটাল নম্বর ড্র</h3>
+<p class="small">তিন অঙ্কের একটি দৈবচয়ন নম্বর তৈরি হবে।</p>
+<button id="numberDrawBtn">নম্বর ড্র করুন</button>
+<div id="numberResult" class="result">000</div>
+</div>
+</div>
+
+<div id="historyPage" class="subpage hidden">
+<h2>ডেমো Transaction History</h2>
+<div id="historyList">এখনো কোনো ডেমো লেনদেন নেই।</div>
+<button id="clearHistoryBtn" class="secondary">ইতিহাস মুছুন</button>
+</div>
 </div>
 
 <div class="card">
 <h2>ঘোষণা</h2>
 <div id="announcementList">ঘোষণা লোড হচ্ছে...</div>
 </div>
+
+<div class="card">
+<button id="logoutBtn" class="secondary">লগআউট</button>
+</div>
 </section>
 
 <section id="adminSection" class="hidden">
 <div class="card">
 <h2>অ্যাডমিন ড্যাশবোর্ড</h2>
-<p>মোট নিবন্ধিত সদস্য: <strong id="memberCount">0</strong></p>
+<p>মোট নিবন্ধিত সদস্য: <b id="memberCount">0</b></p>
 <button id="refreshMembers" class="secondary">সদস্য তালিকা রিফ্রেশ</button>
 <div id="memberList"></div>
 </div>
-
 <div class="card">
 <h2>নতুন ঘোষণা প্রকাশ করুন</h2>
 <input id="announcementTitle" placeholder="ঘোষণার শিরোনাম">
@@ -85,264 +166,263 @@ button:disabled{opacity:.6}
 
 <div class="card small">
 <strong>গুরুত্বপূর্ণ ঘোষণা:</strong><br>
-Royal Invest BD একটি স্বাধীন সদস্য তথ্য ও ব্যবস্থাপনা প্ল্যাটফর্ম। এখানে কোনো বিনিয়োগ, আয়, কমিশন বা মুনাফা নিশ্চিত করা হয় না। এই ওয়েবসাইটে বাস্তব টাকা জমা বা উত্তোলনের সুবিধা নেই।
+Royal Invest BD একটি স্বাধীন সদস্য তথ্য ও ব্যবস্থাপনা প্ল্যাটফর্ম। এখানে কোনো বিনিয়োগ, আয়, কমিশন বা মুনাফা নিশ্চিত করা হয় না। Deposit, Withdrawal ও Lottery Games শুধুই ডেমো; বাস্তব অর্থ লেনদেন বা পুরস্কার নেই।
 </div>
-</section>
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyC203hF2Zo53VY1RKxI69xuFK52Fgsgx-M",
-  authDomain: "royal-invest-bd.firebaseapp.com",
-  projectId: "royal-invest-bd",
-  storageBucket: "royal-invest-bd.firebasestorage.app",
-  messagingSenderId: "638820779582",
-  appId: "1:638820779582:web:89ec75d1308178e780f36f",
-  measurementId: "G-15P53J2CMP"
+const firebaseConfig={
+ apiKey:"AIzaSyC203hF2Zo53VY1RKxI69xuFK52Fgsgx-M",
+ authDomain:"royal-invest-bd.firebaseapp.com",
+ projectId:"royal-invest-bd",
+ storageBucket:"royal-invest-bd.firebasestorage.app",
+ messagingSenderId:"638820779582",
+ appId:"1:638820779582:web:89ec75d1308178e780f36f",
+ measurementId:"G-15P53J2CMP"
 };
-
 firebase.initializeApp(firebaseConfig);
-const auth = firebase.auth();
-const db = firebase.firestore();
+const auth=firebase.auth();
+const db=firebase.firestore();
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let currentReferral=new URLSearchParams(location.search).get("ref")||"";
+let wheelRotation=0;
+let currentTicket="";
 
-const $ = id => document.getElementById(id);
-let currentUser = null;
-let currentReferral = new URLSearchParams(location.search).get("ref") || "";
-
-function showMessage(message, error=false){
-  $("message").textContent = message;
-  $("message").classList.remove("hidden");
-  $("message").style.background = error ? "#ffe9ec" : "#e7f7ed";
-  $("message").style.color = error ? "#a51e32" : "#17643b";
+function msg(text,error=false){
+ $("message").textContent=text;
+ $("message").classList.remove("hidden");
+ $("message").style.background=error?"#ffe9ec":"#e7f7ed";
+ $("message").style.color=error?"#a51e32":"#17643b";
 }
-function hideMessage(){ $("message").classList.add("hidden"); }
-
-function memberCode(uid){
-  return uid.replace(/[^a-z0-9]/gi,"").substring(0,8).toUpperCase();
+function hideMsg(){$("message").classList.add("hidden")}
+function money(n){return "৳"+Number(n).toLocaleString("en-US")}
+function storageKey(){return currentUser?"royal_demo_"+currentUser.uid:""}
+function getData(){
+ try{return JSON.parse(localStorage.getItem(storageKey()))||null}catch(e){return null}
 }
-
-async function saveMemberIfMissing(user, nameFromForm=""){
-  const ref = db.collection("members").doc(user.uid);
-  const snap = await ref.get();
-
-  if(!snap.exists){
-    const code = memberCode(user.uid);
-    const displayName = nameFromForm.trim() ||
-      user.displayName ||
-      (user.email ? user.email.split("@")[0] : "সদস্য");
-
-    const link = location.origin + location.pathname + "?ref=" + code;
-
-    await ref.set({
-      uid: user.uid,
-      email: user.email || "",
-      name: displayName,
-      memberCode: code,
-      referralCode: code,
-      referralLink: link,
-      referredBy: currentReferral,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-  }
-  return (await ref.get()).data();
+function saveData(data){localStorage.setItem(storageKey(),JSON.stringify(data))}
+function ensureData(){
+ let d=getData();
+ if(!d){d={balance:10000,history:[]};saveData(d)}
+ if(!Array.isArray(d.history))d.history=[];
+ return d;
 }
-
-$("registerBtn").onclick = async () => {
-  hideMessage();
-  const name = $("name").value.trim();
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if(!name || !email || !password){
-    showMessage("নাম, ইমেইল ও পাসওয়ার্ড লিখুন।", true);
-    return;
-  }
-  if(password.length < 6){
-    showMessage("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।", true);
-    return;
-  }
-
-  try{
-    const result = await auth.createUserWithEmailAndPassword(email,password);
-    await result.user.updateProfile({displayName:name});
-    await saveMemberIfMissing(result.user,name);
-    showMessage("অ্যাকাউন্ট তৈরি হয়েছে।");
-  }catch(error){
-    showMessage(error.message, true);
-  }
-};
-
-$("loginBtn").onclick = async () => {
-  hideMessage();
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  if(!email || !password){
-    showMessage("ইমেইল ও পাসওয়ার্ড লিখুন।", true);
-    return;
-  }
-  try{
-    await auth.signInWithEmailAndPassword(email,password);
-    showMessage("লগইন সফল হয়েছে।");
-  }catch(error){
-    showMessage(error.message, true);
-  }
-};
-
-$("resetBtn").onclick = async () => {
-  const email = $("email").value.trim();
-  if(!email){
-    showMessage("প্রথমে ইমেইল ঠিকানা লিখুন।", true);
-    return;
-  }
-  try{
-    await auth.sendPasswordResetEmail(email);
-    showMessage("পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে।");
-  }catch(error){
-    showMessage(error.message, true);
-  }
-};
-
-$("logoutBtn").onclick = () => auth.signOut();
-
-auth.onAuthStateChanged(async user => {
-  currentUser = user;
-  $("authSection").classList.toggle("hidden",!!user);
-  $("dashboard").classList.toggle("hidden",!user);
-  $("adminSection").classList.add("hidden");
-
-  if(!user) return;
-
-  try{
-    const member = await saveMemberIfMissing(user);
-    $("memberName").textContent = member.name || "—";
-    $("memberEmail").textContent = user.email || "—";
-    $("memberCode").textContent = member.memberCode || "—";
-    $("referralLink").textContent = member.referralLink ||
-      (location.origin + location.pathname + "?ref=" + member.memberCode);
-
-    await checkAdmin(user);
-    loadAnnouncements();
-  }catch(error){
-    showMessage("সদস্যের তথ্য লোড হয়নি: " + error.message,true);
-  }
+function updateBalance(){
+ const d=ensureData();
+ $("balance").textContent=money(d.balance);
+ renderHistory();
+}
+function addHistory(type,amount,note){
+ const d=ensureData();
+ d.history.unshift({type,amount,note,date:new Date().toLocaleString("bn-BD")});
+ d.history=d.history.slice(0,100);
+ saveData(d);
+ updateBalance();
+}
+function renderHistory(){
+ const d=ensureData(),list=$("historyList");
+ list.textContent="";
+ if(!d.history.length){list.textContent="এখনো কোনো ডেমো লেনদেন নেই।";return}
+ d.history.forEach(x=>{
+  const item=document.createElement("div");
+  item.className="item";
+  const strong=document.createElement("strong");
+  strong.textContent=x.type+" — "+money(x.amount);
+  const p=document.createElement("p");
+  p.textContent=(x.note||"")+" | "+(x.date||"");
+  item.append(strong,p);list.appendChild(item);
+ });
+}
+function switchPage(id){
+ document.querySelectorAll(".subpage").forEach(x=>x.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ if(id==="historyPage")renderHistory();
+}
+document.querySelectorAll("[data-page]").forEach(b=>{
+ b.onclick=()=>switchPage(b.dataset.page);
 });
 
-async function checkAdmin(user){
-  const adminDoc = await db.collection("admins").doc(user.uid).get();
-  if(adminDoc.exists && adminDoc.data().admin === true){
-    $("adminSection").classList.remove("hidden");
-    loadMembers();
-  }
+function memberCode(uid){
+ return uid.replace(/[^a-z0-9]/gi,"").substring(0,8).toUpperCase();
 }
+async function saveMemberIfMissing(user,name=""){
+ const ref=db.collection("members").doc(user.uid);
+ const snap=await ref.get();
+ if(!snap.exists){
+  const code=memberCode(user.uid);
+  const displayName=name.trim()||user.displayName||(user.email?user.email.split("@")[0]:"সদস্য");
+  const link=location.origin+location.pathname+"?ref="+code;
+  await ref.set({
+   uid:user.uid,email:user.email||"",name:displayName,
+   memberCode:code,referralCode:code,referralLink:link,
+   referredBy:currentReferral,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+ }
+ return (await ref.get()).data();
+}
+$("registerBtn").onclick=async()=>{
+ hideMsg();
+ const name=$("name").value.trim(),email=$("email").value.trim(),password=$("password").value;
+ if(!name||!email||!password){msg("নাম, ইমেইল ও পাসওয়ার্ড লিখুন।",true);return}
+ if(password.length<6){msg("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",true);return}
+ try{
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await result.user.updateProfile({displayName:name});
+  await saveMemberIfMissing(result.user,name);
+  msg("অ্যাকাউন্ট তৈরি হয়েছে।");
+ }catch(e){msg(e.message,true)}
+};
+$("loginBtn").onclick=async()=>{
+ hideMsg();
+ const email=$("email").value.trim(),password=$("password").value;
+ if(!email||!password){msg("ইমেইল ও পাসওয়ার্ড লিখুন।",true);return}
+ try{await auth.signInWithEmailAndPassword(email,password);msg("লগইন সফল হয়েছে।")}
+ catch(e){msg(e.message,true)}
+};
+$("resetBtn").onclick=async()=>{
+ const email=$("email").value.trim();
+ if(!email){msg("প্রথমে ইমেইল লিখুন।",true);return}
+ try{await auth.sendPasswordResetEmail(email);msg("পাসওয়ার্ড রিসেট ইমেইল পাঠানো হয়েছে।")}
+ catch(e){msg(e.message,true)}
+};
+$("logoutBtn").onclick=()=>auth.signOut();
 
-$("copyBtn").onclick = async () => {
-  const link = $("referralLink").textContent;
-  try{
-    await navigator.clipboard.writeText(link);
-    showMessage("রেফারেল লিংক কপি হয়েছে।");
-  }catch(error){
-    showMessage("লিংকটি নির্বাচন করে কপি করুন: " + link,true);
-  }
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ $("authSection").classList.toggle("hidden",!!user);
+ $("dashboard").classList.toggle("hidden",!user);
+ $("adminSection").classList.add("hidden");
+ if(!user)return;
+ try{
+  const m=await saveMemberIfMissing(user);
+  $("memberName").textContent=m.name||"—";
+  $("memberEmail").textContent=user.email||"—";
+  $("memberCode").textContent=m.memberCode||"—";
+  $("referralLink").textContent=m.referralLink||location.origin+location.pathname;
+  ensureData();updateBalance();
+  await checkAdmin(user);
+  loadAnnouncements();
+ }catch(e){msg("তথ্য লোড হয়নি: "+e.message,true)}
+});
+async function checkAdmin(user){
+ const doc=await db.collection("admins").doc(user.uid).get();
+ if(doc.exists&&doc.data().admin===true){
+  $("adminSection").classList.remove("hidden");
+  loadMembers();
+ }
+}
+$("copyBtn").onclick=async()=>{
+ try{await navigator.clipboard.writeText($("referralLink").textContent);msg("রেফারেল লিংক কপি হয়েছে।")}
+ catch(e){msg("লিংকটি নির্বাচন করে কপি করুন।",true)}
+};
+
+$("depositBtn").onclick=()=>{
+ const amount=Number($("depositAmount").value);
+ if(!Number.isFinite(amount)||amount<=0||amount>100000){msg("১ থেকে ১,০০,০০০-এর মধ্যে পরিমাণ লিখুন।",true);return}
+ const d=ensureData();d.balance+=amount;saveData(d);
+ addHistory("ডেমো Deposit",amount,"পরীক্ষামূলক ব্যালেন্স যোগ");
+ $("depositAmount").value="";msg("ডেমো ব্যালেন্স যোগ হয়েছে।");
+};
+$("withdrawBtn").onclick=()=>{
+ const amount=Number($("withdrawAmount").value);
+ const d=ensureData();
+ if(!Number.isFinite(amount)||amount<=0){msg("সঠিক পরিমাণ লিখুন।",true);return}
+ if(amount>d.balance){msg("আপনার ডেমো ব্যালেন্স যথেষ্ট নয়।",true);return}
+ d.balance-=amount;saveData(d);
+ addHistory("ডেমো Withdrawal",amount,"পরীক্ষামূলক ব্যালেন্স থেকে বাদ");
+ $("withdrawAmount").value="";msg("ডেমো উত্তোলন সম্পন্ন হয়েছে। বাস্তব টাকা পাঠানো হয়নি।");
+};
+
+const prizes=["আবার চেষ্টা করুন","ডেমো জয় ১০","ডেমো জয় ২০","শুভেচ্ছা","ডেমো জয় ৫০","আবার চেষ্টা করুন","ডেমো জয় ১০০","শুভেচ্ছা"];
+$("spinBtn").onclick=()=>{
+ $("spinBtn").disabled=true;
+ const result=prizes[Math.floor(Math.random()*prizes.length)];
+ wheelRotation+=1440+Math.floor(Math.random()*360);
+ $("wheel").style.transform="rotate("+wheelRotation+"deg)";
+ setTimeout(()=>{
+  $("wheelResult").textContent=result;
+  $("spinBtn").disabled=false;
+  addHistory("ডেমো চাকা",0,"ফলাফল: "+result);
+ },3100);
+};
+$("ticketBtn").onclick=()=>{
+ currentTicket=String(Math.floor(100000+Math.random()*900000));
+ $("ticketNumber").textContent="টিকিট নম্বর: "+currentTicket;
+ $("ticketResult").textContent="";
+};
+$("ticketDrawBtn").onclick=()=>{
+ if(!currentTicket){msg("আগে একটি ডেমো টিকিট তৈরি করুন।",true);return}
+ const winner=String(Math.floor(100000+Math.random()*900000));
+ const result=currentTicket===winner?"আপনার টিকিট মিলেছে! (ডেমো)":"ড্র নম্বর: "+winner+" — এইবার মেলেনি";
+ $("ticketResult").textContent=result;
+ addHistory("ডেমো টিকিট ড্র",0,result);
+};
+$("numberDrawBtn").onclick=()=>{
+ const n=String(Math.floor(Math.random()*1000)).padStart(3,"0");
+ $("numberResult").textContent=n;
+ addHistory("ডিজিটাল নম্বর ড্র",0,"ফলাফল: "+n);
+};
+$("clearHistoryBtn").onclick=()=>{
+ if(!confirm("আপনার ডেমো ইতিহাস মুছবেন?"))return;
+ const d=ensureData();d.history=[];saveData(d);renderHistory();msg("ইতিহাস মুছে ফেলা হয়েছে।");
 };
 
 async function loadMembers(){
-  try{
-    const snapshot = await db.collection("members").get();
-    $("memberCount").textContent = snapshot.size;
-    const list = $("memberList");
-    list.textContent = "";
-
-    if(snapshot.empty){
-      list.textContent = "এখনো কোনো সদস্যের তথ্য নেই।";
-      return;
-    }
-
-    snapshot.forEach(doc => {
-      const m = doc.data();
-      const row = document.createElement("div");
-      row.className = "member-row";
-      const name = document.createElement("strong");
-      name.textContent = m.name || "নাম নেই";
-      const details = document.createElement("div");
-      details.textContent = "ইমেইল: " + (m.email || "—") +
-        " | সদস্য কোড: " + (m.memberCode || "—");
-      row.append(name,details);
-      list.appendChild(row);
-    });
-  }catch(error){
-    showMessage("সদস্য তালিকা দেখা যাচ্ছে না: " + error.message,true);
-  }
+ try{
+  const snap=await db.collection("members").get();
+  $("memberCount").textContent=snap.size;
+  const list=$("memberList");list.textContent="";
+  if(snap.empty){list.textContent="এখনো কোনো সদস্য নেই।";return}
+  snap.forEach(doc=>{
+   const m=doc.data(),row=document.createElement("div");
+   row.className="member-row";
+   const b=document.createElement("b");b.textContent=m.name||"নাম নেই";
+   const p=document.createElement("div");p.textContent=(m.email||"")+" | কোড: "+(m.memberCode||"—");
+   row.append(b,p);list.appendChild(row);
+  });
+ }catch(e){msg("সদস্য তালিকা লোড হয়নি: "+e.message,true)}
 }
-$("refreshMembers").onclick = loadMembers;
-
-$("publishBtn").onclick = async () => {
-  const title = $("announcementTitle").value.trim();
-  const body = $("announcementBody").value.trim();
-  if(!title || !body){
-    showMessage("শিরোনাম ও ঘোষণার বিবরণ লিখুন।",true);
-    return;
-  }
-  try{
-    await db.collection("announcements").add({
-      title,
-      body,
-      createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
-    $("announcementTitle").value = "";
-    $("announcementBody").value = "";
-    showMessage("ঘোষণা প্রকাশ হয়েছে।");
-  }catch(error){
-    showMessage("ঘোষণা প্রকাশ করা যায়নি: " + error.message,true);
-  }
+$("refreshMembers").onclick=loadMembers;
+$("publishBtn").onclick=async()=>{
+ const title=$("announcementTitle").value.trim(),body=$("announcementBody").value.trim();
+ if(!title||!body){msg("শিরোনাম ও বিবরণ লিখুন।",true);return}
+ try{
+  await db.collection("announcements").add({
+   title,body,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  $("announcementTitle").value="";$("announcementBody").value="";
+  msg("ঘোষণা প্রকাশ হয়েছে।");
+ }catch(e){msg("ঘোষণা প্রকাশ হয়নি: "+e.message,true)}
 };
-
 function loadAnnouncements(){
-  db.collection("announcements")
-    .orderBy("createdAt","desc")
-    .onSnapshot(snapshot => {
-      const list = $("announcementList");
-      list.textContent = "";
-
-      if(snapshot.empty){
-        list.textContent = "এখনো কোনো ঘোষণা নেই।";
-        return;
-      }
-
-      snapshot.forEach(doc => {
-        const data = doc.data();
-        const item = document.createElement("div");
-        item.className = "item";
-
-        const heading = document.createElement("strong");
-        heading.textContent = data.title || "ঘোষণা";
-        const body = document.createElement("p");
-        body.textContent = data.body || "";
-        item.append(heading,body);
-
-        if($("adminSection").classList.contains("hidden") === false){
-          const del = document.createElement("button");
-          del.className = "danger";
-          del.textContent = "মুছুন";
-          del.onclick = async () => {
-            if(confirm("এই ঘোষণা মুছে ফেলবেন?")){
-              try{
-                await db.collection("announcements").doc(doc.id).delete();
-                showMessage("ঘোষণা মুছে ফেলা হয়েছে।");
-              }catch(error){
-                showMessage(error.message,true);
-              }
-            }
-          };
-          item.appendChild(del);
-        }
-        list.appendChild(item);
-      });
-    }, error => showMessage("ঘোষণা লোড হয়নি: " + error.message,true));
+ db.collection("announcements").orderBy("createdAt","desc").onSnapshot(snap=>{
+  const list=$("announcementList");list.textContent="";
+  if(snap.empty){list.textContent="এখনো কোনো ঘোষণা নেই।";return}
+  snap.forEach(doc=>{
+   const data=doc.data(),item=document.createElement("div");
+   item.className="item";
+   const title=document.createElement("b");title.textContent=data.title||"ঘোষণা";
+   const body=document.createElement("p");body.textContent=data.body||"";
+   item.append(title,body);
+   if(!$("adminSection").classList.contains("hidden")){
+    const del=document.createElement("button");del.className="danger";del.textContent="মুছুন";
+    del.onclick=async()=>{
+     if(confirm("ঘোষণাটি মুছবেন?")){
+      try{await db.collection("announcements").doc(doc.id).delete();msg("ঘোষণা মুছে ফেলা হয়েছে।")}
+      catch(e){msg(e.message,true)}
+     }
+    };
+    item.appendChild(del);
+   }
+   list.appendChild(item);
+  });
+ },e=>msg("ঘোষণা লোড হয়নি: "+e.message,true));
 }
 </script>
 </body>
-</html>
+  </html>
