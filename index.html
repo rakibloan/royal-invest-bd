@@ -3,67 +3,141 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Royal Invest BD</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5fb;color:#17233d;font-family:Arial,sans-serif}
-header{background:linear-gradient(120deg,#102d70,#1769ee);color:white;padding:22px 16px;text-align:center}
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;font-size:13px}
-main{max-width:850px;margin:18px auto;padding:0 12px}
-.card{background:white;padding:17px;border-radius:15px;margin-bottom:14px;box-shadow:0 3px 14px #182b5010}
-h2{font-size:19px;margin:0 0 14px;color:#173b7b}
-input,button,textarea{width:100%;padding:12px;margin:6px 0;border-radius:9px;border:1px solid #d5ddeb;font-size:15px}
-button{background:#1769ee;color:white;border:0;font-weight:bold;cursor:pointer}
+body{margin:0;background:#f1f5fc;color:#17233d;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#102d70,#1769ee);color:white;text-align:center;padding:22px 12px}
+header h1{margin:0}
+header p{font-size:13px}
+main{max-width:850px;margin:16px auto;padding:0 12px}
+.card{background:white;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 15px #102d7010}
+h2{font-size:19px;margin:0 0 13px;color:#173b7b}
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #d5deed;border-radius:9px;font-size:15px}
+button{border:0;border-radius:10px;padding:12px;background:#1769ee;color:white;font-size:14px;font-weight:bold;cursor:pointer}
 button.secondary{background:#eaf1ff;color:#17468f}
 button.danger{background:#c83a48}
-small,.muted{color:#69758b}
+button:disabled{opacity:.5}
 .hidden{display:none!important}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.game{border:1px solid #e0e7f3;border-radius:13px;padding:15px;text-align:center;background:#fbfcff}
-.logo{font-size:35px}
-.game button{margin-bottom:0}
-.tag{display:inline-block;background:#e8f1ff;color:#1551a9;padding:5px 9px;border-radius:20px;font-size:12px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row button{flex:1}
-.notice{background:#fff7df;padding:12px;border-radius:10px;color:#785400;font-size:13px}
-.result{font-size:25px;font-weight:bold;text-align:center;padding:15px;color:#1551a9}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.menu button{background:#f0f5ff;color:#17468f;padding:15px 5px;border:1px solid #e0e9f8}
+.menu .emoji{display:block;font-size:27px;margin-bottom:6px}
+.game{background:#fbfcff;border:1px solid #e0e7f3;border-radius:14px;padding:12px;text-align:center}
+.game .logo{font-size:35px;margin:3px}
+.game button{width:100%;margin-top:8px}
+.muted{color:#718096;font-size:13px}
+.notice{background:#fff7df;color:#795700;padding:12px;border-radius:10px;font-size:13px;line-height:1.5}
+.balance{background:linear-gradient(120deg,#102d70,#1769ee);color:white;border-radius:14px;padding:17px}
+.balance strong{font-size:27px;display:block;margin-top:7px}
+.result{background:#edf4ff;border-radius:12px;text-align:center;padding:18px;margin:12px 0;font-size:20px;font-weight:bold;color:#17468f;min-height:65px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.wheel{width:155px;height:155px;border-radius:50%;margin:15px auto;background:conic-gradient(#f44336 0 60deg,#ffc107 60deg 120deg,#2196f3 120deg 180deg,#4caf50 180deg 240deg,#9c27b0 240deg 300deg,#ff9800 300deg);border:7px solid #fff;box-shadow:0 0 0 3px #dce5f5;display:flex;align-items:center;justify-content:center;font-size:38px}
+.wheel.spin{animation:spin .9s ease-out}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
+.treasure{font-size:75px;text-align:center;padding:8px}
+@media(max-width:430px){.menu{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <header>
 <h1>👑 Royal Invest BD</h1>
-<p>সদস্য ড্যাশবোর্ড ও ফ্রি ডেমো গেম</p>
+<p>সদস্য ড্যাশবোর্ড • ফ্রি ডেমো গেম</p>
 </header>
 <main>
 
 <section id="auth">
 <div class="card">
-<h2>অ্যাকাউন্ট লগইন</h2>
+<h2>🔐 অ্যাকাউন্ট লগইন</h2>
 <input id="email" type="email" placeholder="আপনার ইমেইল">
 <input id="password" type="password" placeholder="পাসওয়ার্ড">
 <div class="row">
 <button onclick="login()">লগইন</button>
 <button class="secondary" onclick="register()">নতুন অ্যাকাউন্ট</button>
 </div>
-<button class="secondary" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</button>
+<button class="secondary" style="width:100%;margin-top:8px" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</button>
 <p id="authMsg" class="muted"></p>
 </div>
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="card">
-<h2>সদস্য ড্যাশবোর্ড</h2>
+<div class="balance">
+<div>🪙 আপনার ডেমো কয়েন ব্যালেন্স</div>
+<strong id="balance">১০,০০০</strong>
+<small>ভার্চুয়াল কয়েন • আসল টাকা নয়</small>
+</div>
+</div>
+
+<div class="card">
+<h2>📌 সদস্য মেনু</h2>
+<div class="menu">
+<button onclick="togglePanel('profilePanel')"><span class="emoji">👤</span>প্রোফাইল</button>
+<button onclick="togglePanel('depositPanel')"><span class="emoji">💰</span>ডিপোজিট</button>
+<button onclick="togglePanel('withdrawPanel')"><span class="emoji">🏧</span>উত্তোলন</button>
+</div>
+</div>
+
+<div id="profilePanel" class="card hidden">
+<h2>👤 সদস্য ড্যাশবোর্ড</h2>
 <p>স্বাগতম, <b id="memberName">সদস্য</b></p>
 <p>অ্যাকাউন্ট ইমেইল: <b id="memberEmail"></b></p>
 <p>সদস্য পরিচিতি কোড: <b id="memberCode"></b></p>
 <p class="muted">আপনার রেফারেল লিংক</p>
 <input id="refLink" readonly>
-<button class="secondary" onclick="copyReferral()">লিংক কপি করুন</button>
-<div class="notice">রেফারেল লিংক শেয়ার করে প্ল্যাটফর্ম সম্পর্কে জানাতে পারেন। কোনো কমিশন বা আয় নিশ্চিত নয়।</div>
-<button class="danger" onclick="logout()">লগআউট</button>
+<button class="secondary" style="width:100%" onclick="copyReferral()">লিংক কপি করুন</button>
+<p class="muted">রেফারেল লিংক শেয়ার করে প্ল্যাটফর্ম সম্পর্কে জানাতে পারেন। কোনো কমিশন বা আয় নিশ্চিত নয়।</p>
+</div>
+
+<div id="depositPanel" class="card hidden">
+<h2>💰 ডেমো ডিপোজিট</h2>
+<div class="notice">এটি শুধু ভার্চুয়াল কয়েন যোগ করার অনুশীলন। কোনো টাকা পাঠাবেন না। কোনো পেমেন্ট গ্রহণ করা হয় না।</div>
+<input id="depositAmount" type="number" min="1" placeholder="কত ডেমো কয়েন যোগ করবেন?">
+<button style="width:100%" onclick="demoDeposit()">ডেমো কয়েন যোগ করুন</button>
+<p id="depositMsg" class="muted"></p>
+</div>
+
+<div id="withdrawPanel" class="card hidden">
+<h2>🏧 ডেমো উত্তোলন</h2>
+<div class="notice">এটি শুধু ভার্চুয়াল কয়েন ব্যালেন্স থেকে কয়েন কমানোর অনুশীলন। কোনো আসল টাকা উত্তোলন হয় না।</div>
+<input id="withdrawAmount" type="number" min="1" placeholder="কত ডেমো কয়েন কমাবেন?">
+<button style="width:100%" onclick="demoWithdraw()">ডেমো উত্তোলন</button>
+<p id="withdrawMsg" class="muted"></p>
+</div>
+
+<div class="card">
+<h2>🎮 সব ডেমো গেম</h2>
+<p class="muted">প্রতিটি গেমে ভার্চুয়াল কয়েন ব্যবহার হবে। কোনো বাস্তব অর্থ বা পুরস্কার নেই।</p>
+<div class="grid" id="gamesGrid">
+<div class="game"><div class="logo">🔴🟢</div><b>Win Go</b><button onclick="openGame('wingo')">খেলুন</button></div>
+<div class="game"><div class="logo">🎲</div><b>K3</b><button onclick="openGame('k3')">খেলুন</button></div>
+<div class="game"><div class="logo">🔢</div><b>5D</b><button onclick="openGame('5d')">খেলুন</button></div>
+<div class="game"><div class="logo">⚡</div><b>TRX WIN</b><button onclick="openGame('trx')">খেলুন</button></div>
+<div class="game"><div class="logo">🏍️</div><b>MotoRace</b><button onclick="openGame('moto')">খেলুন</button></div>
+<div class="game"><div class="logo">🎡</div><b>Lucky Wheel</b><button onclick="openGame('wheel')">খেলুন</button></div>
+<div class="game"><div class="logo">🎁</div><b>Treasure Box</b><button onclick="openGame('treasure')">খেলুন</button></div>
+</div>
+</div>
+
+<div id="gamePanel" class="card hidden">
+<h2 id="gameTitle">ডেমো গেম</h2>
+<p id="gameDesc" class="muted"></p>
+<div id="wheel" class="wheel hidden">🎡</div>
+<div id="treasure" class="treasure hidden">🎁</div>
+<div class="result" id="gameResult">খেলার জন্য কয়েন নির্বাচন করুন</div>
+<label>ডেমো কয়েনের পরিমাণ</label>
+<input id="betAmount" type="number" min="10" step="10" value="100">
+<div class="row">
+<button class="secondary" onclick="setBet(50)">৫০</button>
+<button class="secondary" onclick="setBet(100)">১০০</button>
+<button class="secondary" onclick="setBet(500)">৫০০</button>
+</div>
+<button id="playButton" style="width:100%;margin-top:10px" onclick="playGame()">গেম খেলুন</button>
+<button class="secondary" style="width:100%;margin-top:8px" onclick="closeGame()">গেম বন্ধ করুন</button>
+<p id="gameMsg" class="muted"></p>
 </div>
 
 <div class="card">
@@ -72,55 +146,20 @@ small,.muted{color:#69758b}
 </div>
 
 <div class="card">
-<h2>🎮 ফ্রি ডেমো গেম</h2>
-<p class="muted">এগুলো বিনামূল্যের বিনোদনমূলক ডেমো। কোনো বাজি, টাকা বা পুরস্কার নেই।</p>
-<div class="grid">
-<div class="game"><div class="logo">🔴🟢</div><b>Win Go</b><button onclick="openGame('wingo')">খেলুন</button></div>
-<div class="game"><div class="logo">🎲</div><b>K3</b><button onclick="openGame('k3')">খেলুন</button></div>
-<div class="game"><div class="logo">🔢</div><b>5D</b><button onclick="openGame('5d')">খেলুন</button></div>
-<div class="game"><div class="logo">⚡</div><b>TRX WIN</b><button onclick="openGame('trx')">খেলুন</button></div>
-<div class="game"><div class="logo">🏍️</div><b>MotoRace</b><button onclick="openGame('moto')">খেলুন</button></div>
-</div>
-</div>
-
-<div id="gamePanel" class="card hidden">
-<h2 id="gameTitle">ডেমো গেম</h2>
-<p id="gameDesc" class="muted">এটি বিনামূল্যের ডেমো।</p>
-<div id="gameResult" class="result">শুরু করতে বাটনে চাপ দিন</div>
-<button onclick="playGame()">ডেমো চালু করুন</button>
-<button class="secondary" onclick="closeGame()">ফিরে যান</button>
-</div>
-
-<div class="card">
-<h2>ডেমো ডিপোজিট</h2>
-<div class="notice">এটি শুধু নমুনা ফর্ম। এখানে কোনো টাকা পাঠাবেন না। কোনো পেমেন্ট গ্রহণ বা যাচাই করা হয় না।</div>
-<p>প্রদর্শিত Rocket নম্বর: <b>01961746587</b></p>
-<input id="depositAmount" type="number" placeholder="পরিমাণ লিখুন">
-<input id="depositTxn" placeholder="ট্রানজেকশন আইডি (ডেমো)">
-<button onclick="demoDeposit()">ডেমো জমা অনুরোধ</button>
-<p id="depositMsg" class="muted"></p>
-</div>
-
-<div class="card">
-<h2>ডেমো উত্তোলন</h2>
-<div class="notice">এটি শুধু নমুনা ফর্ম। কোনো আসল টাকা উত্তোলন হয় না।</div>
-<input id="withdrawAmount" type="number" placeholder="ডেমো পরিমাণ">
-<button onclick="demoWithdraw()">ডেমো অনুরোধ</button>
-<p id="withdrawMsg" class="muted"></p>
+<button class="danger" style="width:100%" onclick="logout()">লগআউট</button>
 </div>
 </section>
 
 <section id="adminPanel" class="hidden">
 <div class="card">
 <h2>🛡️ অ্যাডমিন প্যানেল</h2>
-<p class="tag">অ্যাডমিন অ্যাক্সেস</p>
 <h3>সদস্য তালিকা</h3>
 <div id="membersList" class="muted">লোড হচ্ছে...</div>
 </div>
 <div class="card">
-<h2>নতুন ঘোষণা প্রকাশ</h2>
+<h2>📢 নতুন ঘোষণা</h2>
 <textarea id="announcementText" placeholder="ঘোষণার লেখা লিখুন"></textarea>
-<button onclick="publishAnnouncement()">প্রকাশ করুন</button>
+<button style="width:100%" onclick="publishAnnouncement()">প্রকাশ করুন</button>
 <p id="adminMsg" class="muted"></p>
 </div>
 </section>
@@ -140,7 +179,6 @@ const firebaseConfig={
  appId:"1:638820779582:web:89ec75d1308178e780f36f",
  measurementId:"G-15P53J2CMP"
 };
-
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
@@ -148,130 +186,187 @@ const ADMIN_UID="ZdrxxXpGnierkCUTuie7BfdZ2kj2";
 let currentUser=null;
 let currentGame="";
 
-function msg(id,text){document.getElementById(id).textContent=text}
-function show(id){document.getElementById(id).classList.remove("hidden")}
-function hide(id){document.getElementById(id).classList.add("hidden")}
+function el(id){return document.getElementById(id)}
+function show(id){el(id).classList.remove("hidden")}
+function hide(id){el(id).classList.add("hidden")}
+function togglePanel(id){el(id).classList.toggle("hidden")}
+
+function balanceKey(){return "royal_demo_coins_"+(currentUser?currentUser.uid:"guest")}
+function getBalance(){
+ let v=localStorage.getItem(balanceKey());
+ if(v===null){localStorage.setItem(balanceKey(),"10000");return 10000}
+ return Math.max(0,Number(v)||0);
+}
+function setBalance(v){
+ localStorage.setItem(balanceKey(),String(Math.max(0,Math.floor(v))));
+ updateBalance();
+}
+function updateBalance(){el("balance").textContent=getBalance().toLocaleString("en-US")}
 
 async function register(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- if(!email||password.length<6){msg("authMsg","ইমেইল দিন এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড লিখুন।");return}
+ const email=el("email").value.trim();
+ const password=el("password").value;
+ if(!email||password.length<6){el("authMsg").textContent="ইমেইল দিন এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড লিখুন।";return}
  try{
-  const result=await auth.createUserWithEmailAndPassword(email,password);
+  const r=await auth.createUserWithEmailAndPassword(email,password);
   const code=Math.random().toString(36).substring(2,10).toUpperCase();
-  await db.collection("members").doc(result.user.uid).set({
-   uid:result.user.uid,email:email,name:email.split("@")[0],
+  await db.collection("members").doc(r.user.uid).set({
+   uid:r.user.uid,email:email,name:email.split("@")[0],
    memberCode:code,createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-  msg("authMsg","অ্যাকাউন্ট তৈরি হয়েছে।");
- }catch(e){msg("authMsg",e.message)}
+ }catch(e){el("authMsg").textContent=e.message}
 }
-
 async function login(){
- const email=document.getElementById("email").value.trim();
- const password=document.getElementById("password").value;
- try{await auth.signInWithEmailAndPassword(email,password)}
- catch(e){msg("authMsg",e.message)}
+ try{await auth.signInWithEmailAndPassword(el("email").value.trim(),el("password").value)}
+ catch(e){el("authMsg").textContent=e.message}
 }
 async function resetPassword(){
- const email=document.getElementById("email").value.trim();
- if(!email){msg("authMsg","আগে ইমেইল লিখুন।");return}
- try{await auth.sendPasswordResetEmail(email);msg("authMsg","পাসওয়ার্ড রিসেট লিংক পাঠানো হয়েছে।")}
- catch(e){msg("authMsg",e.message)}
+ const email=el("email").value.trim();
+ if(!email){el("authMsg").textContent="আগে ইমেইল লিখুন।";return}
+ try{await auth.sendPasswordResetEmail(email);el("authMsg").textContent="রিসেট লিংক পাঠানো হয়েছে।"}
+ catch(e){el("authMsg").textContent=e.message}
 }
 function logout(){auth.signOut()}
 function copyReferral(){
- const input=document.getElementById("refLink");
+ const input=el("refLink");
  input.select();input.setSelectionRange(0,99999);
- navigator.clipboard.writeText(input.value).then(()=>alert("লিংক কপি হয়েছে"));
+ if(navigator.clipboard){navigator.clipboard.writeText(input.value).then(()=>alert("লিংক কপি হয়েছে")).catch(()=>alert("লিংকটি নির্বাচন করে কপি করুন"))}
+ else{alert("লিংকটি নির্বাচন করে কপি করুন")}
 }
 
 auth.onAuthStateChanged(async user=>{
  currentUser=user;
  if(!user){show("auth");hide("dashboard");hide("adminPanel");return}
  hide("auth");show("dashboard");
- document.getElementById("memberEmail").textContent=user.email||"";
+ updateBalance();
  try{
   const ref=db.collection("members").doc(user.uid);
   let snap=await ref.get();
   if(!snap.exists){
-   await ref.set({uid:user.uid,email:user.email||"",name:(user.email||"সদস্য").split("@")[0],memberCode:Math.random().toString(36).substring(2,10).toUpperCase(),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+   await ref.set({
+    uid:user.uid,email:user.email||"",
+    name:(user.email||"সদস্য").split("@")[0],
+    memberCode:Math.random().toString(36).substring(2,10).toUpperCase(),
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   });
    snap=await ref.get();
   }
-  const data=snap.data()||{};
-  document.getElementById("memberName").textContent=data.name||"সদস্য";
-  document.getElementById("memberCode").textContent=data.memberCode||"—";
-  document.getElementById("refLink").value=location.origin+location.pathname+"?ref="+(data.memberCode||"");
+  const d=snap.data()||{};
+  el("memberName").textContent=d.name||"সদস্য";
+  el("memberEmail").textContent=user.email||"";
+  el("memberCode").textContent=d.memberCode||"—";
+  el("refLink").value=location.origin+location.pathname+"?ref="+(d.memberCode||"");
   loadAnnouncements();
   if(user.uid===ADMIN_UID){show("adminPanel");loadMembers()}
-  else{hide("adminPanel")}
+  else hide("adminPanel");
  }catch(e){alert("ডেটা লোড হয়নি: "+e.message)}
 });
 
 function loadAnnouncements(){
  db.collection("announcements").orderBy("createdAt","desc").limit(20).onSnapshot(s=>{
-  const box=document.getElementById("announcements");box.innerHTML="";
+  const box=el("announcements");box.innerHTML="";
   if(s.empty){box.textContent="কোনো ঘোষণা নেই।";return}
   s.forEach(d=>{
    const p=document.createElement("p");p.textContent="📢 "+(d.data().text||"");
    box.appendChild(p);
   });
- },e=>msg("announcements",e.message));
+ },e=>el("announcements").textContent=e.message);
 }
 async function loadMembers(){
  try{
   const s=await db.collection("members").limit(100).get();
-  const box=document.getElementById("membersList");box.innerHTML="";
-  if(s.empty){box.textContent="এখনো কোনো সদস্য নেই।";return}
+  const box=el("membersList");box.innerHTML="";
+  if(s.empty){box.textContent="কোনো সদস্য নেই।";return}
   s.forEach(d=>{
-   const data=d.data();
    const p=document.createElement("p");
-   p.textContent=(data.name||"সদস্য")+" — "+(data.email||"");
+   p.textContent=(d.data().name||"সদস্য")+" — "+(d.data().email||"");
    box.appendChild(p);
   });
- }catch(e){msg("membersList",e.message)}
+ }catch(e){el("membersList").textContent=e.message}
 }
 async function publishAnnouncement(){
- const text=document.getElementById("announcementText").value.trim();
- if(!text){msg("adminMsg","ঘোষণা লিখুন।");return}
+ const text=el("announcementText").value.trim();
+ if(!text){el("adminMsg").textContent="ঘোষণা লিখুন।";return}
  try{
-  await db.collection("announcements").add({
-   text,createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  document.getElementById("announcementText").value="";
-  msg("adminMsg","ঘোষণা প্রকাশ হয়েছে।");
- }catch(e){msg("adminMsg",e.message)}
+  await db.collection("announcements").add({text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  el("announcementText").value="";
+  el("adminMsg").textContent="ঘোষণা প্রকাশ হয়েছে।";
+ }catch(e){el("adminMsg").textContent=e.message}
+}
+
+function demoDeposit(){
+ const n=Number(el("depositAmount").value);
+ if(!Number.isFinite(n)||n<=0||n>100000){el("depositMsg").textContent="১ থেকে ১,০০,০০০ কয়েনের মধ্যে লিখুন।";return}
+ setBalance(getBalance()+Math.floor(n));
+ el("depositMsg").textContent=n+" ভার্চুয়াল কয়েন যোগ হয়েছে। আসল টাকা জমা হয়নি।";
+ el("depositAmount").value="";
+}
+function demoWithdraw(){
+ const n=Math.floor(Number(el("withdrawAmount").value));
+ if(!Number.isFinite(n)||n<=0){el("withdrawMsg").textContent="সঠিক পরিমাণ লিখুন।";return}
+ if(n>getBalance()){el("withdrawMsg").textContent="আপনার ডেমো কয়েন যথেষ্ট নেই।";return}
+ setBalance(getBalance()-n);
+ el("withdrawMsg").textContent=n+" ভার্চুয়াল কয়েন কমানো হয়েছে। আসল টাকা তোলা হয়নি।";
+ el("withdrawAmount").value="";
 }
 
 const games={
- wingo:{title:"Win Go",desc:"রঙ ও সংখ্যা দেখার ফ্রি ডেমো",run:()=>["🔴 লাল","🟢 সবুজ","🟣 বেগুনি"][Math.floor(Math.random()*3)]+" — সংখ্যা "+Math.floor(Math.random()*10)},
- k3:{title:"K3",desc:"তিনটি ডেমো পাশা",run:()=>[1,2,3].map(()=>Math.floor(Math.random()*6)+1).join("  •  ")},
- "5d":{title:"5D",desc:"এলোমেলো পাঁচ অঙ্কের ডেমো নম্বর",run:()=>String(Math.floor(Math.random()*100000)).padStart(5,"0")},
- trx:{title:"TRX WIN",desc:"এলোমেলো ডেমো নম্বর",run:()=>String(Math.floor(Math.random()*10000)).padStart(4,"0")},
- moto:{title:"MotoRace",desc:"ডেমো মোটর রেস ফলাফল",run:()=>["🏍️ রাইডার ১","🏍️ রাইডার ২","🏍️ রাইডার ৩"][Math.floor(Math.random()*3)]+" এগিয়ে আছে!"}
+ wingo:{title:"Win Go",desc:"রঙ ও সংখ্যা অনুমান করার ডেমো",outcomes:["🔴 লাল","🟢 সবুজ","🟣 বেগুনি"],multipliers:[0,0,0.5,1,2]},
+ k3:{title:"K3",desc:"তিনটি ডেমো পাশার ফলাফল",outcomes:["ছোট সংখ্যা","বড় সংখ্যা","জোড় সংখ্যা","বিজোড় সংখ্যা"],multipliers:[0,0.5,1,2]},
+ "5d":{title:"5D",desc:"পাঁচ অঙ্কের ডেমো নম্বর",outcomes:["নম্বর মিলেছে","নম্বর মেলেনি","আংশিক মিল"],multipliers:[0,0,0.5,2]},
+ trx:{title:"TRX WIN",desc:"এলোমেলো নম্বরের ডেমো",outcomes:["জয়","চেষ্টা চালিয়ে যান","বোনাস ফলাফল"],multipliers:[0,0.5,1,2]},
+ moto:{title:"MotoRace",desc:"ডেমো মোটর রেস ফলাফল",outcomes:["🏍️ রাইডার ১","🏍️ রাইডার ২","🏍️ রাইডার ৩"],multipliers:[0,0,0.5,2]},
+ wheel:{title:"Lucky Wheel",desc:"চাকা ঘুরিয়ে ভার্চুয়াল কয়েনের ফলাফল দেখুন",outcomes:["০ কয়েন","অর্ধেক কয়েন","সমান কয়েন","দ্বিগুণ কয়েন","তিনগুণ কয়েন"],multipliers:[0,0.5,1,2,3]},
+ treasure:{title:"Treasure Box",desc:"বাক্স খুলে ভার্চুয়াল কয়েনের ফলাফল দেখুন",outcomes:["খালি বাক্স","ছোট পুরস্কার","মাঝারি পুরস্কার","বড় পুরস্কার"],multipliers:[0,0.5,1,2]}
 };
+
 function openGame(key){
  if(!games[key])return;
  currentGame=key;
- document.getElementById("gameTitle").textContent=games[key].title;
- document.getElementById("gameDesc").textContent=games[key].desc;
- document.getElementById("gameResult").textContent="শুরু করতে বাটনে চাপ দিন";
+ el("gameTitle").textContent=games[key].title;
+ el("gameDesc").textContent=games[key].desc;
+ el("gameResult").textContent="খেলার জন্য কয়েন নির্বাচন করুন";
+ el("gameMsg").textContent="";
+ hide("wheel");hide("treasure");
+ if(key==="wheel")show("wheel");
+ if(key==="treasure")show("treasure");
  show("gamePanel");
- document.getElementById("gamePanel").scrollIntoView({behavior:"smooth"});
-}
-function playGame(){
- if(!games[currentGame])return;
- document.getElementById("gameResult").textContent=games[currentGame].run();
+ el("gamePanel").scrollIntoView({behavior:"smooth"});
 }
 function closeGame(){hide("gamePanel")}
-function demoDeposit(){
- const amount=Number(document.getElementById("depositAmount").value);
- const txn=document.getElementById("depositTxn").value.trim();
- msg("depositMsg",amount>0&&txn?"ডেমো অনুরোধ দেখানো হয়েছে। কোনো টাকা জমা হয়নি।":"পরিমাণ ও ডেমো ট্রানজেকশন আইডি লিখুন।");
-}
-function demoWithdraw(){
- const amount=Number(document.getElementById("withdrawAmount").value);
- msg("withdrawMsg",amount>0?"ডেমো উত্তোলন অনুরোধ দেখানো হয়েছে। কোনো টাকা পাঠানো হয়নি।":"সঠিক পরিমাণ লিখুন।");
+function setBet(n){el("betAmount").value=n}
+
+function playGame(){
+ const bet=Math.floor(Number(el("betAmount").value));
+ if(!Number.isFinite(bet)||bet<10){el("gameMsg").textContent="কমপক্ষে ১০ কয়েন নির্বাচন করুন।";return}
+ const balance=getBalance();
+ if(bet>balance){el("gameMsg").textContent="আপনার ডেমো কয়েন যথেষ্ট নেই।";return}
+ const game=games[currentGame];
+ if(!game)return;
+ el("playButton").disabled=true;
+ el("gameMsg").textContent="ফলাফল তৈরি হচ্ছে...";
+ if(currentGame==="wheel"){
+  el("wheel").classList.remove("spin");
+  void el("wheel").offsetWidth;
+  el("wheel").classList.add("spin");
+ }
+ if(currentGame==="treasure")el("treasure").textContent="🎁";
+ setTimeout(()=>{
+  const i=Math.floor(Math.random()*game.multipliers.length);
+  const multiplier=game.multipliers[i];
+  const payout=Math.floor(bet*multiplier);
+  const newBalance=balance-bet+payout;
+  setBalance(newBalance);
+  if(currentGame==="treasure")el("treasure").textContent="🎉";
+  if(currentGame==="wheel")el("wheel").textContent="🎯";
+  el("gameResult").textContent=game.outcomes[i];
+  const net=payout-bet;
+  el("gameMsg").textContent=
+   "খেলার খরচ: "+bet+" | ফেরত: "+payout+
+   " | "+(net>=0?"লাভ: ":"ক্ষতি: ")+Math.abs(net)+
+   " ভার্চুয়াল কয়েন।";
+  el("playButton").disabled=false;
+ },currentGame==="wheel"?1000:450);
 }
 </script>
 </body>
