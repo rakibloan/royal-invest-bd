@@ -1,1 +1,194 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Invest BD</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071426;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(120deg,#102d70,#1769ee);text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#dbeafe}
+main{max-width:480px;margin:22px auto;padding:14px}
+.card{background:#10243d;border:1px solid #24456a;border-radius:17px;padding:20px;margin-bottom:16px}
+h2{margin:0 0 16px;color:#f5ca69}
+input{width:100%;padding:14px;margin:7px 0;background:#071426;border:1px solid #34516e;border-radius:9px;color:white;font-size:15px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:linear-gradient(90deg,#d5a83e,#ffe08a);font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer;color:#14233c}
+.secondary{background:#1769ee;color:white}
+.link{color:#8dbbff;cursor:pointer;text-align:center;margin-top:15px}
+.small{font-size:13px;color:#b8c9dc;line-height:1.6}
+.hidden{display:none}
+.stat{background:#0a1b30;padding:15px;border-radius:12px;margin:10px 0}
+.stat strong{display:block;color:#f5ca69;font-size:19px;margin-top:7px}
+#message{color:#ffd27a;text-align:center;margin:12px 0}
+footer{text-align:center;color:#8ca3bd;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>👑 Royal Invest BD</h1>
+<p>Smart Business • Member Portal</p>
+</header>
+
+<main>
+<div id="authArea">
+ <div class="card" id="registerBox">
+  <h2>নতুন অ্যাকাউন্ট খুলুন</h2>
+  <input id="name" placeholder="আপনার সম্পূর্ণ নাম">
+  <input id="email" type="email" placeholder="ইমেইল ঠিকানা">
+  <input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+  <input id="invite" placeholder="রেফারেল কোড (ঐচ্ছিক)">
+  <button onclick="register()">Create Account</button>
+  <div class="link" onclick="showLogin()">আগে অ্যাকাউন্ট আছে? Login করুন</div>
+ </div>
+
+ <div class="card hidden" id="loginBox">
+  <h2>সদস্য লগইন</h2>
+  <input id="loginEmail" type="email" placeholder="ইমেইল ঠিকানা">
+  <input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
+  <button onclick="login()">Login</button>
+  <div class="link" onclick="showRegister()">নতুন অ্যাকাউন্ট খুলুন</div>
+  <div class="link" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</div>
+ </div>
+ <div id="message"></div>
+</div>
+
+<div id="dashboard" class="hidden">
+ <div class="card">
+  <h2>সদস্য ড্যাশবোর্ড</h2>
+  <p>স্বাগতম, <strong id="memberName"></strong></p>
+  <div class="stat">অ্যাকাউন্ট ইমেইল<strong id="memberEmail"></strong></div>
+  <div class="stat">সদস্য পরিচিতি কোড<strong id="memberCode"></strong></div>
+ </div>
+
+ <div class="card">
+  <h2>আপনার রেফারেল লিংক</h2>
+  <p class="small">এই লিংক শেয়ার করে অন্যদের প্ল্যাটফর্ম সম্পর্কে জানাতে পারেন। কোনো কমিশন বা আয় নিশ্চিত নয়।</p>
+  <input id="refLink" readonly>
+  <button onclick="copyReferral()">লিংক কপি করুন</button>
+ </div>
+
+ <div class="card">
+  <h2>ব্যবসা ও বিনিয়োগ তথ্য</h2>
+  <p class="small">যেকোনো বিনিয়োগে ঝুঁকি থাকে। প্রকৃত ব্যবসায়িক কার্যক্রম, যাচাইকৃত তথ্য ও প্রয়োজনীয় অনুমোদন ছাড়া কোনো মুনাফার প্রতিশ্রুতি দেওয়া হয় না।</p>
+  <div class="stat">সদস্য অ্যাকাউন্ট<strong>সক্রিয়</strong></div>
+  <div class="stat">আর্থিক লেনদেন<strong>এখনো চালু নয়</strong></div>
+ </div>
+
+ <button class="secondary" onclick="logout()">Logout</button>
+</div>
+</main>
+
+<footer>
+Royal Invest BD<br>
+স্বতন্ত্র প্ল্যাটফর্ম। কোনো ব্যাংক বা আর্থিক প্রতিষ্ঠানের সরকারি ওয়েবসাইট নয়।
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyC203hF2Zo53VY1RKxI69xuFK52Fgsgx-M",
+ authDomain: "royal-invest-bd.firebaseapp.com",
+ projectId: "royal-invest-bd",
+ storageBucket: "royal-invest-bd.firebasestorage.app",
+ messagingSenderId: "638820779582",
+ appId: "1:638820779582:web:89ec75d1308178e780f36f",
+ measurementId: "G-15P53J2CMP"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+
+function msg(t){
+ document.getElementById("message").textContent=t;
+}
+function showLogin(){
+ document.getElementById("registerBox").classList.add("hidden");
+ document.getElementById("loginBox").classList.remove("hidden");
+ msg("");
+}
+function showRegister(){
+ document.getElementById("loginBox").classList.add("hidden");
+ document.getElementById("registerBox").classList.remove("hidden");
+ msg("");
+}
+
+async function register(){
+ const name=document.getElementById("name").value.trim();
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!name||!email||!password){
+  msg("সব তথ্য পূরণ করুন।");return;
+ }
+ if(password.length<6){
+  msg("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");return;
+ }
+ try{
+  const result=await auth.createUserWithEmailAndPassword(email,password);
+  await result.user.updateProfile({displayName:name});
+  msg("অ্যাকাউন্ট তৈরি হয়েছে!");
+ }catch(e){msg(errorText(e.code));}
+}
+
+async function login(){
+ const email=document.getElementById("loginEmail").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ try{
+  await auth.signInWithEmailAndPassword(email,password);
+ }catch(e){msg(errorText(e.code));}
+}
+
+async function resetPassword(){
+ const email=document.getElementById("loginEmail").value.trim();
+ if(!email){msg("আগে আপনার ইমেইল লিখুন।");return;}
+ try{
+  await auth.sendPasswordResetEmail(email);
+  msg("পাসওয়ার্ড রিসেটের ইমেইল পাঠানো হয়েছে।");
+ }catch(e){msg(errorText(e.code));}
+}
+
+function errorText(code){
+ const errors={
+ "auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে।",
+ "auth/invalid-email":"ইমেইল ঠিকানা সঠিক নয়।",
+ "auth/weak-password":"আরও শক্তিশালী পাসওয়ার্ড দিন।",
+ "auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড সঠিক নয়।",
+ "auth/network-request-failed":"ইন্টারনেট সংযোগ পরীক্ষা করুন।"
+ };
+ return errors[code]||"সমস্যা হয়েছে: "+code;
+}
+
+function logout(){auth.signOut();}
+
+function copyReferral(){
+ const field=document.getElementById("refLink");
+ field.select();
+ field.setSelectionRange(0,99999);
+ navigator.clipboard.writeText(field.value)
+ .then(()=>msg("রেফারেল লিংক কপি হয়েছে।"))
+ .catch(()=>msg("লিংকটি নির্বাচন করে কপি করুন।"));
+}
+
+auth.onAuthStateChanged(user=>{
+ const authArea=document.getElementById("authArea");
+ const dashboard=document.getElementById("dashboard");
+ if(user){
+  authArea.classList.add("hidden");
+  dashboard.classList.remove("hidden");
+  document.getElementById("memberName").textContent=user.displayName||"সদস্য";
+  document.getElementById("memberEmail").textContent=user.email||"";
+  const code=user.uid.slice(0,8).toUpperCase();
+  document.getElementById("memberCode").textContent=code;
+  const base=location.href.split("?")[0];
+  document.getElementById("refLink").value=base+"?ref="+code;
+ }else{
+  dashboard.classList.add("hidden");
+  authArea.classList.remove("hidden");
+ }
+});
+</script>
+</body>
+</html>
