@@ -9,8 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f1f5fc;color:#17233d;font-family:Arial,sans-serif}
 header{background:linear-gradient(120deg,#102d70,#1769ee);color:white;text-align:center;padding:22px 12px}
-header h1{margin:0}
-header p{font-size:13px}
+header h1{margin:0}header p{font-size:13px}
 main{max-width:850px;margin:16px auto;padding:0 12px}
 .card{background:white;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 15px #102d7010}
 h2{font-size:19px;margin:0 0 13px;color:#173b7b}
@@ -32,12 +31,15 @@ button:disabled{opacity:.5}
 .balance{background:linear-gradient(120deg,#102d70,#1769ee);color:white;border-radius:14px;padding:17px}
 .balance strong{font-size:27px;display:block;margin-top:7px}
 .result{background:#edf4ff;border-radius:12px;text-align:center;padding:18px;margin:12px 0;font-size:20px;font-weight:bold;color:#17468f;min-height:65px}
-.row{display:flex;gap:8px}
-.row>*{flex:1}
+.row{display:flex;gap:8px}.row>*{flex:1}
 .wheel{width:155px;height:155px;border-radius:50%;margin:15px auto;background:conic-gradient(#f44336 0 60deg,#ffc107 60deg 120deg,#2196f3 120deg 180deg,#4caf50 180deg 240deg,#9c27b0 240deg 300deg,#ff9800 300deg);border:7px solid #fff;box-shadow:0 0 0 3px #dce5f5;display:flex;align-items:center;justify-content:center;font-size:38px}
 .wheel.spin{animation:spin .9s ease-out}
 @keyframes spin{from{transform:rotate(0)}to{transform:rotate(1080deg)}}
 .treasure{font-size:75px;text-align:center;padding:8px}
+.request{border:1px solid #dce5f5;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.request button{margin:5px 3px}
+.rocket{background:#f4eaff;border:1px solid #e5d1fa;border-radius:12px;padding:14px;text-align:center;margin:12px 0}
+.rocket-logo{background:#8b2bbd;color:white;border-radius:50%;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:25px;font-weight:bold}
 @media(max-width:430px){.menu{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
@@ -63,7 +65,6 @@ button:disabled{opacity:.5}
 </section>
 
 <section id="dashboard" class="hidden">
-
 <div class="card">
 <div class="balance">
 <div>🪙 আপনার ডেমো কয়েন ব্যালেন্স</div>
@@ -93,11 +94,19 @@ button:disabled{opacity:.5}
 </div>
 
 <div id="depositPanel" class="card hidden">
-<h2>💰 ডেমো ডিপোজিট</h2>
-<div class="notice">এটি শুধু ভার্চুয়াল কয়েন যোগ করার অনুশীলন। কোনো টাকা পাঠাবেন না। কোনো পেমেন্ট গ্রহণ করা হয় না।</div>
-<input id="depositAmount" type="number" min="1" placeholder="কত ডেমো কয়েন যোগ করবেন?">
-<button style="width:100%" onclick="demoDeposit()">ডেমো কয়েন যোগ করুন</button>
+<h2>💰 ডেমো ডিপোজিট আবেদন</h2>
+<div class="notice">এটি ভার্চুয়াল কয়েনের ডেমো আবেদন। এখানে আসল টাকা পাঠাবেন না। কোনো বাস্তব Rocket পেমেন্ট গ্রহণ বা যাচাই করা হয় না।</div>
+<div class="rocket">
+<div class="rocket-logo">R</div>
+<h3 style="margin:8px 0;color:#70259c">Rocket Demo</h3>
+<b>শুধু ডেমো — পেমেন্ট নম্বর নয়</b>
+</div>
+<label>কত ডেমো কয়েন চান?</label>
+<input id="depositAmount" type="number" min="1" max="100000" placeholder="ডেমো কয়েনের পরিমাণ">
+<button style="width:100%" onclick="submitDeposit()">ডেমো আবেদন জমা দিন</button>
 <p id="depositMsg" class="muted"></p>
+<h3>আমার ডিপোজিট আবেদন</h3>
+<div id="myDeposits" class="muted">লোড হচ্ছে...</div>
 </div>
 
 <div id="withdrawPanel" class="card hidden">
@@ -144,7 +153,6 @@ button:disabled{opacity:.5}
 <h2>📢 ঘোষণা</h2>
 <div id="announcements" class="muted">কোনো ঘোষণা নেই।</div>
 </div>
-
 <div class="card">
 <button class="danger" style="width:100%" onclick="logout()">লগআউট</button>
 </div>
@@ -157,13 +165,17 @@ button:disabled{opacity:.5}
 <div id="membersList" class="muted">লোড হচ্ছে...</div>
 </div>
 <div class="card">
+<h2>💰 ডেমো ডিপোজিট আবেদন</h2>
+<p class="muted">আবেদন যাচাই করে Approve অথবা Reject করুন। Approve করলে সদস্যের ডেমো কয়েন যোগ হবে।</p>
+<div id="adminDeposits">লোড হচ্ছে...</div>
+</div>
+<div class="card">
 <h2>📢 নতুন ঘোষণা</h2>
 <textarea id="announcementText" placeholder="ঘোষণার লেখা লিখুন"></textarea>
 <button style="width:100%" onclick="publishAnnouncement()">প্রকাশ করুন</button>
 <p id="adminMsg" class="muted"></p>
 </div>
 </section>
-
 </main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -180,17 +192,14 @@ const firebaseConfig={
  measurementId:"G-15P53J2CMP"
 };
 firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
+const auth=firebase.auth(),db=firebase.firestore();
 const ADMIN_UID="ZdrxxXpGnierkCUTuie7BfdZ2kj2";
-let currentUser=null;
-let currentGame="";
+let currentUser=null,currentGame="",depositUnsub=null,adminDepositUnsub=null,announcementUnsub=null;
 
 function el(id){return document.getElementById(id)}
 function show(id){el(id).classList.remove("hidden")}
 function hide(id){el(id).classList.add("hidden")}
 function togglePanel(id){el(id).classList.toggle("hidden")}
-
 function balanceKey(){return "royal_demo_coins_"+(currentUser?currentUser.uid:"guest")}
 function getBalance(){
  let v=localStorage.getItem(balanceKey());
@@ -204,15 +213,14 @@ function setBalance(v){
 function updateBalance(){el("balance").textContent=getBalance().toLocaleString("en-US")}
 
 async function register(){
- const email=el("email").value.trim();
- const password=el("password").value;
+ const email=el("email").value.trim(),password=el("password").value;
  if(!email||password.length<6){el("authMsg").textContent="ইমেইল দিন এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড লিখুন।";return}
  try{
   const r=await auth.createUserWithEmailAndPassword(email,password);
   const code=Math.random().toString(36).substring(2,10).toUpperCase();
   await db.collection("members").doc(r.user.uid).set({
-   uid:r.user.uid,email:email,name:email.split("@")[0],
-   memberCode:code,createdAt:firebase.firestore.FieldValue.serverTimestamp()
+   uid:r.user.uid,email,name:email.split("@")[0],memberCode:code,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
  }catch(e){el("authMsg").textContent=e.message}
 }
@@ -228,27 +236,25 @@ async function resetPassword(){
 }
 function logout(){auth.signOut()}
 function copyReferral(){
- const input=el("refLink");
- input.select();input.setSelectionRange(0,99999);
+ const input=el("refLink");input.select();input.setSelectionRange(0,99999);
  if(navigator.clipboard){navigator.clipboard.writeText(input.value).then(()=>alert("লিংক কপি হয়েছে")).catch(()=>alert("লিংকটি নির্বাচন করে কপি করুন"))}
- else{alert("লিংকটি নির্বাচন করে কপি করুন")}
+ else alert("লিংকটি নির্বাচন করে কপি করুন");
 }
 
 auth.onAuthStateChanged(async user=>{
  currentUser=user;
+ if(depositUnsub){depositUnsub();depositUnsub=null}
+ if(adminDepositUnsub){adminDepositUnsub();adminDepositUnsub=null}
+ if(announcementUnsub){announcementUnsub();announcementUnsub=null}
  if(!user){show("auth");hide("dashboard");hide("adminPanel");return}
- hide("auth");show("dashboard");
- updateBalance();
+ hide("auth");show("dashboard");updateBalance();
  try{
   const ref=db.collection("members").doc(user.uid);
   let snap=await ref.get();
   if(!snap.exists){
-   await ref.set({
-    uid:user.uid,email:user.email||"",
-    name:(user.email||"সদস্য").split("@")[0],
+   await ref.set({uid:user.uid,email:user.email||"",name:(user.email||"সদস্য").split("@")[0],
     memberCode:Math.random().toString(36).substring(2,10).toUpperCase(),
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
+    createdAt:firebase.firestore.FieldValue.serverTimestamp()});
    snap=await ref.get();
   }
   const d=snap.data()||{};
@@ -256,51 +262,112 @@ auth.onAuthStateChanged(async user=>{
   el("memberEmail").textContent=user.email||"";
   el("memberCode").textContent=d.memberCode||"—";
   el("refLink").value=location.origin+location.pathname+"?ref="+(d.memberCode||"");
-  loadAnnouncements();
-  if(user.uid===ADMIN_UID){show("adminPanel");loadMembers()}
+  loadAnnouncements();watchMyDeposits();
+  if(user.uid===ADMIN_UID){show("adminPanel");loadMembers();watchAdminDeposits()}
   else hide("adminPanel");
  }catch(e){alert("ডেটা লোড হয়নি: "+e.message)}
 });
 
 function loadAnnouncements(){
- db.collection("announcements").orderBy("createdAt","desc").limit(20).onSnapshot(s=>{
+ announcementUnsub=db.collection("announcements").orderBy("createdAt","desc").limit(20).onSnapshot(s=>{
   const box=el("announcements");box.innerHTML="";
   if(s.empty){box.textContent="কোনো ঘোষণা নেই।";return}
-  s.forEach(d=>{
-   const p=document.createElement("p");p.textContent="📢 "+(d.data().text||"");
-   box.appendChild(p);
-  });
+  s.forEach(d=>{const p=document.createElement("p");p.textContent="📢 "+(d.data().text||"");box.appendChild(p)});
  },e=>el("announcements").textContent=e.message);
 }
+
 async function loadMembers(){
  try{
-  const s=await db.collection("members").limit(100).get();
-  const box=el("membersList");box.innerHTML="";
+  const s=await db.collection("members").limit(100).get(),box=el("membersList");
+  box.innerHTML="";
   if(s.empty){box.textContent="কোনো সদস্য নেই।";return}
-  s.forEach(d=>{
-   const p=document.createElement("p");
-   p.textContent=(d.data().name||"সদস্য")+" — "+(d.data().email||"");
-   box.appendChild(p);
-  });
+  s.forEach(d=>{const p=document.createElement("p");p.textContent=(d.data().name||"সদস্য")+" — "+(d.data().email||"");box.appendChild(p)});
  }catch(e){el("membersList").textContent=e.message}
 }
+
 async function publishAnnouncement(){
  const text=el("announcementText").value.trim();
  if(!text){el("adminMsg").textContent="ঘোষণা লিখুন।";return}
  try{
   await db.collection("announcements").add({text,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  el("announcementText").value="";
-  el("adminMsg").textContent="ঘোষণা প্রকাশ হয়েছে।";
+  el("announcementText").value="";el("adminMsg").textContent="ঘোষণা প্রকাশ হয়েছে।";
  }catch(e){el("adminMsg").textContent=e.message}
 }
 
-function demoDeposit(){
- const n=Number(el("depositAmount").value);
- if(!Number.isFinite(n)||n<=0||n>100000){el("depositMsg").textContent="১ থেকে ১,০০,০০০ কয়েনের মধ্যে লিখুন।";return}
- setBalance(getBalance()+Math.floor(n));
- el("depositMsg").textContent=n+" ভার্চুয়াল কয়েন যোগ হয়েছে। আসল টাকা জমা হয়নি।";
- el("depositAmount").value="";
+function statusText(status){
+ return status==="approved"?"অনুমোদিত":status==="rejected"?"বাতিল":"অপেক্ষমাণ";
 }
+
+async function submitDeposit(){
+ const amount=Math.floor(Number(el("depositAmount").value));
+ if(!currentUser){el("depositMsg").textContent="আগে লগইন করুন।";return}
+ if(!Number.isFinite(amount)||amount<1||amount>100000){
+  el("depositMsg").textContent="১ থেকে ১,০০,০০০ ডেমো কয়েন লিখুন।";return;
+ }
+ try{
+  const doc=await db.collection("depositRequests").add({
+   uid:currentUser.uid,email:currentUser.email||"",
+   amount:amount,status:"pending",
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  el("depositMsg").textContent="আবেদন জমা হয়েছে। আবেদন নম্বর: "+doc.id;
+  el("depositAmount").value="";
+ }catch(e){el("depositMsg").textContent="আবেদন জমা হয়নি: "+e.message}
+}
+
+function watchMyDeposits(){
+ depositUnsub=db.collection("depositRequests").where("uid","==",currentUser.uid).onSnapshot(async s=>{
+  const box=el("myDeposits");box.innerHTML="";
+  if(s.empty){box.textContent="এখনো কোনো আবেদন নেই।";return}
+  const creditedKey="royal_credited_requests_"+currentUser.uid;
+  let credited=JSON.parse(localStorage.getItem(creditedKey)||"[]");
+  let added=0;
+  s.forEach(doc=>{
+   const d=doc.data();
+   if(d.status==="approved"&&!credited.includes(doc.id)){
+    credited.push(doc.id);added+=Number(d.amount)||0;
+   }
+   const div=document.createElement("div");div.className="request";
+   const p=document.createElement("p");
+   p.textContent="আবেদন: "+doc.id+" | পরিমাণ: "+d.amount+" ডেমো কয়েন | অবস্থা: "+statusText(d.status);
+   div.appendChild(p);box.appendChild(div);
+  });
+  if(added>0){setBalance(getBalance()+added);localStorage.setItem(creditedKey,JSON.stringify(credited))}
+ },e=>el("myDeposits").textContent=e.message);
+}
+
+function watchAdminDeposits(){
+ adminDepositUnsub=db.collection("depositRequests").orderBy("createdAt","desc").limit(100).onSnapshot(s=>{
+  const box=el("adminDeposits");box.innerHTML="";
+  if(s.empty){box.textContent="কোনো আবেদন নেই।";return}
+  s.forEach(doc=>{
+   const d=doc.data(),div=document.createElement("div");div.className="request";
+   const p=document.createElement("p");
+   p.textContent="সদস্য: "+(d.email||d.uid)+" | পরিমাণ: "+d.amount+" ডেমো কয়েন | অবস্থা: "+statusText(d.status);
+   const small=document.createElement("p");small.className="muted";small.textContent="আবেদন নম্বর: "+doc.id;
+   div.appendChild(p);div.appendChild(small);
+   if(d.status==="pending"){
+    const yes=document.createElement("button");yes.textContent="Approve";yes.onclick=()=>reviewDeposit(doc.id,"approved");
+    const no=document.createElement("button");no.textContent="Reject";no.className="danger";no.onclick=()=>reviewDeposit(doc.id,"rejected");
+    div.appendChild(yes);div.appendChild(no);
+   }
+   box.appendChild(div);
+  });
+ },e=>el("adminDeposits").textContent=e.message);
+}
+
+async function reviewDeposit(id,status){
+ if(!currentUser||currentUser.uid!==ADMIN_UID){alert("শুধু Admin এই কাজ করতে পারবেন।");return}
+ if(!confirm(status==="approved"?"এই ডেমো আবেদন অনুমোদন করবেন?":"এই আবেদন বাতিল করবেন?"))return;
+ try{
+  const ref=db.collection("depositRequests").doc(id);
+  const snap=await ref.get();
+  if(!snap.exists||snap.data().status!=="pending"){alert("আবেদনটি আর অপেক্ষমাণ নেই।");return}
+  await ref.update({status:status,reviewedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  alert(status==="approved"?"আবেদন অনুমোদিত হয়েছে। সদস্য পরেরবার লগইন/রিফ্রেশ করলে ডেমো কয়েন যোগ হবে।":"আবেদন বাতিল হয়েছে।");
+ }catch(e){alert("আপডেট হয়নি: "+e.message)}
+}
+
 function demoWithdraw(){
  const n=Math.floor(Number(el("withdrawAmount").value));
  if(!Number.isFinite(n)||n<=0){el("withdrawMsg").textContent="সঠিক পরিমাণ লিখুন।";return}
@@ -319,52 +386,35 @@ const games={
  wheel:{title:"Lucky Wheel",desc:"চাকা ঘুরিয়ে ভার্চুয়াল কয়েনের ফলাফল দেখুন",outcomes:["০ কয়েন","অর্ধেক কয়েন","সমান কয়েন","দ্বিগুণ কয়েন","তিনগুণ কয়েন"],multipliers:[0,0.5,1,2,3]},
  treasure:{title:"Treasure Box",desc:"বাক্স খুলে ভার্চুয়াল কয়েনের ফলাফল দেখুন",outcomes:["খালি বাক্স","ছোট পুরস্কার","মাঝারি পুরস্কার","বড় পুরস্কার"],multipliers:[0,0.5,1,2]}
 };
-
 function openGame(key){
  if(!games[key])return;
- currentGame=key;
- el("gameTitle").textContent=games[key].title;
+ currentGame=key;el("gameTitle").textContent=games[key].title;
  el("gameDesc").textContent=games[key].desc;
  el("gameResult").textContent="খেলার জন্য কয়েন নির্বাচন করুন";
- el("gameMsg").textContent="";
- hide("wheel");hide("treasure");
- if(key==="wheel")show("wheel");
- if(key==="treasure")show("treasure");
- show("gamePanel");
- el("gamePanel").scrollIntoView({behavior:"smooth"});
+ el("gameMsg").textContent="";hide("wheel");hide("treasure");
+ if(key==="wheel")show("wheel");if(key==="treasure")show("treasure");
+ show("gamePanel");el("gamePanel").scrollIntoView({behavior:"smooth"});
 }
 function closeGame(){hide("gamePanel")}
 function setBet(n){el("betAmount").value=n}
-
 function playGame(){
  const bet=Math.floor(Number(el("betAmount").value));
  if(!Number.isFinite(bet)||bet<10){el("gameMsg").textContent="কমপক্ষে ১০ কয়েন নির্বাচন করুন।";return}
  const balance=getBalance();
  if(bet>balance){el("gameMsg").textContent="আপনার ডেমো কয়েন যথেষ্ট নেই।";return}
- const game=games[currentGame];
- if(!game)return;
- el("playButton").disabled=true;
- el("gameMsg").textContent="ফলাফল তৈরি হচ্ছে...";
- if(currentGame==="wheel"){
-  el("wheel").classList.remove("spin");
-  void el("wheel").offsetWidth;
-  el("wheel").classList.add("spin");
- }
+ const game=games[currentGame];if(!game)return;
+ el("playButton").disabled=true;el("gameMsg").textContent="ফলাফল তৈরি হচ্ছে...";
+ if(currentGame==="wheel"){el("wheel").classList.remove("spin");void el("wheel").offsetWidth;el("wheel").classList.add("spin")}
  if(currentGame==="treasure")el("treasure").textContent="🎁";
  setTimeout(()=>{
   const i=Math.floor(Math.random()*game.multipliers.length);
-  const multiplier=game.multipliers[i];
-  const payout=Math.floor(bet*multiplier);
-  const newBalance=balance-bet+payout;
-  setBalance(newBalance);
+  const payout=Math.floor(bet*game.multipliers[i]);
+  setBalance(balance-bet+payout);
   if(currentGame==="treasure")el("treasure").textContent="🎉";
   if(currentGame==="wheel")el("wheel").textContent="🎯";
   el("gameResult").textContent=game.outcomes[i];
   const net=payout-bet;
-  el("gameMsg").textContent=
-   "খেলার খরচ: "+bet+" | ফেরত: "+payout+
-   " | "+(net>=0?"লাভ: ":"ক্ষতি: ")+Math.abs(net)+
-   " ভার্চুয়াল কয়েন।";
+  el("gameMsg").textContent="খেলার খরচ: "+bet+" | ফেরত: "+payout+" | "+(net>=0?"লাভ: ":"ক্ষতি: ")+Math.abs(net)+" ভার্চুয়াল কয়েন।";
   el("playButton").disabled=false;
  },currentGame==="wheel"?1000:450);
 }
