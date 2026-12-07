@@ -125,16 +125,24 @@ const aviatorColors=["#55d6ff","#ffca55","#ff75b8","#9cff73"];
 function aviatorBuild(){
   const old=el("aviatorArea");if(old)old.remove();
   const area=document.createElement("div");area.id="aviatorArea";area.className="aviator-box";
-  area.innerHTML='<div class="notice">শুধু ভার্চুয়াল ডেমো কয়েন। কোনো আসল টাকা, জমা বা উত্তোলন নেই।</div><p style="margin:10px 0 4px">প্রতিটি বিমান আলাদা রাউন্ডে উড়বে এবং আলাদা মাল্টিপ্লায়ারে ক্র্যাশ করবে।</p><input id="aviatorBet" type="number" min="10" value="100" placeholder="প্রতি বিমানের ডেমো কয়েন" style="margin:10px 0"><div id="aviatorFlights" style="display:grid;gap:10px"></div><p class="muted" style="color:#c9e7ff">প্রতিটি বিমান আলাদাভাবে চালু ও ডেমো সংগ্রহ করুন। ক্র্যাশ পয়েন্ট প্রতি রাউন্ডে ৫x–১০০০x-এর মধ্যে র‍্যান্ডম।</p>';
+  area.innerHTML='<div class="notice">শুধু ভার্চুয়াল ডেমো কয়েন। কোনো আসল টাকা, জমা বা উত্তোলন নেই।</div><p style="margin:10px 0 4px">আগে চারটি বিমান বিনা বাজিতে উড়বে—ক্র্যাশের গুণ দেখে তারপর ডেমো কয়েন দিয়ে পরের ফ্লাইটে বাজি দিন।</p><input id="aviatorBet" type="number" min="10" value="100" placeholder="প্রতি বিমানের ডেমো কয়েন" style="margin:10px 0"><div id="aviatorFlights" style="display:grid;gap:10px"></div><p class="muted" style="color:#c9e7ff">প্রতিটি বিমানের ক্র্যাশ গুণ আলাদা। ক্র্যাশ পয়েন্ট ৫x–১০০০x-এর মধ্যে র‍্যান্ডম। সব কয়েন ভার্চুয়াল ডেমো কয়েন।</p>';
   el("gameDesc").after(area);
   const list=el("aviatorFlights");
   for(let i=1;i<=4;i++){
     const card=document.createElement("div");card.style.cssText="background:#06143d;border:1px solid "+aviatorColors[i-1]+";border-radius:12px;padding:10px;text-align:center";
-    card.innerHTML='<b style="color:'+aviatorColors[i-1]+'">বিমান '+i+'</b><div class="aviator-stage" style="height:112px;margin:8px 0"><div id="aviatorMult'+i+'" class="aviator-mult" style="font-size:28px">1.00x</div><div id="aviatorPlane'+i+'" class="aviator-plane">✈️</div></div><div id="aviatorState'+i+'" class="aviator-state">প্রস্তুত</div><div class="aviator-controls" style="margin-top:8px"><button id="aviatorStart'+i+'" type="button">✈️ উড়ান</button><button id="aviatorCash'+i+'" type="button" disabled>ডেমো সংগ্রহ</button></div>';
+    card.innerHTML='<b style="color:'+aviatorColors[i-1]+'">বিমান '+i+'</b><div class="aviator-stage" style="height:112px;margin:8px 0"><div id="aviatorMult'+i+'" class="aviator-mult" style="font-size:28px">1.00x</div><div id="aviatorPlane'+i+'" class="aviator-plane">✈️</div></div><div id="aviatorState'+i+'" class="aviator-state">ডেমো ফ্লাইট শুরু হচ্ছে…</div><div class="aviator-controls" style="margin-top:8px"><button id="aviatorStart'+i+'" type="button" disabled>⏳ অপেক্ষা করুন</button><button id="aviatorCash'+i+'" type="button" disabled>ডেমো সংগ্রহ</button></div>';
     list.appendChild(card);
     el("aviatorStart"+i).onclick=()=>aviatorStart(i);
     el("aviatorCash"+i).onclick=()=>aviatorCash(i);
   }
+  // Free preview flight starts automatically before any demo coins are wagered.
+  for(let i=1;i<=4;i++)aviatorPreview(i);
+}
+function aviatorPreview(id){
+  if(aviatorFlights[id])return;
+  aviatorFlights[id]={bet:0,mult:1,crash:5+Math.random()*995,started:Date.now(),preview:true};
+  el("aviatorState"+id).textContent="বিনা বাজিতে বিমান উড়ছে—ক্র্যাশ গুণ দেখুন";
+  if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
 }
 async function aviatorStart(id){
   if(aviatorFlights[id])return;
@@ -142,7 +150,7 @@ async function aviatorStart(id){
   if(!Number.isInteger(bet)||bet<10||bet>bal()){el("aviatorState"+id).textContent="কমপক্ষে ১০ কয়েন এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return}
   try{await saveBal(bal()-bet)}catch(e){el("aviatorState"+id).textContent=e.message;return}
   aviatorFlights[id]={bet,mult:1,crash:5+Math.random()*995,started:Date.now()};
-  el("aviatorStart"+id).disabled=true;el("aviatorCash"+id).disabled=false;
+  el("aviatorStart"+id).disabled=true;el("aviatorStart"+id).textContent="✈️ উড়ছে…";el("aviatorCash"+id).disabled=false;
   el("aviatorState"+id).textContent="বিমান উড়ছে…";
   if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
 }
@@ -167,9 +175,16 @@ function aviatorReset(id){
 function aviatorCrash(id){
   const f=aviatorFlights[id];if(!f)return;
   aviatorReset(id);
-  el("aviatorMult"+id).textContent="ক্র্যাশ!";
-  el("aviatorState"+id).innerHTML='<span class="aviator-crash">বিমান '+id+' ক্র্যাশ করেছে। '+f.bet+' ডেমো কয়েন খরচ হয়েছে।</span>';
+  const crashAt=f.crash.toFixed(2);
+  el("aviatorMult"+id).textContent=crashAt+"x";
   el("aviatorPlane"+id).style.left="82%";
+  if(f.preview){
+    el("aviatorState"+id).innerHTML='<span class="aviator-crash">প্রিভিউ ক্র্যাশ: '+crashAt+'x — এখন ডেমো বাজি দিতে পারবেন</span>';
+    el("aviatorStart"+id).textContent="🪙 ডেমো বাজি দিন";
+  }else{
+    el("aviatorState"+id).innerHTML='<span class="aviator-crash">ক্র্যাশ হয়েছে '+crashAt+'x-এ। '+f.bet+' ডেমো কয়েন খরচ হয়েছে।</span>';
+    el("aviatorStart"+id).textContent="🔄 আবার খেলুন";
+  }
 }
 async function aviatorCash(id){
   const f=aviatorFlights[id];if(!f)return;
