@@ -51,6 +51,10 @@ button.secondary{background:#e5efff;color:#17468f;box-shadow:none}button.danger{
 .aviator-state{font-weight:bold;color:#c9efff}.aviator-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aviator-controls button{margin:0}.aviator-crash{color:#ff9c9c}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:180px}.game .game-art{height:110px;font-size:68px}}
 @media(max-width:450px){.menu{grid-template-columns:repeat(3,1fr)}main{padding:0 9px}.card{padding:13px}.game{min-height:150px}.game .game-art{height:82px;font-size:52px}}
+
+.admin-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.admin-menu button{min-height:48px;font-weight:700}
+.admin-tab{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -87,9 +91,46 @@ button.secondary{background:#e5efff;color:#17468f;box-shadow:none}button.danger{
 <div class="card"><h2>📢 ঘোষণা</h2><div id="announcements" class="muted">কোনো ঘোষণা নেই।</div></div><div class="card"><button class="danger" style="width:100%" onclick="logout()">লগআউট</button></div>
 </section>
 <section id="adminPanel" class="hidden">
-<div class="card"><h2>🛡️ অ্যাডমিন প্যানেল</h2><p class="notice">এখানকার ব্যালেন্স ভার্চুয়াল ডেমো কয়েন। সদস্যের লগইন অ্যাকাউন্ট স্থায়ীভাবে মুছে ফেলা হয় না; নিষ্ক্রিয় করলে সাইটে ঢুকতে পারবে না।</p><h3>সদস্য খুঁজুন</h3><input id="memberSearch" placeholder="ইমেইল বা নাম দিয়ে খুঁজুন" oninput="filterMembers()"><div id="membersList">লোড হচ্ছে...</div></div>
-<div class="card"><h2>💰 ডেমো ডিপোজিট আবেদন</h2><div id="adminDeposits">লোড হচ্ছে...</div></div>
-<div class="card"><h2>📢 ঘোষণা পরিচালনা</h2><textarea id="announcementText" placeholder="নতুন ঘোষণা লিখুন"></textarea><button onclick="publishAnnouncement()">প্রকাশ করুন</button><p id="adminMsg" class="muted"></p><h3>প্রকাশিত ঘোষণা</h3><div id="adminAnnouncements"></div></div>
+<div class="card"><h2>🛡️ Royal Invest BD — Admin Dashboard</h2><p class="notice">এখানকার সব ব্যালেন্স ও গেমের হিসাব ভার্চুয়াল ডেমো কয়েন।</p>
+<div class="menu admin-menu">
+<button onclick="openAdminTab('adminOverview')">📊 ওভারভিউ</button>
+<button onclick="openAdminTab('adminMembers')">👥 সদস্য</button>
+<button onclick="openAdminTab('adminDepositsTab')">💰 ডেমো আবেদন</button>
+<button onclick="openAdminTab('adminAnnouncementsTab')">📢 ঘোষণা</button>
+<button onclick="openAdminTab('adminGameReports')">🎮 গেম রিপোর্ট</button>
+<button onclick="openAdminTab('adminToolsInfo')">⚙️ অন্যান্য টুল</button>
+</div></div>
+<div class="card admin-tab" id="adminOverview">
+<h3>📊 ড্যাশবোর্ড পরিসংখ্যান</h3>
+<div class="grid">
+<div class="request"><small>মোট সদস্য</small><h2 id="statMembers">—</h2></div>
+<div class="request"><small>সক্রিয় সদস্য</small><h2 id="statActive">—</h2></div>
+<div class="request"><small>নিষ্ক্রিয় সদস্য</small><h2 id="statDisabled">—</h2></div>
+<div class="request"><small>মোট ডেমো কয়েন</small><h2 id="statCoins">—</h2></div>
+<div class="request"><small>মোট গেম রেকর্ড</small><h2 id="statGames">—</h2></div>
+</div>
+<button class="secondary" onclick="loadAdminOverview()">রিফ্রেশ পরিসংখ্যান</button>
+</div>
+<div class="card admin-tab hidden" id="adminMembers">
+<h3>👥 সদস্য নিয়ন্ত্রণ</h3><input id="memberSearch" placeholder="ইমেইল বা নাম দিয়ে খুঁজুন" oninput="filterMembers()"><div id="membersList">লোড হচ্ছে...</div>
+</div>
+<div class="card admin-tab hidden" id="adminDepositsTab">
+<h3>💰 ডেমো আবেদন</h3><div id="adminDeposits">লোড হচ্ছে...</div>
+</div>
+<div class="card admin-tab hidden" id="adminAnnouncementsTab">
+<h3>📢 ঘোষণা পরিচালনা</h3><textarea id="announcementText" placeholder="নতুন ঘোষণা লিখুন"></textarea><button onclick="publishAnnouncement()">প্রকাশ করুন</button><p id="adminMsg" class="muted"></p><h3>প্রকাশিত ঘোষণা</h3><div id="adminAnnouncements"></div>
+</div>
+<div class="card admin-tab hidden" id="adminGameReports">
+<h3>🎮 গেমের রিপোর্ট</h3><p class="muted">সদস্যদের সাম্প্রতিক ডেমো গেমের রেকর্ড।</p><button class="secondary" onclick="loadAdminGameReports()">রিপোর্ট রিফ্রেশ</button><div id="adminGameHistory">লোড হচ্ছে...</div>
+</div>
+<div class="card admin-tab hidden" id="adminToolsInfo">
+<h3>⚙️ অন্যান্য অ্যাডমিন টুল</h3>
+<div class="request">🔔 নতুন সদস্য ও আবেদন পর্যবেক্ষণ — ড্যাশবোর্ড ও আবেদন তালিকায় দেখুন।</div>
+<div class="request">🏆 VIP ও দৈনিক পুরস্কার — সদস্যের প্রোফাইল ও ডেমো কার্যক্রমে দেখা যাবে।</div>
+<div class="request">🤝 রেফারেল রিপোর্ট — পরবর্তী ধাপে নিরাপদ রেফারেল যাচাইসহ যোগ করা হবে।</div>
+<div class="request">🧾 অ্যাডমিন কার্যক্রম লগ — আলাদা নিরাপদ রেকর্ড ব্যবস্থা প্রয়োজন।</div>
+<div class="request">🛠️ মেইনটেন্যান্স, ব্যানার ও অ্যাডমিন পারমিশন — অতিরিক্ত Firestore নিয়ম ও সেটআপ প্রয়োজন।</div>
+</div>
 </section>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -114,9 +155,12 @@ function copyInviteLink(){const v=el("inviteLink").value;if(navigator.clipboard&
 async function addGameHistory(game,spent,returned,outcome){try{await db.collection("gameHistory").add({uid:currentUser.uid,game,spent:Number(spent)||0,returned:Number(returned)||0,outcome:String(outcome||""),createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("members").doc(currentUser.uid).update({totalWagered:firebase.firestore.FieldValue.increment(Number(spent)||0)});memberData.totalWagered=Number(memberData.totalWagered||0)+(Number(spent)||0);updateVip();loadGameHistory()}catch(e){console.warn("History save failed",e.message)}}
 async function loadGameHistory(){try{const s=await db.collection("gameHistory").where("uid","==",currentUser.uid).limit(30).get();const b=el("gameHistory");b.innerHTML="";if(s.empty){b.textContent="এখনো কোনো গেম খেলা হয়নি।";return}const rows=s.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));rows.forEach(x=>{const p=document.createElement("p");p.className="request";const dt=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("bn-BD"):"";p.textContent=(x.game||"গেম")+" • খরচ "+(x.spent||0)+" • ফেরত "+(x.returned||0)+" • "+(x.outcome||"")+(dt?" • "+dt:"");b.appendChild(p)})}catch(e){el("gameHistory").textContent="ইতিহাস লোড হয়নি: "+e.message}}
 
-auth.onAuthStateChanged(async u=>{currentUser=u;if(depositUnsub){depositUnsub();depositUnsub=null}if(annUnsub){annUnsub();annUnsub=null}if(!u){toggleAuth();return}try{const ref=db.collection("members").doc(u.uid);let s=await ref.get();if(!s.exists){await ref.set({uid:u.uid,email:u.email||"",name:(u.email||"সদস্য").split("@")[0],memberCode:Math.random().toString(36).slice(2,10).toUpperCase(),demoBalance:10000,disabled:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});s=await ref.get()}memberData=s.data();if(memberData.disabled===true&&u.uid!==ADMIN_UID){alert("এই অ্যাকাউন্টটি অ্যাডমিন সাময়িকভাবে নিষ্ক্রিয় করেছেন।");await auth.signOut();return}hide("auth");show("dashboard");showBal();el("memberName").textContent=memberData.name||"সদস্য";el("memberEmail").textContent=u.email||"";el("memberCode").textContent=memberData.memberCode||"—";el("refLink").value=location.href.split("?")[0]+"?ref="+(memberData.memberCode||"");el("inviteLink").value=el("refLink").value;refreshDailyButton();updateVip();loadGameHistory();watchMyDeposits();watchAnnouncements();if(u.uid===ADMIN_UID){show("adminPanel");loadMembers();watchAdminDeposits();watchAdminAnnouncements()}else hide("adminPanel")}catch(e){alert("ডেটা লোড হয়নি: "+e.message)}});
+auth.onAuthStateChanged(async u=>{currentUser=u;if(depositUnsub){depositUnsub();depositUnsub=null}if(annUnsub){annUnsub();annUnsub=null}if(!u){toggleAuth();return}try{const ref=db.collection("members").doc(u.uid);let s=await ref.get();if(!s.exists){await ref.set({uid:u.uid,email:u.email||"",name:(u.email||"সদস্য").split("@")[0],memberCode:Math.random().toString(36).slice(2,10).toUpperCase(),demoBalance:10000,disabled:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});s=await ref.get()}memberData=s.data();if(memberData.disabled===true&&u.uid!==ADMIN_UID){alert("এই অ্যাকাউন্টটি অ্যাডমিন সাময়িকভাবে নিষ্ক্রিয় করেছেন।");await auth.signOut();return}hide("auth");show("dashboard");showBal();el("memberName").textContent=memberData.name||"সদস্য";el("memberEmail").textContent=u.email||"";el("memberCode").textContent=memberData.memberCode||"—";el("refLink").value=location.href.split("?")[0]+"?ref="+(memberData.memberCode||"");el("inviteLink").value=el("refLink").value;refreshDailyButton();updateVip();loadGameHistory();watchMyDeposits();watchAnnouncements();if(u.uid===ADMIN_UID){show("adminPanel");openAdminTab("adminOverview");loadMembers();watchAdminDeposits();watchAdminAnnouncements()}else hide("adminPanel")}catch(e){alert("ডেটা লোড হয়নি: "+e.message)}});
 function copyReferral(){el("refLink").select();document.execCommand("copy");alert("লিংক কপি হয়েছে")}
 function watchAnnouncements(){annUnsub=db.collection("announcements").orderBy("createdAt","desc").limit(30).onSnapshot(s=>{const b=el("announcements");b.innerHTML="";if(s.empty){b.textContent="কোনো ঘোষণা নেই";return}s.forEach(d=>{const p=document.createElement("p");p.textContent="📢 "+(d.data().text||"");b.appendChild(p)})},e=>el("announcements").textContent=e.message)}
+function openAdminTab(id){document.querySelectorAll(".admin-tab").forEach(x=>x.classList.add("hidden"));show(id);if(id==="adminOverview")loadAdminOverview();if(id==="adminGameReports")loadAdminGameReports();if(id==="adminMembers")loadMembers();if(id==="adminDepositsTab")watchAdminDeposits();if(id==="adminAnnouncementsTab")watchAdminAnnouncements()}
+async function loadAdminOverview(){try{const ms=await db.collection("members").limit(500).get();let active=0,disabled=0,coins=0;ms.forEach(d=>{const x=d.data();if(x.disabled)disabled++;else active++;coins+=Number(x.demoBalance||0)});el("statMembers").textContent=ms.size;el("statActive").textContent=active;el("statDisabled").textContent=disabled;el("statCoins").textContent=coins.toLocaleString();const gs=await db.collection("gameHistory").limit(500).get();el("statGames").textContent=gs.size}catch(e){["statMembers","statActive","statDisabled","statCoins","statGames"].forEach(id=>el(id).textContent="লোড হয়নি");console.warn(e)}}
+async function loadAdminGameReports(){const box=el("adminGameHistory");box.textContent="লোড হচ্ছে...";try{const snap=await db.collection("gameHistory").limit(100).get();box.innerHTML="";if(snap.empty){box.textContent="এখনো কোনো গেম রেকর্ড নেই।";return}const rows=snap.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));rows.forEach(x=>{const row=document.createElement("div");row.className="request";row.textContent=(x.game||"গেম")+" • UID: "+(x.uid||"—")+" • খরচ: "+(x.spent||0)+" • ফেরত: "+(x.returned||0)+" • ফলাফল: "+(x.outcome||"—");box.appendChild(row)})}catch(e){box.textContent="রিপোর্ট লোড হয়নি: "+e.message}}
 async function loadMembers(){try{const s=await db.collection("members").limit(200).get();allMembers=s.docs.map(d=>({id:d.id,...d.data()}));renderMembers()}catch(e){el("membersList").textContent=e.message}}
 function renderMembers(){const box=el("membersList");box.innerHTML="";if(!allMembers.length){box.textContent="কোনো সদস্য নেই";return}allMembers.forEach(m=>{if(m.uid===ADMIN_UID)return;const d=document.createElement("div");d.className="request";const p=document.createElement("p");p.textContent=(m.name||"সদস্য")+" • "+(m.email||m.uid)+" • "+(m.disabled?"নিষ্ক্রিয়":"সক্রিয়")+" • ব্যালেন্স: "+Number(m.demoBalance??10000).toLocaleString()+" কয়েন";d.appendChild(p);const inp=document.createElement("input");inp.type="number";inp.min="0";inp.placeholder="নতুন মোট ডেমো কয়েন ব্যালেন্স";inp.id="bal_"+m.id;d.appendChild(inp);const actions=document.createElement("div");actions.className="member-actions";const set=document.createElement("button");set.textContent="ব্যালেন্স সেট";set.onclick=()=>adminSetBalance(m.id);const add=document.createElement("button");add.textContent="+ কয়েন";add.onclick=()=>adminAdjust(m.id,1);const sub=document.createElement("button");sub.textContent="− কয়েন";sub.className="secondary";sub.onclick=()=>adminAdjust(m.id,-1);const block=document.createElement("button");block.textContent=m.disabled?"সক্রিয় করুন":"নিষ্ক্রিয় করুন";block.className=m.disabled?"secondary":"danger";block.onclick=()=>toggleMember(m.id,!m.disabled);actions.append(set,add,sub,block);d.appendChild(actions);box.appendChild(d)})}
 function filterMembers(){const q=el("memberSearch").value.toLowerCase();const old=allMembers;allMembers=old.filter(m=>(m.email||"").toLowerCase().includes(q)||(m.name||"").toLowerCase().includes(q));renderMembers();allMembers=old}
