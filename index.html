@@ -36,6 +36,7 @@ button.secondary{background:#e5efff;color:#17468f;box-shadow:none}button.danger{
 .result{background:#edf4ff;border-radius:12px;text-align:center;padding:18px;margin:12px 0;font-size:20px;font-weight:bold;color:#17468f;min-height:60px}
 .rocket{background:#f4eaff;border:1px solid #e5d1fa;border-radius:12px;padding:14px;text-align:center;margin:12px 0}
 .rocket-logo{background:#8b2bbd;color:white;border-radius:50%;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:25px}
+.pay-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.pay-methods button{margin:0;padding:13px 5px;background:#edf3ff;color:#183c83;border:2px solid #d7e4fa;box-shadow:none}.pay-methods button.selected{border-color:#075be8;background:#dceaff;outline:2px solid #075be833}.pay-display{background:#f4f7ff;border:1px solid #d8e4f7;border-radius:13px;padding:15px;text-align:center;margin:10px 0}.pay-display strong{font-size:22px;letter-spacing:1px;display:block;margin-top:7px;color:#102d70}
 .wheel{width:150px;height:150px;border-radius:50%;margin:15px auto;background:conic-gradient(#f44336 0 60deg,#ffc107 60deg 120deg,#2196f3 120deg 180deg,#4caf50 180deg 240deg,#9c27b0 240deg 300deg,#ff9800 300deg);border:7px solid white;display:flex;align-items:center;justify-content:center;font-size:35px}
 .member-actions{display:flex;flex-wrap:wrap;gap:5px}.member-actions button{font-size:12px}
 .k3-box{background:#f6f9ff;border:1px solid #dce7fb;border-radius:14px;padding:13px;margin:12px 0}
@@ -43,12 +44,13 @@ button.secondary{background:#e5efff;color:#17468f;box-shadow:none}button.danger{
 .k3-dice{display:flex;justify-content:center;gap:10px;font-size:42px;margin:12px}
 .k3-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.k3-options button{margin:0}.k3-options button.selected{outline:3px solid #ffbd35;background:#102d70;color:white}
 .k3-history{font-size:13px;border-top:1px solid #e0e7f3;padding:8px 0}
-.aviator-box{background:linear-gradient(180deg,#071b68,#082e8c 65%,#071b68);border:1px solid #43cfff;border-radius:16px;padding:14px;color:white;margin:12px 0;text-align:center;overflow:hidden}
-.aviator-stage{height:190px;position:relative;border-radius:12px;background:radial-gradient(ellipse at bottom,#174b9e,#06123d 72%);overflow:hidden;margin:12px 0;border:1px solid #387de8}
-.aviator-stage:after{content:"";position:absolute;left:0;right:0;bottom:25px;border-top:2px dashed #62caff;transform:rotate(-13deg);transform-origin:left}
-.aviator-plane{position:absolute;left:8%;bottom:24px;font-size:42px;filter:drop-shadow(0 4px 6px #0009);z-index:2;transition:left .1s linear,bottom .1s linear}
-.aviator-mult{font-size:42px;font-weight:900;color:#ffe34d;text-shadow:0 2px 8px #000;position:absolute;inset:18px 0 auto;z-index:3}
-.aviator-state{font-weight:bold;color:#c9efff}.aviator-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aviator-controls button{margin:0}.aviator-crash{color:#ff9c9c}
+.aviator-box{background:#101014;border:1px solid #38383f;border-radius:18px;padding:14px;color:white;margin:12px 0;text-align:center;overflow:hidden}
+.aviator-stage{height:280px;position:relative;border-radius:14px;background:radial-gradient(ellipse at 75% 20%,#54202a 0,transparent 45%),linear-gradient(145deg,#241116,#09090e 70%);overflow:hidden;margin:12px 0;border:1px solid #62303a}
+.aviator-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:35px 35px}
+.aviator-stage:after{content:"";position:absolute;width:130%;height:220%;left:5%;top:60%;border-top:3px solid #ff354d;border-radius:50% 0 0 0;transform:rotate(-18deg);box-shadow:0 -5px 18px #ff304d55}
+.aviator-plane{position:absolute;left:8%;bottom:25px;font-size:54px;color:#ff304d;text-shadow:0 0 15px #ff304d,0 4px 8px #000;z-index:3;transition:left .1s linear,bottom .1s linear}
+.aviator-mult{font-size:48px;font-weight:900;color:#fff;text-shadow:0 0 15px #ff304d;position:absolute;inset:35px 0 auto;z-index:3}
+.aviator-state{font-weight:bold;color:#f5dce0;margin:10px 0}.aviator-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aviator-controls button{margin:0;min-height:46px}.aviator-crash{color:#ff6478}
 @media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:180px}.game .game-art{height:110px;font-size:68px}}
 @media(max-width:450px){.menu{grid-template-columns:repeat(3,1fr)}main{padding:0 9px}.card{padding:13px}.game{min-height:150px}.game .game-art{height:82px;font-size:52px}}
 
@@ -84,7 +86,7 @@ button.secondary{background:#e5efff;color:#17468f;box-shadow:none}button.danger{
 </div></div>
 <div class="card"><h2>📌 সদস্য মেনু</h2><div class="menu"><button onclick="togglePanel('profilePanel')"><span class="emoji">👤</span>প্রোফাইল</button><button onclick="togglePanel('depositPanel')"><span class="emoji">💰</span>ডিপোজিট</button><button onclick="togglePanel('withdrawPanel')"><span class="emoji">🏧</span>উত্তোলন</button><button onclick="openNewFeatures()"><span class="emoji">🎁</span>পুরস্কার ও VIP</button></div></div>
 <div id="profilePanel" class="card hidden"><h2>👤 সদস্য ড্যাশবোর্ড</h2><p>স্বাগতম, <b id="memberName"></b></p><p>ইমেইল: <b id="memberEmail"></b></p><p>সদস্য কোড: <b id="memberCode"></b></p><p class="muted">রেফারেল লিংক</p><input id="refLink" readonly><button class="secondary" onclick="copyReferral()">লিংক কপি করুন</button></div>
-<div id="depositPanel" class="card hidden"><h2>💰 ডেমো ডিপোজিট আবেদন</h2><div class="notice">শুধু ডেমো আবেদন। কোনো আসল টাকা পাঠাবেন না। বাস্তব Rocket পেমেন্ট গ্রহণ বা যাচাই হয় না।</div><div class="rocket"><div class="rocket-logo">R</div><h3>Rocket Demo</h3><b>নমুনা নম্বর:01880890459</b></div><input id="depositAmount" type="number" min="1" max="100000" placeholder="ডেমো কয়েনের পরিমাণ"><input id="demoTransactionId" maxlength="40" placeholder="নমুনা Transaction ID"><button style="width:100%" onclick="submitDeposit()">ডেমো আবেদন জমা দিন</button><p id="depositMsg" class="muted"></p><h3>আমার আবেদন</h3><div id="myDeposits"></div></div>
+<div id="depositPanel" class="card hidden"><h2>💰 ডেমো ডিপোজিট আবেদন</h2><div class="notice">এটি শুধু ভার্চুয়াল ডেমো। কোনো বাস্তব টাকা পাঠাবেন না। নিচের নম্বরগুলো কেবল নমুনা প্রদর্শনের জন্য; এই ওয়েবসাইটে কোনো বাস্তব পেমেন্ট গ্রহণ বা যাচাই হয় না।</div><h3>পেমেন্ট অপশন নির্বাচন করুন</h3><div class="pay-methods"><button type="button" id="methodRocket" class="selected" onclick="selectDepositMethod('Rocket')">🚀 Rocket</button><button type="button" id="methodNagad" onclick="selectDepositMethod('Nagad')">🟠 নগদ</button><button type="button" id="methodBkash" onclick="selectDepositMethod('bKash')">🩷 বিকাশ</button></div><div class="pay-display"><div id="payMethodTitle">🚀 Rocket Demo</div><strong id="payMethodNumber">01880890459</strong><button type="button" class="secondary" onclick="copyPaymentNumber()">নম্বর কপি করুন</button><p id="payCopyMsg" class="muted"></p></div><input id="depositAmount" type="number" min="1" max="100000" placeholder="ডেমো কয়েনের পরিমাণ"><input id="demoTransactionId" maxlength="40" placeholder="নমুনা Transaction ID"><button style="width:100%" onclick="submitDeposit()">ডেমো আবেদন জমা দিন</button><p id="depositMsg" class="muted"></p><h3>আমার আবেদন</h3><div id="myDeposits"></div></div>
 <div id="withdrawPanel" class="card hidden"><h2>🏧 ডেমো উত্তোলন</h2><div class="notice">এটি শুধু ভার্চুয়াল কয়েন কমানোর অনুশীলন। আসল টাকা উত্তোলন হয় না।</div><input id="withdrawAmount" type="number" min="1" placeholder="কত ডেমো কয়েন কমাবেন?"><button onclick="demoWithdraw()">ডেমো উত্তোলন</button><p id="withdrawMsg" class="muted"></p></div>
 <div class="card"><h2>🎮 আমাদের সব গেম</h2><p class="muted">গেমের ছবিতে চাপ দিয়ে খেলুন • শুধু ভার্চুয়াল কয়েন</p><div class="grid" id="gamesGrid"></div></div>
 <div id="gamePanel" class="card hidden"><h2 id="gameTitle"></h2><p id="gameDesc" class="muted"></p><div id="wheel" class="wheel hidden">🎡</div><div class="result" id="gameResult">খেলার জন্য কয়েন নির্বাচন করুন</div><input id="betAmount" type="number" min="10" value="100"><div class="row"><button class="secondary" onclick="setBet(50)">৫০</button><button class="secondary" onclick="setBet(100)">১০০</button><button class="secondary" onclick="setBet(500)">৫০০</button></div><button id="playButton" style="width:100%" onclick="playGame()">গেম খেলুন</button><button class="secondary" style="width:100%" onclick="closeGamePanel()">বন্ধ করুন</button><p id="gameMsg" class="muted"></p></div>
@@ -139,6 +141,10 @@ const firebaseConfig={apiKey:"AIzaSyC203hF2Zo53VY1RKxI69xuFK52Fgsgx-M",authDomai
 firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();const ADMIN_UID="ZdrxxXpGnierkCUTuie7BfdZ2kj2";
 let currentUser=null,memberData=null,allMembers=[],currentGame="",depositUnsub=null,annUnsub=null;
 const el=id=>document.getElementById(id),show=id=>el(id).classList.remove("hidden"),hide=id=>el(id).classList.add("hidden"),togglePanel=id=>el(id).classList.toggle("hidden");
+let selectedDepositMethod="Rocket";
+const demoPaymentNumbers={Rocket:"01880890459",Nagad:"01712-369545",bKash:"01712-369545"};
+function selectDepositMethod(method){selectedDepositMethod=method;const names={Rocket:"🚀 Rocket Demo",Nagad:"🟠 নগদ Demo",bKash:"🩷 বিকাশ Demo"};el("payMethodTitle").textContent=names[method];el("payMethodNumber").textContent=demoPaymentNumbers[method];["Rocket","Nagad","bKash"].forEach(m=>el(m==="bKash"?"methodBkash":"method"+m).classList.toggle("selected",m===method));el("payCopyMsg").textContent=""}
+function copyPaymentNumber(){const n=demoPaymentNumbers[selectedDepositMethod];if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(()=>el("payCopyMsg").textContent="নমুনা নম্বর কপি হয়েছে").catch(()=>el("payCopyMsg").textContent="নম্বর: "+n)}else{el("payCopyMsg").textContent="নম্বর: "+n}}
 async function register(){const email=el("email").value.trim(),password=el("password").value;if(!email||password.length<6){el("authMsg").textContent="ইমেইল দিন, পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";return}try{const refCode=new URLSearchParams(location.search).get("ref")||"";const c=await auth.createUserWithEmailAndPassword(email,password);const myCode=Math.random().toString(36).slice(2,10).toUpperCase();const newMember={uid:c.user.uid,email,name:email.split("@")[0],memberCode:myCode,demoBalance:refCode?10200:10000,disabled:false,totalWagered:0,lastDailyClaim:"",vipLevel:"Bronze",referredBy:refCode,createdAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection("members").doc(c.user.uid).set(newMember);if(refCode){const q=await db.collection("members").where("memberCode","==",refCode).limit(1).get();if(!q.empty&&q.docs[0].id!==c.user.uid){const inviter=q.docs[0].ref;const awardRef=inviter.collection("referrals").doc(c.user.uid);await db.runTransaction(async tx=>{const a=await tx.get(awardRef);if(!a.exists){const m=await tx.get(inviter);tx.set(awardRef,{newUid:c.user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp(),bonus:500});tx.update(inviter,{demoBalance:Number(m.data().demoBalance||0)+500})}}).catch(()=>{});}}}catch(e){el("authMsg").textContent=e.message}}
 async function login(){try{await auth.signInWithEmailAndPassword(el("email").value.trim(),el("password").value)}catch(e){el("authMsg").textContent=e.message}}
 async function resetPassword(){const e=el("email").value.trim();if(!e){el("authMsg").textContent="আগে ইমেইল লিখুন।";return}try{await auth.sendPasswordResetEmail(e);el("authMsg").textContent="রিসেট লিংক পাঠানো হয়েছে।"}catch(x){el("authMsg").textContent=x.message}}
@@ -170,7 +176,7 @@ async function toggleMember(uid,disabled){if(!confirm(disabled?"এই সদস
 async function publishAnnouncement(){const t=el("announcementText").value.trim();if(!t)return el("adminMsg").textContent="ঘোষণা লিখুন";try{await db.collection("announcements").add({text:t,createdAt:firebase.firestore.FieldValue.serverTimestamp()});el("announcementText").value="";el("adminMsg").textContent="ঘোষণা প্রকাশ হয়েছে"}catch(e){el("adminMsg").textContent=e.message}}
 function watchAdminAnnouncements(){db.collection("announcements").orderBy("createdAt","desc").limit(50).onSnapshot(s=>{const b=el("adminAnnouncements");b.innerHTML="";if(s.empty){b.textContent="কোনো ঘোষণা নেই";return}s.forEach(doc=>{const d=document.createElement("div");d.className="request";const p=document.createElement("p");p.textContent=doc.data().text||"";const x=document.createElement("button");x.className="danger";x.textContent="মুছে ফেলুন";x.onclick=()=>deleteAnnouncement(doc.id);d.append(p,x);b.appendChild(d)})},e=>el("adminAnnouncements").textContent=e.message)}
 async function deleteAnnouncement(id){if(!confirm("এই ঘোষণা মুছে ফেলবেন?"))return;try{await db.collection("announcements").doc(id).delete()}catch(e){alert(e.message)}}
-async function submitDeposit(){const amount=Math.floor(Number(el("depositAmount").value)),transactionId=el("demoTransactionId").value.trim();if(!Number.isInteger(amount)||amount<1||amount>100000||transactionId.length<4||transactionId.length>40){el("depositMsg").textContent="১–১,০০,০০০ কয়েন এবং ৪–৪০ অক্ষরের নমুনা Transaction ID দিন";return}try{await db.collection("depositRequests").add({uid:currentUser.uid,email:currentUser.email||"",amount,transactionId,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});el("depositMsg").textContent="ডেমো আবেদন জমা হয়েছে";el("depositAmount").value="";el("demoTransactionId").value=""}catch(e){el("depositMsg").textContent=e.message}}
+async function submitDeposit(){const amount=Math.floor(Number(el("depositAmount").value)),transactionId=el("demoTransactionId").value.trim();if(!Number.isInteger(amount)||amount<1||amount>100000||transactionId.length<4||transactionId.length>40){el("depositMsg").textContent="১–১,০০,০০০ কয়েন এবং ৪–৪০ অক্ষরের নমুনা Transaction ID দিন";return}try{await db.collection("depositRequests").add({uid:currentUser.uid,email:currentUser.email||"",amount,transactionId,paymentMethod:selectedDepositMethod,status:"pending",createdAt:firebase.firestore.FieldValue.serverTimestamp()});el("depositMsg").textContent="ডেমো আবেদন জমা হয়েছে";el("depositAmount").value="";el("demoTransactionId").value=""}catch(e){el("depositMsg").textContent=e.message}}
 function statusText(s){return s==="approved"?"অনুমোদিত":s==="rejected"?"বাতিল":"অপেক্ষমাণ"}
 function watchMyDeposits(){depositUnsub=db.collection("depositRequests").where("uid","==",currentUser.uid).onSnapshot(s=>{const b=el("myDeposits");b.innerHTML="";if(s.empty){b.textContent="কোনো আবেদন নেই";return}s.forEach(doc=>{const d=doc.data(),p=document.createElement("p");p.className="request";p.textContent=d.amount+" ডেমো কয়েন • "+statusText(d.status)+" • Transaction ID: "+(d.transactionId||"—");b.appendChild(p)})},e=>el("myDeposits").textContent=e.message)}
 function watchAdminDeposits(){db.collection("depositRequests").orderBy("createdAt","desc").limit(100).onSnapshot(s=>{const b=el("adminDeposits");b.innerHTML="";if(s.empty){b.textContent="কোনো আবেদন নেই";return}s.forEach(doc=>{const d=doc.data(),v=document.createElement("div");v.className="request";const p=document.createElement("p");p.textContent=(d.email||d.uid)+" • "+d.amount+" ডেমো কয়েন • "+statusText(d.status)+" • ID: "+(d.transactionId||"—");v.appendChild(p);if(d.status==="pending"){const a=document.createElement("button");a.textContent="Approve";a.onclick=()=>reviewDeposit(doc.id,"approved");const r=document.createElement("button");r.textContent="Reject";r.className="danger";r.onclick=()=>reviewDeposit(doc.id,"rejected");v.append(a,r)}b.appendChild(v)})},e=>el("adminDeposits").textContent=e.message)}
@@ -195,80 +201,60 @@ function k3Submit(){if(k3Pending){el("k3Result").textContent="আগের র�
 async function k3Settle(p){if(!k3Pending||k3Pending.round!==p.round)return;const dice=k3Dice(p.round),cat=k3Category(dice),won=p.choice===cat.size||p.choice===cat.parity,payout=won?p.bet*2:0;k3Pending=null;const line='<div class="k3-history">🎲 '+dice.join(" • ")+' = '+cat.sum+' | '+cat.size+' / '+cat.parity+' | '+(won?"আপনি জিতেছেন":"মেলেনি")+'</div>';k3History.unshift(line);k3History=k3History.slice(0,10);if(el("k3History"))el("k3History").innerHTML=k3History.join("");if(el("k3Result"))el("k3Result").textContent="🎲 "+dice.join(" • ")+" = "+cat.sum+" | "+cat.size+" / "+cat.parity+" — "+(won?"অনুমান মিলেছে! ফেরত "+payout+" ডেমো কয়েন":"অনুমান মেলেনি");if(won){try{await saveBal(bal()+payout)}catch(e){el("k3Result").textContent+=" (ব্যালেন্স আপডেট হয়নি: "+e.message+")"}}addGameHistory("K3",p.bet,payout,won?"জিতেছেন":"মেলেনি");if(el("k3Submit"))el("k3Submit").disabled=false;k3Choice="";if(el("k3Area"))el("k3Area").querySelectorAll("[data-k3]").forEach(b=>b.classList.remove("selected"))}
 let aviatorTimer=null;
 const aviatorFlights={};
-const aviatorColors=["#55d6ff","#ffca55","#ff75b8","#9cff73"];
+let aviatorRecent=[];
 function aviatorBuild(){
   const old=el("aviatorArea");if(old)old.remove();
   const area=document.createElement("div");area.id="aviatorArea";area.className="aviator-box";
-  area.innerHTML='<div class="notice">শুধু ভার্চুয়াল ডেমো কয়েন। কোনো আসল টাকা, জমা বা উত্তোলন নেই।</div><p style="margin:10px 0 4px">আগে চারটি বিমান বিনা বাজিতে উড়বে—ক্র্যাশের গুণ দেখে তারপর ডেমো কয়েন দিয়ে পরের ফ্লাইটে বাজি দিন।</p><input id="aviatorBet" type="number" min="10" value="100" placeholder="প্রতি বিমানের ডেমো কয়েন" style="margin:10px 0"><div id="aviatorFlights" style="display:grid;gap:10px"></div><p class="muted" style="color:#c9e7ff">প্রতিটি বিমানের ক্র্যাশ গুণ আলাদা। ক্র্যাশ পয়েন্ট ৫x–১০০০x-এর মধ্যে র‍্যান্ডম। সব কয়েন ভার্চুয়াল ডেমো কয়েন।</p>';
+  area.innerHTML='<div class="notice">শুধু ভার্চুয়াল ডেমো কয়েন। কোনো আসল টাকা, জমা বা উত্তোলন নেই।</div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#ff5268">✈ ROYAL FLIGHT</b><span style="color:#aaa;font-size:12px">DEMO MODE</span></div><div class="aviator-stage"><div id="aviatorMult1" class="aviator-mult">1.00x</div><div id="aviatorPlane1" class="aviator-plane">✈</div></div><div id="aviatorState1" class="aviator-state">বিমান প্রস্তুত হচ্ছে...</div><input id="aviatorBet" type="number" min="10" value="100" placeholder="ডেমো কয়েন"><div class="aviator-controls"><button id="aviatorStart1" type="button" disabled>অপেক্ষা করুন</button><button id="aviatorCash1" type="button" disabled style="background:linear-gradient(90deg,#ff354d,#a90022)">DEMO CASH OUT</button></div><div style="margin-top:15px;background:#19191f;padding:12px;border-radius:12px"><b>সাম্প্রতিক ফলাফল</b><div id="aviatorRecent" style="margin-top:10px;color:#ff7888">এখনো কোনো রাউন্ড নেই</div></div><p class="muted" style="color:#c9e7ff">প্রতিটি ফ্লাইটের ক্র্যাশ গুণ ৫x–১০০০x-এর মধ্যে ডেমো র‍্যান্ডম ফলাফল।</p>';
   el("gameDesc").after(area);
-  const list=el("aviatorFlights");
-  for(let i=1;i<=4;i++){
-    const card=document.createElement("div");card.style.cssText="background:#06143d;border:1px solid "+aviatorColors[i-1]+";border-radius:12px;padding:10px;text-align:center";
-    card.innerHTML='<b style="color:'+aviatorColors[i-1]+'">বিমান '+i+'</b><div class="aviator-stage" style="height:112px;margin:8px 0"><div id="aviatorMult'+i+'" class="aviator-mult" style="font-size:28px">1.00x</div><div id="aviatorPlane'+i+'" class="aviator-plane">✈️</div></div><div id="aviatorState'+i+'" class="aviator-state">ডেমো ফ্লাইট শুরু হচ্ছে…</div><div class="aviator-controls" style="margin-top:8px"><button id="aviatorStart'+i+'" type="button" disabled>⏳ অপেক্ষা করুন</button><button id="aviatorCash'+i+'" type="button" disabled>ডেমো সংগ্রহ</button></div>';
-    list.appendChild(card);
-    el("aviatorStart"+i).onclick=()=>aviatorStart(i);
-    el("aviatorCash"+i).onclick=()=>aviatorCash(i);
-  }
-  // Free preview flight starts automatically before any demo coins are wagered.
-  for(let i=1;i<=4;i++)aviatorPreview(i);
+  el("aviatorStart1").onclick=()=>aviatorStart(1);
+  el("aviatorCash1").onclick=()=>aviatorCash(1);
+  aviatorRecentRender();
+  aviatorPreview(1);
 }
+function aviatorRecentRender(){const box=el("aviatorRecent");if(box)box.innerHTML=aviatorRecent.length?aviatorRecent.map(x=>'<span style="display:inline-block;background:#302027;border-radius:7px;padding:6px;margin:3px">'+x+'</span>').join(""):'এখনো কোনো রাউন্ড নেই'}
 function aviatorPreview(id){
   if(aviatorFlights[id])return;
   aviatorFlights[id]={bet:0,mult:1,crash:5+Math.random()*995,started:Date.now(),preview:true};
-  el("aviatorState"+id).textContent="বিনা বাজিতে বিমান উড়ছে—ক্র্যাশ গুণ দেখুন";
+  el("aviatorState1").textContent="বিনা বাজিতে প্রিভিউ ফ্লাইট চলছে—ক্র্যাশ ফলাফল দেখুন";
+  el("aviatorStart1").disabled=true;el("aviatorCash1").disabled=true;
   if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
 }
 async function aviatorStart(id){
   if(aviatorFlights[id])return;
   const bet=Math.floor(Number(el("aviatorBet").value));
-  if(!Number.isInteger(bet)||bet<10||bet>bal()){el("aviatorState"+id).textContent="কমপক্ষে ১০ কয়েন এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return}
-  try{await saveBal(bal()-bet)}catch(e){el("aviatorState"+id).textContent=e.message;return}
-  aviatorFlights[id]={bet,mult:1,crash:5+Math.random()*995,started:Date.now()};
-  el("aviatorStart"+id).disabled=true;el("aviatorStart"+id).textContent="✈️ উড়ছে…";el("aviatorCash"+id).disabled=false;
-  el("aviatorState"+id).textContent="বিমান উড়ছে…";
+  if(!Number.isInteger(bet)||bet<10||bet>bal()){el("aviatorState1").textContent="কমপক্ষে ১০ ডেমো কয়েন এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return}
+  try{await saveBal(bal()-bet)}catch(e){el("aviatorState1").textContent=e.message;return}
+  aviatorFlights[id]={bet,mult:1,crash:5+Math.random()*995,started:Date.now(),preview:false};
+  el("aviatorStart1").disabled=true;el("aviatorStart1").textContent="বিমান উড়ছে…";el("aviatorCash1").disabled=false;
+  el("aviatorState1").textContent="বিমান উড়ছে—সময়মতো DEMO CASH OUT চাপুন";
   if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
 }
 function aviatorTick(){
-  let active=0;
-  for(let id=1;id<=4;id++){
-    const f=aviatorFlights[id];if(!f)continue;active++;
-    const elapsed=(Date.now()-f.started)/1000;
-    f.mult=1+elapsed*.22+elapsed*elapsed*.035;
-    el("aviatorMult"+id).textContent=f.mult.toFixed(2)+"x";
-    el("aviatorPlane"+id).style.left=Math.min(82,8+elapsed*8)+"%";
-    el("aviatorPlane"+id).style.bottom=Math.min(75,16+elapsed*7)+"px";
-    if(f.mult>=f.crash)aviatorCrash(id);
-  }
-  if(!active&&aviatorTimer){clearInterval(aviatorTimer);aviatorTimer=null}
+  const f=aviatorFlights[1];if(!f){if(aviatorTimer){clearInterval(aviatorTimer);aviatorTimer=null}return}
+  const elapsed=(Date.now()-f.started)/1000;
+  f.mult=1+elapsed*.22+elapsed*elapsed*.035;
+  el("aviatorMult1").textContent=f.mult.toFixed(2)+"x";
+  el("aviatorPlane1").style.left=Math.min(82,8+elapsed*8)+"%";
+  el("aviatorPlane1").style.bottom=Math.min(190,25+elapsed*13)+"px";
+  if(f.mult>=f.crash)aviatorCrash(1);
 }
-function aviatorReset(id){
-  delete aviatorFlights[id];
-  el("aviatorStart"+id).disabled=false;el("aviatorCash"+id).disabled=true;
-  if(!Object.keys(aviatorFlights).length&&aviatorTimer){clearInterval(aviatorTimer);aviatorTimer=null}
-}
+function aviatorReset(id){delete aviatorFlights[id];if(aviatorTimer){clearInterval(aviatorTimer);aviatorTimer=null}}
 function aviatorCrash(id){
   const f=aviatorFlights[id];if(!f)return;
-  aviatorReset(id);
-  const crashAt=f.crash.toFixed(2);
-  el("aviatorMult"+id).textContent=crashAt+"x";
-  el("aviatorPlane"+id).style.left="82%";
-  if(f.preview){
-    el("aviatorState"+id).innerHTML='<span class="aviator-crash">প্রিভিউ ক্র্যাশ: '+crashAt+'x — এখন ডেমো বাজি দিতে পারবেন</span>';
-    el("aviatorStart"+id).textContent="🪙 ডেমো বাজি দিন";
-  }else{
-    el("aviatorState"+id).innerHTML='<span class="aviator-crash">ক্র্যাশ হয়েছে '+crashAt+'x-এ। '+f.bet+' ডেমো কয়েন খরচ হয়েছে।</span>';addGameHistory("Aviator",f.bet,0,"ক্র্যাশ "+crashAt+"x");
-    el("aviatorStart"+id).textContent="🔄 আবার খেলুন";
-  }
+  aviatorReset(id);const crashAt=f.crash.toFixed(2);
+  el("aviatorMult1").textContent=crashAt+"x";el("aviatorPlane1").style.left="82%";el("aviatorPlane1").style.bottom="190px";
+  if(f.preview){el("aviatorState1").innerHTML='<span class="aviator-crash">প্রিভিউ ক্র্যাশ: '+crashAt+'x — এখন ডেমো ফ্লাইট শুরু করতে পারবেন</span>';el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="ডেমো ফ্লাইট শুরু";}
+  else{el("aviatorState1").innerHTML='<span class="aviator-crash">ক্র্যাশ হয়েছে '+crashAt+'x-এ। '+f.bet+' ডেমো কয়েন খরচ হয়েছে।</span>';el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="পরের ফ্লাইট";el("aviatorCash1").disabled=true;aviatorRecent.unshift(crashAt+'x');aviatorRecent=aviatorRecent.slice(0,8);aviatorRecentRender();addGameHistory("Aviator",f.bet,0,"ক্র্যাশ "+crashAt+"x");}
 }
 async function aviatorCash(id){
-  const f=aviatorFlights[id];if(!f)return;
-  const payout=Math.floor(f.bet*f.mult),m=f.mult;
-  aviatorReset(id);
-  try{await saveBal(bal()+payout);el("aviatorMult"+id).textContent=m.toFixed(2)+"x";el("aviatorState"+id).textContent="সংগ্রহ সফল: "+payout+" ভার্চুয়াল কয়েন";addGameHistory("Aviator",f.bet,payout,"সংগ্রহ "+m.toFixed(2)+"x")}catch(e){el("aviatorState"+id).textContent="ব্যালেন্স আপডেট হয়নি: "+e.message}
+  const f=aviatorFlights[id];if(!f||f.preview)return;
+  const payout=Math.floor(f.bet*f.mult),m=f.mult;aviatorReset(id);
+  try{await saveBal(bal()+payout);el("aviatorMult1").textContent=m.toFixed(2)+"x";el("aviatorState1").textContent="ডেমো সংগ্রহ সফল: "+payout+" ভার্চুয়াল কয়েন";el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="পরের ফ্লাইট";el("aviatorCash1").disabled=true;aviatorRecent.unshift(m.toFixed(2)+"x ✓");aviatorRecent=aviatorRecent.slice(0,8);aviatorRecentRender();addGameHistory("Aviator",f.bet,payout,"সংগ্রহ "+m.toFixed(2)+"x");}catch(e){el("aviatorState1").textContent="ব্যালেন্স আপডেট হয়নি: "+e.message;el("aviatorStart1").disabled=false;el("aviatorCash1").disabled=true}
 }
-function closeGamePanel(){for(let i=1;i<=4;i++)if(aviatorFlights[i])aviatorCrash(i);if(k3Timer){clearInterval(k3Timer);k3Timer=null}hide("gamePanel")}
+function closeGamePanel(){if(aviatorFlights[1])aviatorCrash(1);if(k3Timer){clearInterval(k3Timer);k3Timer=null}hide("gamePanel")}
 const originalOpenGame=openGame;
-openGame=function(k){if(k!=="aviator")for(let i=1;i<=4;i++)if(aviatorFlights[i])aviatorCrash(i);if(k!=="k3"){if(k3Timer){clearInterval(k3Timer);k3Timer=null}const a=el("k3Area");if(a)a.remove();el("betAmount").classList.remove("hidden");el("playButton").classList.remove("hidden");el("gameResult").classList.remove("hidden");el("gameMsg").classList.remove("hidden");el("gamePanel").querySelector(".row").classList.remove("hidden")}const av=el("aviatorArea");if(av)av.remove();if(k==="k3"){currentGame=k;el("gameTitle").textContent=games[k].title;el("gameDesc").textContent=games[k].desc;hide("wheel");el("betAmount").classList.add("hidden");el("playButton").classList.add("hidden");el("gameResult").classList.add("hidden");el("gameMsg").classList.add("hidden");el("gamePanel").querySelector(".row").classList.add("hidden");show("gamePanel");k3Build()}else if(k==="aviator"){currentGame=k;el("gameTitle").textContent=games[k].title;el("gameDesc").textContent=games[k].desc;hide("wheel");el("betAmount").classList.add("hidden");el("playButton").classList.add("hidden");el("gameResult").classList.add("hidden");el("gameMsg").classList.add("hidden");el("gamePanel").querySelector(".row").classList.add("hidden");show("gamePanel");aviatorBuild()}else originalOpenGame(k);el("gamePanel").scrollIntoView({behavior:"smooth"})};
+openGame=function(k){if(k!=="aviator"&&aviatorFlights[1])aviatorCrash(1);if(k!=="k3"){if(k3Timer){clearInterval(k3Timer);k3Timer=null}const a=el("k3Area");if(a)a.remove();el("betAmount").classList.remove("hidden");el("playButton").classList.remove("hidden");el("gameResult").classList.remove("hidden");el("gameMsg").classList.remove("hidden");el("gamePanel").querySelector(".row").classList.remove("hidden")}const av=el("aviatorArea");if(av)av.remove();if(k==="k3"){currentGame=k;el("gameTitle").textContent=games[k].title;el("gameDesc").textContent=games[k].desc;hide("wheel");el("betAmount").classList.add("hidden");el("playButton").classList.add("hidden");el("gameResult").classList.add("hidden");el("gameMsg").classList.add("hidden");el("gamePanel").querySelector(".row").classList.add("hidden");show("gamePanel");k3Build()}else if(k==="aviator"){currentGame=k;el("gameTitle").textContent=games[k].title;el("gameDesc").textContent=games[k].desc;hide("wheel");el("betAmount").classList.add("hidden");el("playButton").classList.add("hidden");el("gameResult").classList.add("hidden");el("gameMsg").classList.add("hidden");el("gamePanel").querySelector(".row").classList.add("hidden");show("gamePanel");aviatorBuild()}else originalOpenGame(k);el("gamePanel").scrollIntoView({behavior:"smooth"})};
 window.addEventListener("beforeunload",()=>{if(aviatorTimer)clearInterval(aviatorTimer);if(k3Timer)clearInterval(k3Timer)});
 </script>
 </body></html>
