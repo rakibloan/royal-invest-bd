@@ -115,7 +115,7 @@ button.danger{background:#c83a48}
 <div id="newFeaturesPanel" class="hidden">
 <div class="card" id="rewardsPanel">
 <h2>🎁 দৈনিক পুরস্কার ও VIP</h2>
-<p>আজকের ফ্রি ডেমো কয়েন: <b>১০০</b></p>
+<p>আজকের ফ্রি TK: <b>১০০</b></p>
 <button id="dailyRewardBtn" onclick="claimDailyReward()">আজকের ১০ কয়েন নিন</button>
 <p id="dailyRewardMsg" class="muted"></p>
 <p>আপনার VIP লেভেল: <b id="vipLevel">Bronze</b></p>
@@ -123,7 +123,9 @@ button.danger{background:#c83a48}
 </div>
 <div class="card" id="invitePanel">
 <h2>🤝 বন্ধু আমন্ত্রণ</h2>
-<p class="muted">আপনার লিংক দিয়ে নতুন সদস্য যোগ দিলে আপনি ৫০০ এবং নতুন সদস্য ২০০ ডেমো কয়েন বোনাস পাবে। শুধু ডেমো কয়েন।</p>
+<p class="muted">আপনার লিংক দিয়ে নতুন সদস্য যোগ দিলে আপনি ৫০০
+ 
+ 300এবং নতুন সদস্য 500 টাকা বোনাস পাবে। শুধু </p>
 <input id="inviteLink" readonly>
 <button class="secondary" onclick="copyInviteLink()">আমন্ত্রণ লিংক কপি করুন</button>
 <p id="inviteMsg" class="muted"></p>
@@ -157,7 +159,7 @@ button.danger{background:#c83a48}
 <div id="depositPanel" class="card hidden">
 <h2>💰 
  ডিপোজিট আবেদন</h2>
-<div class="notice">এটি শুধু ভার্চুয়াল ডেমো। কোনো বাস্তব টাকা পাঠাবেন । নিচের নম্বরগুল প্রদর্শনের জন্য; এই ওয়েবসাইটে কোনো বাস্তব পেমেন্ট গ্রহণ বা যাচাই হয় ।</div>
+<div class="notice">এটি শুধু ভার্চুয়াল। বাস্তব টাকা পাঠাবেন । নিচের নম্বরগুল প্রদর্শনের জন্য; এই ওয়েবসাইটে কোনো বাস্তব পেমেন্ট গ্রহণ বা যাচাই হয় ।</div>
 <h3>পেমেন্ট অপশন নির্বাচন করুন</h3>
 
 <div class="pay-methods">
@@ -176,7 +178,7 @@ button.danger{background:#c83a48}
 </div>
 
 <div class="pay-display">
-<div id="payMethodTitle">🚀 Rocket Demo</div>
+<div id="payMethodTitle">🚀 Rocket</div>
 <strong id="payMethodNumber">01880890459</strong>
 <button type="button" class="secondary" onclick="copyPaymentNumber()">নম্বর কপি করুন</button>
 <p id="payCopyMsg" class="muted"></p>
@@ -190,16 +192,16 @@ button.danger{background:#c83a48}
 </div>
 
 <div id="withdrawPanel" class="card hidden">
-<h2>🏧 ডেমো উত্তোলন</h2>
-<div class="notice">এটি শুধু ভার্চুয়াল কয়েন কমানোর অনুশীলন। আসল টাকা উত্তোলন হয় না।</div>
-<input id="withdrawAmount" type="number" min="1" placeholder="কত ডেমো কয়েন কমাবেন?">
+<h2>🏧 উত্তোলন</h2>
+<div class="notice">এটি শুধু ভার্চুয়াল কয়েন কমানোর অনুশীলন। আসল টাকা উত্তোলন হয়।</div>
+<input id="withdrawAmount" type="number" min="1" placeholder="কত টাকা তুলবেন?">
 <button onclick="demoWithdraw()">ডেমো উত্তোলন</button>
 <p id="withdrawMsg" class="muted"></p>
 </div>
 
 <div class="card">
 <h2>🎮 আমাদের সব গেম</h2>
-<p class="muted">গেমের ছবিতে চাপ দিয়ে খেলুন • শুধু ভার্চুয়াল কয়েন</p>
+<p class="muted">গেমের ছবিতে চাপ দিয়ে খেলুন • শুধু ভার্চুয়াল টাকা</p>
 <div class="grid" id="gamesGrid"></div>
 </div>
 
@@ -207,7 +209,7 @@ button.danger{background:#c83a48}
 <h2 id="gameTitle"></h2>
 <p id="gameDesc" class="muted"></p>
 <div id="wheel" class="wheel hidden">🎡</div>
-<div class="result" id="gameResult">খেলার জন্য কয়েন নির্বাচন করুন</div>
+<div class="result" id="gameResult">খেলার জন্য টাকা নির্বাচন করুন</div>
 <input id="betAmount" type="number" min="10" value="100">
 <div class="row">
 <button class="secondary" onclick="setBet(50)">৫০</button>
@@ -231,11 +233,11 @@ button.danger{background:#c83a48}
 <section id="adminPanel" class="hidden">
 <div class="card">
 <h2>🛡️ Royal Invest BD — Admin Dashboard</h2>
-<p class="notice">এখানকার সব ব্যালেন্স ও গেমের হিসাব ভার্চুয়াল ডেমো কয়েন।</p>
+<p class="notice">এখানকার সব ব্যালেন্স ও গেমের হিসাব ভার্চুয়াল আসল টাকা।</p>
 <div class="menu admin-menu">
 <button onclick="openAdminTab('adminOverview')">📊 ওভারভিউ</button>
 <button onclick="openAdminTab('adminMembers')">👥 সদস্য</button>
-<button onclick="openAdminTab('adminDepositsTab')">💰 ডেমো আবেদন</button>
+<button onclick="openAdminTab('adminDepositsTab')">💰আসল আবেদন</button>
 <button onclick="openAdminTab('adminAnnouncementsTab')">📢 ঘোষণা</button>
 <button onclick="openAdminTab('adminGameReports')">🎮 গেম রিপোর্ট</button>
 <button onclick="openAdminTab('adminToolsInfo')">⚙️ অন্যান্য টুল</button>
@@ -248,7 +250,7 @@ button.danger{background:#c83a48}
 <div class="request"><small>মোট সদস্য</small><h2 id="statMembers">—</h2></div>
 <div class="request"><small>সক্রিয় সদস্য</small><h2 id="statActive">—</h2></div>
 <div class="request"><small>নিষ্ক্রিয় সদস্য</small><h2 id="statDisabled">—</h2></div>
-<div class="request"><small>মোট ডেমো কয়েন</small><h2 id="statCoins">—</h2></div>
+<div class="request"><small>মোট টাকা </small><h2 id="statCoins">—</h2></div>
 <div class="request"><small>মোট গেম রেকর্ড</small><h2 id="statGames">—</h2></div>
 </div>
 <button class="secondary" onclick="loadAdminOverview()">রিফ্রেশ পরিসংখ্যান</button>
@@ -261,7 +263,7 @@ button.danger{background:#c83a48}
 </div>
 
 <div class="card admin-tab hidden" id="adminDepositsTab">
-<h3>💰 ডেমো আবেদন</h3>
+<h3>💰 আবেদন</h3>
 <div id="adminDeposits">লোড হচ্ছে...</div>
 </div>
 
@@ -276,7 +278,7 @@ button.danger{background:#c83a48}
 
 <div class="card admin-tab hidden" id="adminGameReports">
 <h3>🎮 গেমের রিপোর্ট</h3>
-<p class="muted">সদস্যদের সাম্প্রতিক ডেমো গেমের রেকর্ড।</p>
+<p class="muted">সদস্যদের সাম্প্রতিক গেমের রেকর্ড।</p>
 <button class="secondary" onclick="loadAdminGameReports()">রিপোর্ট রিফ্রেশ</button>
 <div id="adminGameHistory">লোড হচ্ছে...</div>
 </div>
@@ -284,7 +286,7 @@ button.danger{background:#c83a48}
 <div class="card admin-tab hidden" id="adminToolsInfo">
 <h3>⚙️ অন্যান্য অ্যাডমিন টুল</h3>
 <div class="request">🔔 নতুন সদস্য ও আবেদন পর্যবেক্ষণ — ড্যাশবোর্ড ও আবেদন তালিকায় দেখুন।</div>
-<div class="request">🏆 VIP ও দৈনিক পুরস্কার — সদস্যের প্রোফাইল ও ডেমো কার্যক্রমে দেখা যাবে।</div>
+<div class="request">🏆 VIP ও দৈনিক পুরস্কার — সদস্যের প্রোফাইল ও কার্যক্রমে দেখা যাবে।</div>
 <div class="request">🤝 রেফারেল রিপোর্ট — পরবর্তী ধাপে নিরাপদ রেফারেল যাচাইসহ যোগ করা হবে।</div>
 <div class="request">🧾 অ্যাডমিন কার্যক্রম লগ — আলাদা নিরাপদ রেকর্ড ব্যবস্থা প্রয়োজন।</div>
 <div class="request">🛠️ মেইনটেন্যান্স, ব্যানার ও অ্যাডমিন পারমিশন — অতিরিক্ত Firestore নিয়ম ও সেটআপ প্রয়োজন।</div>
@@ -308,7 +310,7 @@ let selectedDepositMethod="Rocket";
 const demoPaymentNumbers={Rocket:"01880890459",Nagad:"01712-369545",bKash:"01712-369545"};
 function selectDepositMethod(method){
  selectedDepositMethod=method;
- const names={Rocket:"🚀 Rocket Demo",Nagad:"🟠 নগদ Demo",bKash:"🩷 বিকাশ Demo"};
+ const names={Rocket:"🚀 Rocket ,Nagad:"🟠 নগদ ,bKash:"🩷 বিকাশ"};
  el("payMethodTitle").textContent=names[method];
  el("payMethodNumber").textContent=demoPaymentNumbers[method];
  ["Rocket","Nagad","bKash"].forEach(m=>el(m==="bKash"?"methodBkash":"method"+m).classList.toggle("selected",m===method));
@@ -384,7 +386,7 @@ async function claimDailyReward(){
   const r=db.collection("members").doc(currentUser.uid);
   await db.runTransaction(async tx=>{
    const s=await tx.get(r),data=s.data()||{};
-   if(data.lastDailyClaim===todayKey())throw Error("আজকের ১০০ কয়েন ইতিমধ্যে নেওয়া হয়েছে।");
+   if(data.lastDailyClaim===todayKey())throw Error("আজকের 10 টাকা ইতিমধ্যে নেওয়া হয়েছে।");
    tx.update(r,{demoBalance:Number(data.demoBalance||0)+100,lastDailyClaim:todayKey()});
   });
   const s=await r.get();memberData=s.data();showBal();
@@ -408,8 +410,7 @@ function updateVip(){
  const total=Number(memberData.totalWagered||0),level=vipFor(total);
  el("vipLevel").textContent=level;
  const next=level==="Bronze"?5000:level==="Silver"?25000:level==="Gold"?100000:100000;
- el("vipProgress").textContent=level==="Diamond"?"সর্বোচ্চ VIP লেভেল":"মোট গেমে ব্যবহৃত ডেমো কয়েন: "+total.toLocaleString()+" • পরের লেভেল: "+next.toLocaleString();
-}
+ el("vipProgress").textContent=level==="Diamond"?"সর্বোচ্চ VIP লেভেল":"মোট গেমে ব্যবহৃত আসল টাকা: "+total.toLocaleString()+" • পরের লেভেল: "+next.toLocaleString();
 function copyInviteLink(){
  const v=el("inviteLink").value;
  if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -534,13 +535,13 @@ function renderMembers(){
   if(m.uid===ADMIN_UID)return;
   const d=document.createElement("div");d.className="request";
   const p=document.createElement("p");
-  p.textContent=(m.name||"সদস্য")+" • "+(m.email||m.uid)+" • "+(m.disabled?"নিষ্ক্রিয়":"সক্রিয়")+" • ব্যালেন্স: "+Number(m.demoBalance??10000).toLocaleString()+" কয়েন";
+  p.textContent=(m.name||"সদস্য")+" • "+(m.email||m.uid)+" • "+(m.disabled?"নিষ্ক্রিয়":"সক্রিয়")+" • ব্যালেন্স: "+Number(m.demoBalance??10000).toLocaleString()+" টাকা";
   d.appendChild(p);
-  const inp=document.createElement("input");inp.type="number";inp.min="0";inp.placeholder="নতুন মোট ডেমো কয়েন ব্যালেন্স";inp.id="bal_"+m.id;d.appendChild(inp);
+  const inp=document.createElement("input");inp.type="number";inp.min="0";inp.placeholder="নতুন মোট ব্যালেন্স";inp.id="bal_"+m.id;d.appendChild(inp);
   const actions=document.createElement("div");actions.className="member-actions";
   const set=document.createElement("button");set.textContent="ব্যালেন্স সেট";set.onclick=()=>adminSetBalance(m.id);
-  const add=document.createElement("button");add.textContent="+ কয়েন";add.onclick=()=>adminAdjust(m.id,1);
-  const sub=document.createElement("button");sub.textContent="− কয়েন";sub.className="secondary";sub.onclick=()=>adminAdjust(m.id,-1);
+  const add=document.createElement("button");add.textContent="+ টাকা";add.onclick=()=>adminAdjust(m.id,1);
+  const sub=document.createElement("button");sub.textContent="− টাকা";sub.className="secondary";sub.onclick=()=>adminAdjust(m.id,-1);
   const block=document.createElement("button");block.textContent=m.disabled?"সক্রিয় করুন":"নিষ্ক্রিয় করুন";block.className=m.disabled?"secondary":"danger";block.onclick=()=>toggleMember(m.id,!m.disabled);
   actions.append(set,add,sub,block);d.appendChild(actions);box.appendChild(d);
  });
@@ -553,11 +554,11 @@ function filterMembers(){
 async function adminSetBalance(uid){
  const v=Number(el("bal_"+uid).value);
  if(!Number.isInteger(v)||v<0||v>100000000){alert("০ থেকে ১০ কোটি পর্যন্ত পূর্ণসংখ্যা লিখুন");return}
- try{await db.collection("members").doc(uid).update({demoBalance:v});alert("ডেমো কয়েন ব্যালেন্স আপডেট হয়েছে");await loadMembers()}
+ try{await db.collection("members").doc(uid).update({demoBalance:v});alert("ব্যালেন্স আপডেট হয়েছে");await loadMembers()}
  catch(e){alert(e.message)}
 }
 async function adminAdjust(uid,sign){
- const raw=prompt(sign>0?"কত ডেমো কয়েন যোগ করবেন?":"কত ডেমো কয়েন কমাবেন?");
+ const raw=prompt(sign>0?"কত টাকা যোগ করবেন?":"কত টাকা কমাবেন?");
  if(raw===null)return;
  const n=Number(raw);
  if(!Number.isInteger(n)||n<=0){alert("সঠিক পূর্ণসংখ্যা লিখুন");return}
@@ -614,7 +615,7 @@ function watchMyDeposits(){
   if(s.empty){b.textContent="কোনো আবেদন নেই";return}
   s.forEach(doc=>{
    const d=doc.data(),p=document.createElement("p");p.className="request";
-   p.textContent=d.amount+" ডেমো কয়েন • "+statusText(d.status)+" • Transaction ID: "+(d.transactionId||"—");
+   p.textContent=d.amount+" আসল টাকা• "+statusText(d.status)+" • Transaction ID: "+(d.transactionId||"—");
    b.appendChild(p);
   });
  },e=>el("myDeposits").textContent=e.message);
@@ -626,7 +627,7 @@ function watchAdminDeposits(){
   s.forEach(doc=>{
    const d=doc.data(),v=document.createElement("div");v.className="request";
    const p=document.createElement("p");
-   p.textContent=(d.email||d.uid)+" • "+d.amount+" ডেমো কয়েন • "+statusText(d.status)+" • ID: "+(d.transactionId||"—");
+   p.textContent=(d.email||d.uid)+" • "+d.amount+" আলস টাকা  • "+statusText(d.status)+" • ID: "+(d.transactionId||"—");
    v.appendChild(p);
    if(d.status==="pending"){
     const a=document.createElement("button");a.textContent="Approve";a.onclick=()=>reviewDeposit(doc.id,"approved");
@@ -638,7 +639,7 @@ function watchAdminDeposits(){
  },e=>el("adminDeposits").textContent=e.message);
 }
 async function reviewDeposit(id,status){
- if(!confirm("ডেমো আবেদন "+(status==="approved"?"অনুমোদন":"বাতিল")+" করবেন?"))return;
+ if(!confirm("আবেদন "+(status==="approved"?"অনুমোদন":"বাতিল")+" করবেন?"))return;
  try{
   const r=db.collection("depositRequests").doc(id),s=await r.get();
   if(!s.exists||s.data().status!=="pending")throw Error("আবেদনটি আর অপেক্ষমাণ নেই");
@@ -658,13 +659,13 @@ async function demoWithdraw(){
 
 const games={
  wingo:{title:"Win Go",desc:"রঙ ও সংখ্যার ফলাফল",out:["🔴 লাল","🟢 সবুজ","🟣 বেগুনি"],mul:[0,.5,1,2]},
- k3:{title:"K3 টাইম গেম",desc:"প্রতি ১ মিনিটে নতুন ডেমো রাউন্ড • তিনটি পাশা",out:["ছোট সংখ্যা","বড় সংখ্যা","জোড় সংখ্যা","বিজোড় সংখ্যা"],mul:[0,2]},
+ k3:{title:"K3 টাইম গেম",desc:"প্রতি ১ মিনিটে নতুন আলস রাউন্ড • তিনটি পাশা",out:["ছোট সংখ্যা","বড় সংখ্যা","জোড় সংখ্যা","বিজোড় সংখ্যা"],mul:[0,2]},
  "5d":{title:"5D",desc:"পাঁচ অঙ্কের নম্বর",out:["মিলেছে","মেলেনি","আংশিক মিল"],mul:[0,0,.5,2]},
- trx:{title:"TRX WIN",desc:"এলোমেলো ডেমো ফলাফল",out:["জয়","আবার চেষ্টা করুন","বোনাস ফলাফল"],mul:[0,.5,1,2]},
- moto:{title:"MotoRace",desc:"ডেমো মোটর রেস",out:["🏍️ রাইডার ১","🏍️ রাইডার ২","🏍️ রাইডার ৩"],mul:[0,.5,1,2]},
- wheel:{title:"Lucky Wheel",desc:"চাকা ঘুরিয়ে ভার্চুয়াল কয়েনের ফলাফল",out:["০ কয়েন","অর্ধেক","সমান","দ্বিগুণ","তিনগুণ"],mul:[0,.5,1,2,3]},
- treasure:{title:"Treasure Box",desc:"বাক্স খুলে ডেমো ফলাফল",out:["খালি বাক্স","ছোট পুরস্কার","মাঝারি পুরস্কার","বড় পুরস্কার"],mul:[0,.5,1,2]},
- aviator:{title:"Aviator Plane",desc:"বিমান উড়ান ও ভার্চুয়াল মাল্টিপ্লায়ার দেখুন • সম্পূর্ণ ডেমো",out:[],mul:[]}
+ trx:{title:"TRX WIN",desc:"এলোমেলো আসল ফলাফল",out:["জয়","আবার চেষ্টা করুন","বোনাস ফলাফল"],mul:[0,.5,1,2]},
+ moto:{title:"MotoRace",desc:"আলস মোটর রেস",out:["🏍️ রাইডার ১","🏍️ রাইডার ২","🏍️ রাইডার ৩"],mul:[0,.5,1,2]},
+ wheel:{title:"Lucky Wheel",desc:"চাকা ঘুরিয়ে ভার্চুয়াল টাকা ফলাফল",out:["০ টাকা","অর্ধেক","সমান","দ্বিগুণ","তিনগুণ"],mul:[0,.5,1,2,3]},
+ treasure:{title:"Treasure Box",desc:"বাক্স খুলে আসল ফলাফল",out:["খালি বাক্স","ছোট পুরস্কার","মাঝারি পুরস্কার","বড় পুরস্কার"],mul:[0,.5,1,2]},
+ aviator:{title:"Aviator Plane",desc:"বিমান উড়ান ও ভার্চুয়াল মাল্টিপ্লায়ার দেখুন • সম্পূর্ণ আসল",out:[],mul:[]}
 };
 function buildGames(){
  const b=el("gamesGrid");b.innerHTML="";
@@ -680,7 +681,7 @@ function buildGames(){
 }
 function openGame(k){
  currentGame=k;el("gameTitle").textContent=games[k].title;el("gameDesc").textContent=games[k].desc;
- el("gameResult").textContent="খেলার জন্য কয়েন নির্বাচন করুন";el("gameMsg").textContent="";
+ el("gameResult").textContent="খেলার জন্য টাকা নির্বাচন করুন";el("gameMsg").textContent="";
  hide("wheel");if(k==="wheel")show("wheel");
  show("gamePanel");el("gamePanel").scrollIntoView({behavior:"smooth"});
 }
@@ -724,7 +725,7 @@ function k3Update(){
 function k3Build(){
  const old=el("k3Area");if(old)old.remove();
  const area=document.createElement("div");area.id="k3Area";area.className="k3-box";
- area.innerHTML='<div class="notice">এটি ১ মিনিটের স্থানীয় ডেমো রাউন্ড। ফলাফল ও টাইমার বাস্তব অর্থের খেলা বা পেমেন্ট নয়।</div><div id="k3Round" class="muted" style="text-align:center"></div><div id="k3Countdown" class="k3-clock">লোড হচ্ছে...</div><p><b>আপনার অনুমান বাছাই করুন</b></p><div class="k3-options"><button type="button" data-k3="ছোট">ছোট (৪–১০)</button><button type="button" data-k3="বড়">বড় (১১–১৮)</button><button type="button" data-k3="জোড়">জোড়</button><button type="button" data-k3="বিজোড়">বিজোড়</button></div><p class="muted">প্রতি রাউন্ডে ১০ কয়েন বা তার বেশি ডেমো কয়েন বেছে নিন। রাউন্ড শেষ হওয়ার আগে অনুমান জমা দিতে হবে।</p><input id="k3Bet" type="number" min="10" value="100" placeholder="ডেমো কয়েন"><button id="k3Submit" style="width:100%" type="button">এই রাউন্ডে জমা দিন</button><div id="k3Result" class="result">ফলাফলের অপেক্ষায়</div><h3>সাম্প্রতিক ফলাফল</h3><div id="k3History"></div>';
+ area.innerHTML='<div class="notice">এটি ১ মিনিটের স্থানীয় রাউন্ড। ফলাফল ও টাইমার বাস্তব অর্থের খেলা বা পেমেন্ট।</div><div id="k3Round" class="muted" style="text-align:center"></div><div id="k3Countdown" class="k3-clock">লোড হচ্ছে...</div><p><b>আপনার অনুমান বাছাই করুন</b></p><div class="k3-options"><button type="button" data-k3="ছোট">ছোট (৪–১০)</button><button type="button" data-k3="বড়">বড় (১১–১৮)</button><button type="button" data-k3="জোড়">জোড়</button><button type="button" data-k3="বিজোড়">বিজোড়</button></div><p class="muted">প্রতি রাউন্ডে ১০ কয়েন বা তার বেশি ডেমো কয়েন বেছে নিন। রাউন্ড শেষ হওয়ার আগে অনুমান জমা দিতে হবে।</p><input id="k3Bet" type="number" min="10" value="100" placeholder="ডেমো কয়েন"><button id="k3Submit" style="width:100%" type="button">এই রাউন্ডে জমা দিন</button><div id="k3Result" class="result">ফলাফলের অপেক্ষায়</div><h3>সাম্প্রতিক ফলাফল</h3><div id="k3History"></div>';
  el("gameDesc").after(area);
  area.querySelectorAll("[data-k3]").forEach(b=>b.addEventListener("click",()=>{
   k3Choice=b.dataset.k3;area.querySelectorAll("[data-k3]").forEach(x=>x.classList.toggle("selected",x===b));
@@ -786,7 +787,7 @@ function aviatorPreview(id){
 async function aviatorStart(id){
  if(aviatorFlights[id])return;
  const bet=Math.floor(Number(el("aviatorBet").value));
- if(!Number.isInteger(bet)||bet<10||bet>bal()){el("aviatorState1").textContent="কমপক্ষে ১০ ডেমো কয়েন এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return}
+ if(!Number.isInteger(bet)||bet<10||bet>bal()){el("aviatorState1").textContent="কমপক্ষে ১০ চসল টাকা এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return}
  try{await saveBal(bal()-bet)}catch(e){el("aviatorState1").textContent=e.message;return}
  aviatorFlights[id]={bet,mult:1,crash:5+Math.random()*995,started:Date.now(),preview:false};
  el("aviatorStart1").disabled=true;el("aviatorStart1").textContent="বিমান উড়ছে…";el("aviatorCash1").disabled=false;
@@ -796,7 +797,7 @@ async function aviatorStart(id){
 function aviatorTick(){
  const f=aviatorFlights[1];
  if(!f){if(aviatorTimer){clearInterval(aviatorTimer);aviatorTimer=null}return}
- const elapsed=(Date.now()-f.started)/1000;
+ const elapsed=(Date.now()-f.started)/100;
  f.mult=1+elapsed*.22+elapsed*elapsed*.035;
  el("aviatorMult1").textContent=f.mult.toFixed(2)+"x";
  el("aviatorPlane1").style.left=Math.min(82,8+elapsed*8)+"%";
@@ -813,10 +814,10 @@ function aviatorCrash(id){
  el("aviatorMult1").textContent=crashAt+"x";
  el("aviatorPlane1").style.left="82%";el("aviatorPlane1").style.bottom="190px";
  if(f.preview){
-  el("aviatorState1").innerHTML='<span class="aviator-crash">প্রিভিউ ক্র্যাশ: '+crashAt+'x — এখন ডেমো ফ্লাইট শুরু করতে পারবেন</span>';
-  el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="ডেমো ফ্লাইট শুরু";
+  el("aviatorState1").innerHTML='<span class="aviator-crash">প্রিভিউ ক্র্যাশ: '+crashAt+'x — এখন ফ্লাইট শুরু করতে পারবেন</span>';
+  el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="আসল ফ্লাইট শুরু";
  }else{
-  el("aviatorState1").innerHTML='<span class="aviator-crash">ক্র্যাশ হয়েছে '+crashAt+'x-এ। '+f.bet+' ডেমো কয়েন খরচ হয়েছে।</span>';
+  el("aviatorState1").innerHTML='<span class="aviator-crash">ক্র্যাশ হয়েছে '+crashAt+'x-এ। '+f.bet+' আসল টাকা খরচ হয়েছে।</span>';
   el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="পরের ফ্লাইট";
   el("aviatorCash1").disabled=true;
   aviatorRecent.unshift(crashAt+'x');aviatorRecent=aviatorRecent.slice(0,8);aviatorRecentRender();
@@ -830,7 +831,7 @@ async function aviatorCash(id){
  try{
   await saveBal(bal()+payout);
   el("aviatorMult1").textContent=m.toFixed(2)+"x";
-  el("aviatorState1").textContent=" সংগ্রহ সফল: "+payout+" ভার্চুয়াল কয়েন";
+  el("aviatorState1").textContent=" সংগ্রহ সফল: "+payout+" ভার্চুয়াল টাকা ";
   el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="পরের ফ্লাইট";
   el("aviatorCash1").disabled=true;
   aviatorRecent.unshift(m.toFixed(2)+"x ✓");aviatorRecent=aviatorRecent.slice(0,8);aviatorRecentRender();
