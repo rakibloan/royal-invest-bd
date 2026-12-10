@@ -1,64 +1,61 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta name="google-site-verification" content="IQZ6TAht-2osVeorf8f16eCel_XFoOFV4f0gi39iAfY" />
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#071b68">
-<title>Royal Invest BD</title>
-<style>
-*{box-sizing:border-box}
-:root{--navy:#071b68;--blue:#075be8;--cyan:#00d9ff;--gold:#ffd43b}
-body{margin:0;background:radial-gradient(circle at top,#087cf5 0,#062d9b 48%,#06165b 100%);color:#14245a;font-family:Arial,sans-serif;min-height:100vh}
-header{background:linear-gradient(115deg,#06165b,#073dbb 55%,#087cf5);color:white;text-align:center;padding:19px 12px 17px;border-bottom:3px solid #00d9ff;box-shadow:0 8px 25px #00134d80}
-header h1{margin:0;font-size:clamp(25px,6vw,36px);text-shadow:0 2px 8px #0008}header h1 span{color:var(--gold)}header p{margin:7px 0 0;color:#d9f7ff;font-weight:bold}
-main{max-width:960px;margin:16px auto;padding:0 12px}
-.card{background:linear-gradient(145deg,#fff,#edf5ff);border:1px solid #b8dcff;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px #00144b55}
-h2{font-size:19px;margin:0 0 13px;color:#092c83}
-input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #c5d9f5;border-radius:11px;font-size:15px;background:#fff;color:#17233d}
-button{border:0;border-radius:11px;padding:11px 13px;background:linear-gradient(120deg,#075be8,#06338f);color:white;font-size:14px;font-weight:bold;cursor:pointer;margin:3px;box-shadow:0 3px 9px #0643a333}
-button:disabled{opacity:.55;cursor:not-allowed}
-button.secondary{background:#e5efff;color:#17468f;box-shadow:none}button.danger{background:#c83a48}
-.hidden{display:none!important}.row{display:flex;gap:8px}.row>*{flex:1}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.menu button{background:linear-gradient(145deg,#fff,#dcecff);color:#123c96;padding:14px 5px;border:1px solid #b5d9ff;box-shadow:0 4px 12px #144a9a18}
-.menu .emoji{display:block;font-size:27px;margin-bottom:5px}
-.muted{color:#718096;font-size:13px}.notice{background:#fff7df;color:#795700;padding:12px;border-radius:11px;font-size:13px;line-height:1.5;border:1px solid #ffe3a0}
-.balance{background:linear-gradient(120deg,#071b68,#075be8 70%,#00a7e8);color:white;border-radius:17px;padding:19px;border:1px solid #4be8ff;box-shadow:inset 0 0 25px #ffffff20}
-.balance strong{font-size:30px;display:block;margin:7px 0;color:#ffe34d;text-shadow:0 2px 6px #0005}
-.game{position:relative;min-height:160px;border:2px solid #67dcff;border-radius:19px;padding:10px 8px 12px;text-align:center;overflow:hidden;background:linear-gradient(145deg,#07328e,#087cf5);color:white;box-shadow:0 7px 16px #00245c44;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.game:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 28%,#ffffff45,transparent 48%);pointer-events:none}
-.game .game-art{height:94px;width:100%;display:flex;align-items:center;justify-content:center;font-size:58px;filter:drop-shadow(0 5px 5px #00154c88);position:relative}
-.game .game-name{position:relative;font-size:15px;font-weight:900;text-shadow:0 2px 4px #00164f}
-.game button{width:100%;margin:8px 0 0;background:linear-gradient(90deg,#ffd43b,#ff9f1c);color:#17245a;box-shadow:0 3px 10px #001b5a66}
-.game[data-game="k3"]{background:linear-gradient(145deg,#082d8c,#007bff)}.game[data-game="wheel"]{background:linear-gradient(145deg,#7b087f,#ed2a8c)}.game[data-game="treasure"]{background:linear-gradient(145deg,#7b3900,#e8a400)}.game[data-game="wingo"]{background:linear-gradient(145deg,#9b143f,#f34a4a)}.game[data-game="5d"]{background:linear-gradient(145deg,#075b9b,#08b8d4)}.game[data-game="trx"]{background:linear-gradient(145deg,#3b167e,#9b4be8)}.game[data-game="moto"]{background:linear-gradient(145deg,#9c2800,#ff8c24)}.game[data-game="crash"]{background:linear-gradient(145deg,#092b9c,#168cff)}.game[data-game="dice"]{background:linear-gradient(145deg,#064b35,#16a36a)}.game[data-game="slot"]{background:linear-gradient(145deg,#68108d,#c02cff)}.game[data-game="plinko"]{background:linear-gradient(145deg,#650c9c,#e52cff)}
-.request{background:#fbfcff;border:1px solid #e0e7f3;border-radius:12px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
-.result{background:#edf4ff;border-radius:12px;text-align:center;padding:18px;margin:12px 0;font-size:20px;font-weight:bold;color:#17468f;min-height:60px}
-.rocket{background:#f4eaff;border:1px solid #e5d1fa;border-radius:12px;padding:14px;text-align:center;margin:12px 0}
-.rocket-logo{background:#8b2bbd;color:white;border-radius:50%;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:25px}
-.pay-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.pay-methods button{margin:0;padding:13px 5px;background:#edf3ff;color:#183c83;border:2px solid #d7e4fa;box-shadow:none}.pay-methods button.selected{border-color:#075be8;background:#dceaff;outline:2px solid #075be833}.pay-display{background:#f4f7ff;border:1px solid #d8e4f7;border-radius:13px;padding:15px;text-align:center;margin:10px 0}.pay-display strong{font-size:22px;letter-spacing:1px;display:block;margin-top:7px;color:#102d70}
-.wheel{width:150px;height:150px;border-radius:50%;margin:15px auto;background:conic-gradient(#f44336 0 60deg,#ffc107 60deg 120deg,#2196f3 120deg 180deg,#4caf50 180deg 240deg,#9c27b0 240deg 300deg,#ff9800 300deg);border:7px solid white;display:flex;align-items:center;justify-content:center;font-size:35px}
-.member-actions{display:flex;flex-wrap:wrap;gap:5px}.member-actions button{font-size:12px}
-.k3-box{background:#f6f9ff;border:1px solid #dce7fb;border-radius:14px;padding:13px;margin:12px 0}
-.k3-clock{font-size:30px;font-weight:bold;text-align:center;color:#17468f;margin:8px}
-.k3-dice{display:flex;justify-content:center;gap:10px;font-size:42px;margin:12px}
-.k3-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.k3-options button{margin:0}.k3-options button.selected{outline:3px solid #ffbd35;background:#102d70;color:white}
-.k3-history{font-size:13px;border-top:1px solid #e0e7f3;padding:8px 0}
-.aviator-box{background:#101014;border:1px solid #38383f;border-radius:18px;padding:14px;color:white;margin:12px 0;text-align:center;overflow:hidden}
-.aviator-stage{height:280px;position:relative;border-radius:14px;background:radial-gradient(ellipse at 75% 20%,#54202a 0,transparent 45%),linear-gradient(145deg,#241116,#09090e 70%);overflow:hidden;margin:12px 0;border:1px solid #62303a}
-.aviator-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:35px 35px}
-.aviator-stage:after{content:"";position:absolute;width:130%;height:220%;left:5%;top:60%;border-top:3px solid #ff354d;border-radius:50% 0 0 0;transform:rotate(-18deg);box-shadow:0 -5px 18px #ff304d55}
-.aviator-plane{position:absolute;left:8%;bottom:25px;font-size:54px;color:#ff304d;text-shadow:0 0 15px #ff304d,0 4px 8px #000;z-index:3;transition:left .1s linear,bottom .1s linear}
-.aviator-mult{font-size:48px;font-weight:900;color:#fff;text-shadow:0 0 15px #ff304d;position:absolute;inset:35px 0 auto;z-index:3}
-.aviator-state{font-weight:bold;color:#f5dce0;margin:10px 0}.aviator-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aviator-controls button{margin:0;min-height:46px}.aviator-crash{color:#ff6478}
-@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:180px}.game .game-art{height:110px;font-size:68px}}
-@media(max-width:450px){.menu{grid-template-columns:repeat(3,1fr)}main{padding:0 9px}.card{padding:13px}.game{min-height:150px}.game .game-art{height:82px;font-size:52px}}
-
-.admin-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+<!DOCTYPE html>  <html lang="bn">  
+<head>  
+<meta name="google-site-verification" content="IQZ6TAht-2osVeorf8f16eCel_XFoOFV4f0gi39iAfY" />  
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">  
+<meta name="theme-color" content="#071b68">  
+<title>Royal Invest BD</title>  
+<style>  
+*{box-sizing:border-box}  
+:root{--navy:#071b68;--blue:#075be8;--cyan:#00d9ff;--gold:#ffd43b}  
+body{margin:0;background:radial-gradient(circle at top,#087cf5 0,#062d9b 48%,#06165b 100%);color:#14245a;font-family:Arial,sans-serif;min-height:100vh}  
+header{background:linear-gradient(115deg,#06165b,#073dbb 55%,#087cf5);color:white;text-align:center;padding:19px 12px 17px;border-bottom:3px solid #00d9ff;box-shadow:0 8px 25px #00134d80}  
+header h1{margin:0;font-size:clamp(25px,6vw,36px);text-shadow:0 2px 8px #0008}header h1 span{color:var(--gold)}header p{margin:7px 0 0;color:#d9f7ff;font-weight:bold}  
+main{max-width:960px;margin:16px auto;padding:0 12px}  
+.card{background:linear-gradient(145deg,#fff,#edf5ff);border:1px solid #b8dcff;border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px #00144b55}  
+h2{font-size:19px;margin:0 0 13px;color:#092c83}  
+input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #c5d9f5;border-radius:11px;font-size:15px;background:#fff;color:#17233d}  
+button{border:0;border-radius:11px;padding:11px 13px;background:linear-gradient(120deg,#075be8,#06338f);color:white;font-size:14px;font-weight:bold;cursor:pointer;margin:3px;box-shadow:0 3px 9px #0643a333}  
+button:disabled{opacity:.55;cursor:not-allowed}  
+button.secondary{background:#e5efff;color:#17468f;box-shadow:none}button.danger{background:#c83a48}  
+.hidden{display:none!important}.row{display:flex;gap:8px}.row>*{flex:1}  
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}  
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}  
+.menu button{background:linear-gradient(145deg,#fff,#dcecff);color:#123c96;padding:14px 5px;border:1px solid #b5d9ff;box-shadow:0 4px 12px #144a9a18}  
+.menu .emoji{display:block;font-size:27px;margin-bottom:5px}  
+.muted{color:#718096;font-size:13px}.notice{background:#fff7df;color:#795700;padding:12px;border-radius:11px;font-size:13px;line-height:1.5;border:1px solid #ffe3a0}  
+.balance{background:linear-gradient(120deg,#071b68,#075be8 70%,#00a7e8);color:white;border-radius:17px;padding:19px;border:1px solid #4be8ff;box-shadow:inset 0 0 25px #ffffff20}  
+.balance strong{font-size:30px;display:block;margin:7px 0;color:#ffe34d;text-shadow:0 2px 6px #0005}  
+.game{position:relative;min-height:160px;border:2px solid #67dcff;border-radius:19px;padding:10px 8px 12px;text-align:center;overflow:hidden;background:linear-gradient(145deg,#07328e,#087cf5);color:white;box-shadow:0 7px 16px #00245c44;display:flex;flex-direction:column;align-items:center;justify-content:space-between}  
+.game:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 28%,#ffffff45,transparent 48%);pointer-events:none}  
+.game .game-art{height:94px;width:100%;display:flex;align-items:center;justify-content:center;font-size:58px;filter:drop-shadow(0 5px 5px #00154c88);position:relative}  
+.game .game-name{position:relative;font-size:15px;font-weight:900;text-shadow:0 2px 4px #00164f}  
+.game button{width:100%;margin:8px 0 0;background:linear-gradient(90deg,#ffd43b,#ff9f1c);color:#17245a;box-shadow:0 3px 10px #001b5a66}  
+.game[data-game="k3"]{background:linear-gradient(145deg,#082d8c,#007bff)}.game[data-game="wheel"]{background:linear-gradient(145deg,#7b087f,#ed2a8c)}.game[data-game="treasure"]{background:linear-gradient(145deg,#7b3900,#e8a400)}.game[data-game="wingo"]{background:linear-gradient(145deg,#9b143f,#f34a4a)}.game[data-game="5d"]{background:linear-gradient(145deg,#075b9b,#08b8d4)}.game[data-game="trx"]{background:linear-gradient(145deg,#3b167e,#9b4be8)}.game[data-game="moto"]{background:linear-gradient(145deg,#9c2800,#ff8c24)}.game[data-game="crash"]{background:linear-gradient(145deg,#092b9c,#168cff)}.game[data-game="dice"]{background:linear-gradient(145deg,#064b35,#16a36a)}.game[data-game="slot"]{background:linear-gradient(145deg,#68108d,#c02cff)}.game[data-game="plinko"]{background:linear-gradient(145deg,#650c9c,#e52cff)}  
+.request{background:#fbfcff;border:1px solid #e0e7f3;border-radius:12px;padding:12px;margin:9px 0;overflow-wrap:anywhere}  
+.result{background:#edf4ff;border-radius:12px;text-align:center;padding:18px;margin:12px 0;font-size:20px;font-weight:bold;color:#17468f;min-height:60px}  
+.rocket{background:#f4eaff;border:1px solid #e5d1fa;border-radius:12px;padding:14px;text-align:center;margin:12px 0}  
+.rocket-logo{background:#8b2bbd;color:white;border-radius:50%;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;font-size:25px}  
+.pay-methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.pay-methods button{margin:0;padding:13px 5px;background:#edf3ff;color:#183c83;border:2px solid #d7e4fa;box-shadow:none}.pay-methods button.selected{border-color:#075be8;background:#dceaff;outline:2px solid #075be833}.pay-display{background:#f4f7ff;border:1px solid #d8e4f7;border-radius:13px;padding:15px;text-align:center;margin:10px 0}.pay-display strong{font-size:22px;letter-spacing:1px;display:block;margin-top:7px;color:#102d70}  
+.wheel{width:150px;height:150px;border-radius:50%;margin:15px auto;background:conic-gradient(#f44336 0 60deg,#ffc107 60deg 120deg,#2196f3 120deg 180deg,#4caf50 180deg 240deg,#9c27b0 240deg 300deg,#ff9800 300deg);border:7px solid white;display:flex;align-items:center;justify-content:center;font-size:35px}  
+.member-actions{display:flex;flex-wrap:wrap;gap:5px}.member-actions button{font-size:12px}  
+.k3-box{background:#f6f9ff;border:1px solid #dce7fb;border-radius:14px;padding:13px;margin:12px 0}  
+.k3-clock{font-size:30px;font-weight:bold;text-align:center;color:#17468f;margin:8px}  
+.k3-dice{display:flex;justify-content:center;gap:10px;font-size:42px;margin:12px}  
+.k3-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.k3-options button{margin:0}.k3-options button.selected{outline:3px solid #ffbd35;background:#102d70;color:white}  
+.k3-history{font-size:13px;border-top:1px solid #e0e7f3;padding:8px 0}  
+.aviator-box{background:#101014;border:1px solid #38383f;border-radius:18px;padding:14px;color:white;margin:12px 0;text-align:center;overflow:hidden}  
+.aviator-stage{height:280px;position:relative;border-radius:14px;background:radial-gradient(ellipse at 75% 20%,#54202a 0,transparent 45%),linear-gradient(145deg,#241116,#09090e 70%);overflow:hidden;margin:12px 0;border:1px solid #62303a}  
+.aviator-stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px);background-size:35px 35px}  
+.aviator-stage:after{content:"";position:absolute;width:130%;height:220%;left:5%;top:60%;border-top:3px solid #ff354d;border-radius:50% 0 0 0;transform:rotate(-18deg);box-shadow:0 -5px 18px #ff304d55}  
+.aviator-plane{position:absolute;left:8%;bottom:25px;font-size:54px;color:#ff304d;text-shadow:0 0 15px #ff304d,0 4px 8px #000;z-index:3;transition:left .1s linear,bottom .1s linear}  
+.aviator-mult{font-size:48px;font-weight:900;color:#fff;text-shadow:0 0 15px #ff304d;position:absolute;inset:35px 0 auto;z-index:3}  
+.aviator-state{font-weight:bold;color:#f5dce0;margin:10px 0}.aviator-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.aviator-controls button{margin:0;min-height:46px}.aviator-crash{color:#ff6478}  
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.game{min-height:180px}.game .game-art{height:110px;font-size:68px}}  
+@media(max-width:450px){.menu{grid-template-columns:repeat(3,1fr)}main{padding:0 9px}.card{padding:13px}.game{min-height:150px}.game .game-art{height:82px;font-size:52px}}  .admin-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .admin-menu button{min-height:48px;font-weight:700}
 .admin-tab{scroll-margin-top:12px}
 
-/* Royal Invest BD premium mobile dashboard refresh */
+/* Royal Invest BD premium mobile dashboard refresh /
 body{padding-bottom:88px;background:radial-gradient(ellipse at 50% -10%,#168cff 0,#0752cf 38%,#06165b 100%);font-family:Arial,"Noto Sans Bengali",sans-serif}
 header{position:relative;text-align:left;padding:13px 112px 12px 76px;min-height:96px;background:linear-gradient(115deg,#06145a,#0639ad 58%,#0878ed);border-bottom:3px solid #00e5ff;display:flex;flex-direction:column;justify-content:center}
 header:before{content:"👑";position:absolute;left:14px;top:17px;font-size:48px;filter:drop-shadow(0 0 8px #ffd43b)}
@@ -79,7 +76,7 @@ main{max-width:720px;margin:12px auto;padding:0 10px}
 .bottom-nav{position:fixed;z-index:50;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(110deg,#06145b,#0739a8);border:2px solid #00dfff;border-bottom:0;border-radius:23px 23px 0 0;box-shadow:0 -5px 20px #00134d88}
 .bottom-nav button{background:transparent;box-shadow:none;border:0;border-right:1px solid #00bfff;border-radius:0;margin:0;padding:5px 2px;color:#fff;font-size:11px}.bottom-nav button:last-child{border:0}.bottom-nav .nav-icon{display:block;font-size:23px;margin-bottom:3px}
 .notice{line-height:1.55}.hidden{display:none!important}
-/* Screenshot-matched member home layout */
+/ Screenshot-matched member home layout */
 .dashboard-hero{grid-template-columns:76px minmax(0,1fr) minmax(112px,auto);gap:10px;align-items:center;padding:12px 14px;min-height:154px}
 .dashboard-hero .hero-avatar{width:72px;height:72px;border-radius:50%;border:4px solid #00e5ff;background:linear-gradient(145deg,#b9f0ff,#087cf5);display:grid;place-items:center;font-size:43px;box-shadow:0 0 14px #00dfff88}
 .dashboard-hero .hero-info{min-width:0}.dashboard-hero h2{font-size:clamp(16px,4.2vw,22px);white-space:nowrap}.dashboard-hero p{font-size:clamp(10px,2.7vw,14px);line-height:1.4}.dashboard-hero .hero-balance{min-width:112px;padding-left:10px}.hero-balance strong{font-size:clamp(23px,5.5vw,32px)}
@@ -93,119 +90,117 @@ main{max-width:720px;margin:12px auto;padding:0 10px}
 @media(min-width:560px){.games-shell .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.game{min-height:175px}.game .game-art{height:100px;font-size:62px}}
 @media(max-width:370px){.dashboard-hero{grid-template-columns:1fr}.dashboard-hero .hero-balance{border-left:0;border-top:1px solid #00dfff;padding:9px 0 0}.menu{grid-template-columns:repeat(2,1fr)}}
 
-
 .telegram-contact{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:12px 0 16px;padding:14px 16px;border:2px solid #54d7ff;border-radius:16px;background:linear-gradient(110deg,#168de4,#0754c9);color:#fff;text-decoration:none;font-weight:800;font-size:16px;box-shadow:0 5px 18px #001d6655}.telegram-contact small{font-size:12px;font-weight:600;opacity:.9}
 </style>
-</head>
-<body>
-<header><h1>Royal <span>Invest BD</span></h1><p>Play • Explore • Virtual Games</p><div class="header-tools"><button type="button" onclick="document.getElementById('announcements').scrollIntoView({behavior:'smooth'})" aria-label="নোটিফিকেশন">🔔<span class="notif-count">3</span></button><button type="button" class="mini-avatar" onclick="document.getElementById('profilePanel').classList.remove('hidden');document.getElementById('profilePanel').scrollIntoView({behavior:'smooth'})" aria-label="প্রোফাইল">👤</button></div></header>
-<main>
-<section id="auth"><div class="card"><h2>🔐 অ্যাকাউন্ট লগইন</h2><input id="email" type="email" placeholder="আপনার ইমেইল"><input id="password" type="password" placeholder="পাসওয়ার্ড"><div class="row"><button onclick="login()">লগইন</button><button class="secondary" onclick="register()">নতুন অ্যাকাউন্ট</button></div><button class="secondary" style="width:100%" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</button><p id="authMsg" class="muted"></p></div></section>
-<section id="dashboard" class="hidden">
-<div class="dashboard-hero"><div class="hero-avatar">👤</div><div class="hero-info"><h2>স্বাগতম, <span id="memberNameHero">সদস্য</span></h2><p>✉️ <span id="memberEmailHero">লোড হচ্ছে...</span></p><p>♟ সদস্য কোড: <span id="memberCodeHero">—</span></p></div><div class="hero-balance">মোট ভার্চুয়াল কয়েন<strong id="balance">লোড হচ্ছে...</strong><small>🪙 শুধু ভার্চুয়াল</small></div></div>
-<div class="announcement-strip">📢 ঘোষণা: Royal Invest BD — ভার্চুয়াল গেমিং প্ল্যাটফর্ম ➜</div>
-<div id="newFeaturesPanel" class="hidden"><div class="card" id="rewardsPanel">
-  <h2>🎁 দৈনিক পুরস্কার ও VIP</h2>
-  <p>আজকের ফ্রি কয়েন: <b>১০০</b></p>
-  <button id="dailyRewardBtn" onclick="claimDailyReward()">আজকের ১০০ কয়েন নিন</button>
-  <p id="dailyRewardMsg" class="muted"></p>
-  <p>আপনার VIP লেভেল: <b id="vipLevel">Bronze</b></p>
-  <p class="muted" id="vipProgress">গেম খেলার হিসাব অনুযায়ী VIP লেভেল নির্ধারিত হবে।</p>
-</div>
-<div class="card" id="invitePanel">
-  <h2>🤝 বন্ধু আমন্ত্রণ</h2>
-  <p class="muted">আপনার লিংক দিয়ে নতুন সদস্য যোগ দিলে আপনি ৫০০ এবং নতুন সদস্য ২০০ কয়েন বোনাস পাবে। শুধু ডেমো কয়েন।</p>
-  <input id="inviteLink" readonly>
-  <button class="secondary" onclick="copyInviteLink()">আমন্ত্রণ লিংক কপি করুন</button>
-  <p id="inviteMsg" class="muted"></p>
-</div>
-<div class="card" id="gameHistoryPanel">
-  <h2>📜 গেমের ইতিহাস</h2>
-  <div id="gameHistory">ইতিহাস লোড হচ্ছে...</div>
-</div></div>
-<div class="quick-actions"><button class="virtual-add" onclick="togglePanel('depositPanel')">💰 ডিপোজিট<br><small>অনুশীলন</small></button><button class="virtual-use" onclick="togglePanel('withdrawPanel')">🏧 উত্তোলন<br><small>অনুশীলন</small></button></div>
-<div class="dashboard-shortcuts"><button onclick="document.getElementById('gameHistoryPanel').classList.remove('hidden');document.getElementById('newFeaturesPanel').classList.remove('hidden');document.getElementById('gameHistoryPanel').scrollIntoView({behavior:'smooth'})"><span class="shortcut-icon">📋</span>লেনদেন ইতিহাস</button><button onclick="togglePanel('profilePanel');document.getElementById('profilePanel').scrollIntoView({behavior:'smooth'})"><span class="shortcut-icon">👤</span>প্রোফাইল</button><button onclick="document.getElementById('announcements').scrollIntoView({behavior:'smooth'})"><span class="shortcut-icon">🎧</span>সাহায্য কেন্দ্র</button><button onclick="openNewFeatures();document.getElementById('invitePanel').scrollIntoView({behavior:'smooth'})"><span class="shortcut-icon">🎁</span>রেফার করুন</button></div>
-<a class="telegram-contact" href="https://t.me/Mri_443" target="_blank" rel="noopener noreferrer">✈️ Telegram-এ যোগাযোগ করুন <small>@Mri_443</small></a>
-<div id="profilePanel" class="card hidden"><h2>👤 সদস্য ড্যাশবোর্ড</h2><p>স্বাগতম, <b id="memberName"></b></p><p>ইমেইল: <b id="memberEmail"></b></p><p>সদস্য কোড: <b id="memberCode"></b></p><p class="muted">রেফারেল লিংক</p><input id="refLink" readonly><button class="secondary" onclick="copyReferral()">লিংক কপি করুন</button></div>
-<div id="depositPanel" class="card hidden"><h2>💰 ডিপোজিট</h2><div class="notice">এটি শুধু ভার্চুয়াল। বাস্তব টাকা পাঠাবেন। নিচের নম্বরগুলো কেবল প্রদর্শনের জন্য; এই ওয়েবসাইটে বাস্তব পেমেন্ট গ্রহণ বা যাচাই হয়।</div><h3>পেমেন্ট অপশন নির্বাচন করুন</h3><div class="pay-methods"><button type="button" id="methodRocket" class="selected" onclick="selectDepositMethod('Rocket')">🚀 Rocket</button><button type="button" id="methodNagad" onclick="selectDepositMethod('Nagad')">🟠 নগদ</button><button type="button" id="methodBkash" onclick="selectDepositMethod('bKash')">🩷 বিকাশ</button></div><div class="pay-display"><div id="payMethodTitle">🚀 Rocket (শুধু নমুনা)</div><strong id="payMethodNumber">01880890459</strong><button type="button" class="secondary" onclick="copyPaymentNumber()">নম্বর কপি করুন</button><p id="payCopyMsg" class="muted"></p></div><input id="depositAmount" type="number" min="1" max="100000" placeholder="ডেমো কয়েনের পরিমাণ"><input id="demoTransactionId" maxlength="40" placeholder="নমুনা রেফারেন্স (বাস্তব পেমেন্ট নয়)"><button style="width:100%" onclick="submitDeposit()">ভার্চুয়াল অনুরোধ জমা দিন</button><p id="depositMsg" class="muted"></p><h3>আমার আবেদন</h3><div id="myDeposits"></div></div>
-<div id="withdrawPanel" class="card hidden"><h2>🏧 উত্তোলন</h2><div class="notice">এটি শুধু ভার্চুয়াল কয়েন কমানোর অনুশীলন। আসল টাকা উত্তোলন হয় না।</div><input id="withdrawAmount" type="number" min="1" placeholder="কত পরিমাণ কমাবেন?"><button onclick="demoWithdraw()">ভার্চুয়াল ব্যবহার</button><p id="withdrawMsg" class="muted"></p></div>
-<div class="games-shell"><div class="section-heading"><h2>🎮 আমাদের সকল গেম</h2><span>সব গেম দেখুন ➜</span></div><p style="color:#d9f7ff;font-size:12px;margin:0 0 10px">গেম বেছে নিন • শুধু ভার্চুয়াল কয়েন</p><div class="grid" id="gamesGrid"></div></div>
-<div id="gamePanel" class="card hidden"><h2 id="gameTitle"></h2><p id="gameDesc" class="muted"></p><div id="wheel" class="wheel hidden">🎡</div><div class="result" id="gameResult">খেলার জন্য কয়েন নির্বাচন করুন</div><input id="betAmount" type="number" min="10" value="100"><div class="row"><button class="secondary" onclick="setBet(50)">৫০</button><button class="secondary" onclick="setBet(100)">১০০</button><button class="secondary" onclick="setBet(500)">৫০০</button></div><button id="playButton" style="width:100%" onclick="playGame()">গেম খেলুন</button><button class="secondary" style="width:100%" onclick="closeGamePanel()">বন্ধ করুন</button><p id="gameMsg" class="muted"></p></div>
-<div class="card"><h2>📢 ঘোষণা</h2><div id="announcements" class="muted">কোনো ঘোষণা নেই।</div></div><div class="card"><button class="danger" style="width:100%" onclick="logout()">লগআউট</button></div>
-</section>
-<section id="adminPanel" class="hidden">
-<div class="card"><h2>🛡️ Royal Invest BD — Admin Dashboard</h2><p class="notice">এখানকার সব ব্যালেন্স ও গেমের হিসাব ভার্চুয়াল কয়েন।</p>
-<div class="menu admin-menu">
-<button onclick="openAdminTab('adminOverview')">📊 ওভারভিউ</button>
-<button onclick="openAdminTab('adminMembers')">👥 সদস্য</button>
-<button onclick="openAdminTab('adminDepositsTab')">💰 ভার্চুয়াল অনুরোধ</button>
-<button onclick="openAdminTab('adminAnnouncementsTab')">📢 ঘোষণা</button>
-<button onclick="openAdminTab('adminGameReports')">🎮 গেম রিপোর্ট</button>
-<button onclick="openAdminTab('adminToolsInfo')">⚙️ অন্যান্য টুল</button>
-</div></div>
-<div class="card admin-tab" id="adminOverview">
-<h3>📊 ড্যাশবোর্ড পরিসংখ্যান</h3>
-<div class="grid">
-<div class="request"><small>মোট সদস্য</small><h2 id="statMembers">লোড হয়নি</h2></div>
-<div class="request"><small>সক্রিয় সদস্য</small><h2 id="statActive">লোড হয়নি</h2></div>
-<div class="request"><small>নিষ্ক্রিয় সদস্য</small><h2 id="statDisabled">লোড হয়নি</h2></div>
-<div class="request"><small>মোট ডেমো কয়েন</small><h2 id="statCoins">লোড হয়নি</h2></div>
-<div class="request"><small>মোট গেম রেকর্ড</small><h2 id="statGames">লোড হয়নি</h2></div>
-</div>
-<button class="secondary" onclick="loadAdminOverview()">রিফ্রেশ পরিসংখ্যান</button>
-</div>
-<div class="card admin-tab hidden" id="adminMembers">
-<h3>👥 সদস্য নিয়ন্ত্রণ</h3><input id="memberSearch" placeholder="ইমেইল বা নাম দিয়ে খুঁজুন" oninput="filterMembers()"><div id="membersList">লোড হচ্ছে...</div>
-</div>
-<div class="card admin-tab hidden" id="adminDepositsTab">
-<h3>💰 ভার্চুয়াল অনুরোধ</h3><div id="adminDeposits">লোড হচ্ছে...</div>
-</div>
-<div class="card admin-tab hidden" id="adminAnnouncementsTab">
-<h3>📢 ঘোষণা পরিচালনা</h3><textarea id="announcementText" placeholder="নতুন ঘোষণা লিখুন"></textarea><button onclick="publishAnnouncement()">প্রকাশ করুন</button><p id="adminMsg" class="muted"></p><h3>প্রকাশিত ঘোষণা</h3><div id="adminAnnouncements"></div>
-</div>
-<div class="card admin-tab hidden" id="adminGameReports">
-<h3>🎮 গেমের রিপোর্ট</h3><p class="muted">সদস্যদের সাম্প্রতিক গেমের রেকর্ড।</p><button class="secondary" onclick="loadAdminGameReports()">রিপোর্ট রিফ্রেশ</button><div id="adminGameHistory">লোড হচ্ছে...</div>
-</div>
-<div class="card admin-tab hidden" id="adminToolsInfo">
-<h3>⚙️ অন্যান্য অ্যাডমিন টুল</h3>
-<div class="request">🔔 নতুন সদস্য ও আবেদন পর্যবেক্ষণ — ড্যাশবোর্ড ও আবেদন তালিকায় দেখুন।</div>
-<div class="request">🏆 VIP ও দৈনিক পুরস্কার — সদস্যের প্রোফাইল ও ডেমো কার্যক্রমে দেখা যাবে।</div>
-<div class="request">🤝 রেফারেল রিপোর্ট — পরবর্তী ধাপে নিরাপদ রেফারেল যাচাইসহ যোগ করা হবে।</div>
-<div class="request">🧾 অ্যাডমিন কার্যক্রম লগ — আলাদা নিরাপদ রেকর্ড ব্যবস্থা প্রয়োজন।</div>
-<div class="request">🛠️ মেইনটেন্যান্স, ব্যানার ও অ্যাডমিন পারমিশন — অতিরিক্ত Firestore নিয়ম ও সেটআপ প্রয়োজন।</div>
-</div>
-</section>
-<nav class="bottom-nav"><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="nav-icon">🏠</span>হোম</button><button onclick="document.getElementById('gamesGrid').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">🎮</span>গেমস</button><button onclick="document.getElementById('profilePanel').classList.remove('hidden');document.getElementById('profilePanel').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">📊</span>আমার হিসাব</button><button onclick="document.getElementById('newFeaturesPanel').classList.toggle('hidden');document.getElementById('newFeaturesPanel').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">⚙️</span>সেটিংস</button><button onclick="document.getElementById('announcements').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">🎧</span>সাপোর্ট</button></nav>
-</main>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig={apiKey:"AIzaSyC203hF2Zo53VY1RKxI69xuFK52Fgsgx-M",authDomain:"royal-invest-bd.firebaseapp.com",projectId:"royal-invest-bd",storageBucket:"royal-invest-bd.firebasestorage.app",messagingSenderId:"638820779582",appId:"1:638820779582:web:89ec75d1308178e780f36f",measurementId:"G-15P53J2CMP"};
-firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();const ADMIN_UID="ZdrxxXpGnierkCUTuie7BfdZ2kj2";
-let currentUser=null,memberData=null,allMembers=[],currentGame="",depositUnsub=null,annUnsub=null;
-const el=id=>document.getElementById(id),show=id=>el(id).classList.remove("hidden"),hide=id=>el(id).classList.add("hidden"),togglePanel=id=>el(id).classList.toggle("hidden");
-let selectedDepositMethod="Rocket";
-const demoPaymentNumbers={Rocket:"01880890459",Nagad:"01712-369545",bKash:"01712-369545"};
-function selectDepositMethod(method){selectedDepositMethod=method;const names={Rocket:"🚀 Rocket (শুধু নমুনা)",Nagad:"🟠 নগদ Demo",bKash:"🩷 বিকাশ Demo"};el("payMethodTitle").textContent=names[method];el("payMethodNumber").textContent=demoPaymentNumbers[method];["Rocket","Nagad","bKash"].forEach(m=>el(m==="bKash"?"methodBkash":"method"+m).classList.toggle("selected",m===method));el("payCopyMsg").textContent=""}
-function copyPaymentNumber(){const n=demoPaymentNumbers[selectedDepositMethod];if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(()=>el("payCopyMsg").textContent="নমুনা নম্বর কপি হয়েছে").catch(()=>el("payCopyMsg").textContent="নম্বর: "+n)}else{el("payCopyMsg").textContent="নম্বর: "+n}}
-async function register(){const email=el("email").value.trim(),password=el("password").value;if(!email||password.length<6){el("authMsg").textContent="ইমেইল দিন, পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";return}try{const refCode=new URLSearchParams(location.search).get("ref")||"";const c=await auth.createUserWithEmailAndPassword(email,password);const myCode=Math.random().toString(36).slice(2,10).toUpperCase();const newMember={uid:c.user.uid,email,name:email.split("@")[0],memberCode:myCode,demoBalance:refCode?200:0,disabled:false,totalWagered:0,lastDailyClaim:"",vipLevel:"Bronze",referredBy:refCode,createdAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection("members").doc(c.user.uid).set(newMember);if(refCode){const q=await db.collection("members").where("memberCode","==",refCode).limit(1).get();if(!q.empty&&q.docs[0].id!==c.user.uid){const inviter=q.docs[0].ref;const awardRef=inviter.collection("referrals").doc(c.user.uid);await db.runTransaction(async tx=>{const a=await tx.get(awardRef);if(!a.exists){const m=await tx.get(inviter);tx.set(awardRef,{newUid:c.user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp(),bonus:500});tx.update(inviter,{demoBalance:Number(m.data().demoBalance||0)+500})}}).catch(()=>{});}}}catch(e){el("authMsg").textContent=e.message}}
-async function login(){try{await auth.signInWithEmailAndPassword(el("email").value.trim(),el("password").value)}catch(e){el("authMsg").textContent=e.message}}
-async function resetPassword(){const e=el("email").value.trim();if(!e){el("authMsg").textContent="আগে ইমেইল লিখুন।";return}try{await auth.sendPasswordResetEmail(e);el("authMsg").textContent="রিসেট লিংক পাঠানো হয়েছে।"}catch(x){el("authMsg").textContent=x.message}}
-function openNewFeatures(){const p=el("newFeaturesPanel");p.classList.toggle("hidden");if(!p.classList.contains("hidden"))p.scrollIntoView({behavior:"smooth",block:"start"})}
-function logout(){if(typeof aviatorRound!=="undefined"&&aviatorRound)aviatorCrash();if(typeof k3Timer!=="undefined"&&k3Timer){clearInterval(k3Timer);k3Timer=null}auth.signOut()}function toggleAuth(){show("auth");hide("dashboard");hide("adminPanel")}
-function bal(){return Number(memberData?.demoBalance??0)}function showBal(){el("balance").textContent=bal().toLocaleString("en-US")}
-async function saveBal(n){n=Math.max(0,Math.floor(n));await db.collection("members").doc(currentUser.uid).update({demoBalance:n});memberData.demoBalance=n;showBal()}
-function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-async function claimDailyReward(){const btn=el("dailyRewardBtn");btn.disabled=true;try{const r=db.collection("members").doc(currentUser.uid);await db.runTransaction(async tx=>{const s=await tx.get(r);const data=s.data()||{};if(data.lastDailyClaim===todayKey())throw Error("আজকের ১০০ কয়েন ইতিমধ্যে নেওয়া হয়েছে।");tx.update(r,{demoBalance:Number(data.demoBalance||0)+100,lastDailyClaim:todayKey()})});const s=await r.get();memberData=s.data();showBal();el("dailyRewardMsg").textContent="সফল! ১০০ ডেমো কয়েন যোগ হয়েছে।";}catch(e){el("dailyRewardMsg").textContent=e.message}finally{btn.disabled=false;refreshDailyButton()}}
-function refreshDailyButton(){const claimed=memberData&&memberData.lastDailyClaim===todayKey();el("dailyRewardBtn").disabled=!!claimed;el("dailyRewardBtn").textContent=claimed?"আজকের পুরস্কার নেওয়া হয়েছে":"আজকের ১০০ কয়েন নিন";if(claimed)el("dailyRewardMsg").textContent="আগামীকাল আবার নিতে পারবেন।"}
-function vipFor(total){if(total>=100000)return "Diamond";if(total>=25000)return "Gold";if(total>=5000)return "Silver";return "Bronze"}
-function updateVip(){const total=Number(memberData.totalWagered||0),level=vipFor(total);el("vipLevel").textContent=level;const next=level==="Bronze"?5000:level==="Silver"?25000:level==="Gold"?100000:100000;el("vipProgress").textContent=level==="Diamond"?"সর্বোচ্চ VIP লেভেল": "মোট গেমে ব্যবহৃত ডেমো কয়েন: "+total.toLocaleString()+" • পরের লেভেল: "+next.toLocaleString()}
-function copyInviteLink(){const v=el("inviteLink").value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(()=>el("inviteMsg").textContent="লিংক কপি হয়েছে").catch(()=>{el("inviteLink").select();document.execCommand("copy");el("inviteMsg").textContent="লিংক কপি হয়েছে"})}else{el("inviteLink").select();document.execCommand("copy");el("inviteMsg").textContent="লিংক কপি হয়েছে"}}
-async function addGameHistory(game,spent,returned,outcome){try{await db.collection("gameHistory").add({uid:currentUser.uid,game,spent:Number(spent)||0,returned:Number(returned)||0,outcome:String(outcome||""),createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("members").doc(currentUser.uid).update({totalWagered:firebase.firestore.FieldValue.increment(Number(spent)||0)});memberData.totalWagered=Number(memberData.totalWagered||0)+(Number(spent)||0);updateVip();loadGameHistory()}catch(e){console.warn("History save failed",e.message)}}
-async function loadGameHistory(){try{const s=await db.collection("gameHistory").where("uid","==",currentUser.uid).limit(30).get();const b=el("gameHistory");b.innerHTML="";if(s.empty){b.textContent="এখনো কোনো গেম খেলা হয়নি।";return}const rows=s.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));rows.forEach(x=>{const p=document.createElement("p");p.className="request";const dt=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("bn-BD"):"";p.textContent=(x.game||"গেম")+" • খরচ "+(x.spent||0)+" • ফেরত "+(x.returned||0)+" • "+(x.outcome||"")+(dt?" • "+dt:"");b.appendChild(p)})}catch(e){el("gameHistory").textContent="ইতিহাস লোড হয়নি: "+e.message}}
 
-auth.onAuthStateChanged(async u=>{currentUser=u;if(depositUnsub){depositUnsub();depositUnsub=null}if(annUnsub){annUnsub();annUnsub=null}if(!u){toggleAuth();return}try{const ref=db.collection("members").doc(u.uid);let s=await ref.get();if(!s.exists){await ref.set({uid:u.uid,email:u.email||"",name:(u.email||"সদস্য").split("@")[0],memberCode:Math.random().toString(36).slice(2,10).toUpperCase(),demoBalance:0,disabled:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});s=await ref.get()}memberData=s.data();if(memberData.disabled===true&&u.uid!==ADMIN_UID){alert("এই অ্যাকাউন্টটি অ্যাডমিন সাময়িকভাবে নিষ্ক্রিয় করেছেন।");await auth.signOut();return}hide("auth");show("dashboard");showBal();el("memberName").textContent=memberData.name||"সদস্য";el("memberNameHero").textContent=memberData.name||"সদস্য";el("memberEmail").textContent=u.email||"";el("memberEmailHero").textContent=u.email||"";el("memberCode").textContent=memberData.memberCode||"—";el("memberCodeHero").textContent=memberData.memberCode||"—";el("refLink").value=location.href.split("?")[0]+"?ref="+(memberData.memberCode||"");el("inviteLink").value=el("refLink").value;refreshDailyButton();updateVip();loadGameHistory();watchMyDeposits();watchAnnouncements();if(u.uid===ADMIN_UID){show("adminPanel");openAdminTab("adminOverview");loadMembers();watchAdminDeposits();watchAdminAnnouncements()}else hide("adminPanel")}catch(e){alert("ডেটা লোড হয়নি: "+e.message)}});
+</head>  
+<body>  
+<header><h1>Royal <span>Invest BD</span></h1><p>Play • Explore • Virtual Games</p><div class="header-tools"><button type="button" onclick="document.getElementById('announcements').scrollIntoView({behavior:'smooth'})" aria-label="নোটিফিকেশন">🔔<span class="notif-count">3</span></button><button type="button" class="mini-avatar" onclick="document.getElementById('profilePanel').classList.remove('hidden');document.getElementById('profilePanel').scrollIntoView({behavior:'smooth'})" aria-label="প্রোফাইল">👤</button></div></header>  
+<main>  
+<section id="auth"><div class="card"><h2>🔐 অ্যাকাউন্ট লগইন</h2><input id="email" type="email" placeholder="আপনার ইমেইল"><input id="password" type="password" placeholder="পাসওয়ার্ড"><div class="row"><button onclick="login()">লগইন</button><button class="secondary" onclick="register()">নতুন অ্যাকাউন্ট</button></div><button class="secondary" style="width:100%" onclick="resetPassword()">পাসওয়ার্ড ভুলে গেছেন?</button><p id="authMsg" class="muted"></p></div></section>  
+<section id="dashboard" class="hidden">  
+<div class="dashboard-hero"><div class="hero-avatar">👤</div><div class="hero-info"><h2>স্বাগতম, <span id="memberNameHero">সদস্য</span></h2><p>✉️ <span id="memberEmailHero">লোড হচ্ছে...</span></p><p>♟ সদস্য কোড: <span id="memberCodeHero">—</span></p></div><div class="hero-balance">মোট ভার্চুয়াল কয়েন<strong id="balance">লোড হচ্ছে...</strong><small>🪙 শুধু ভার্চুয়াল</small></div></div>  
+<div class="announcement-strip">📢 ঘোষণা: Royal Invest BD — ভার্চুয়াল গেমিং প্ল্যাটফর্ম ➜</div>  
+<div id="newFeaturesPanel" class="hidden"><div class="card" id="rewardsPanel">  
+  <h2>🎁 দৈনিক পুরস্কার ও VIP</h2>  
+  <p>আজকের ফ্রি ডেমো কয়েন: <b>১০০</b></p>  
+  <button id="dailyRewardBtn" onclick="claimDailyReward()">আজকের ১০০ কয়েন নিন</button>  
+  <p id="dailyRewardMsg" class="muted"></p>  
+  <p>আপনার VIP লেভেল: <b id="vipLevel">Bronze</b></p>  
+  <p class="muted" id="vipProgress">গেম খেলার হিসাব অনুযায়ী VIP লেভেল নির্ধারিত হবে।</p>  
+</div>  
+<div class="card" id="invitePanel">  
+  <h2>🤝 বন্ধু আমন্ত্রণ</h2>  
+  <p class="muted">আপনার লিংক দিয়ে নতুন সদস্য যোগ দিলে আপনি ৫০০ এবং নতুন সদস্য ২০০ ডেমো কয়েন বোনাস পাবে। শুধু ডেমো কয়েন।</p>  
+  <input id="inviteLink" readonly>  
+  <button class="secondary" onclick="copyInviteLink()">আমন্ত্রণ লিংক কপি করুন</button>  
+  <p id="inviteMsg" class="muted"></p>  
+</div>  
+<div class="card" id="gameHistoryPanel">  
+  <h2>📜 গেমের ইতিহাস</h2>  
+  <div id="gameHistory">ইতিহাস লোড হচ্ছে...</div>  
+</div></div>  
+<div class="quick-actions"><button class="virtual-add" onclick="togglePanel('depositPanel')">💰 ডিপোজিট<br><small>ভার্চুয়াল অনুশীলন</small></button><button class="virtual-use" onclick="togglePanel('withdrawPanel')">🏧 উত্তোলন<br><small>ভার্চুয়াল অনুশীলন</small></button></div>  
+<div class="dashboard-shortcuts"><button onclick="document.getElementById('gameHistoryPanel').classList.remove('hidden');document.getElementById('newFeaturesPanel').classList.remove('hidden');document.getElementById('gameHistoryPanel').scrollIntoView({behavior:'smooth'})"><span class="shortcut-icon">📋</span>লেনদেন ইতিহাস</button><button onclick="togglePanel('profilePanel');document.getElementById('profilePanel').scrollIntoView({behavior:'smooth'})"><span class="shortcut-icon">👤</span>প্রোফাইল</button><button onclick="document.getElementById('announcements').scrollIntoView({behavior:'smooth'})"><span class="shortcut-icon">🎧</span>সাহায্য কেন্দ্র</button><button onclick="openNewFeatures();document.getElementById('invitePanel').scrollIntoView({behavior:'smooth'})"><span class="shortcut-icon">🎁</span>রেফার করুন</button></div>  
+<a class="telegram-contact" href="https://t.me/Mri_443" target="_blank" rel="noopener noreferrer">✈️ Telegram-এ যোগাযোগ করুন <small>@Mri_443</small></a>  
+<div id="profilePanel" class="card hidden"><h2>👤 সদস্য ড্যাশবোর্ড</h2><p>স্বাগতম, <b id="memberName"></b></p><p>ইমেইল: <b id="memberEmail"></b></p><p>সদস্য কোড: <b id="memberCode"></b></p><p class="muted">রেফারেল লিংক</p><input id="refLink" readonly><button class="secondary" onclick="copyReferral()">লিংক কপি করুন</button></div>  
+<div id="depositPanel" class="card hidden"><h2>💰 ডিপোজিট</h2><div class="notice">এটি শুধু ভার্চুয়াল ডেমো। কোনো বাস্তব টাকা পাঠাবেন না। নিচের নম্বরগুলো কেবল নমুনা প্রদর্শনের জন্য; এই ওয়েবসাইটে কোনো বাস্তব পেমেন্ট গ্রহণ বা যাচাই হয় না।</div><h3>পেমেন্ট অপশন নির্বাচন করুন</h3><div class="pay-methods"><button type="button" id="methodRocket" class="selected" onclick="selectDepositMethod('Rocket')">🚀 Rocket</button><button type="button" id="methodNagad" onclick="selectDepositMethod('Nagad')">🟠 নগদ</button><button type="button" id="methodBkash" onclick="selectDepositMethod('bKash')">🩷 বিকাশ</button></div><div class="pay-display"><div id="payMethodTitle">🚀 Rocket (শুধু নমুনা)</div><strong id="payMethodNumber">01880890459</strong><button type="button" class="secondary" onclick="copyPaymentNumber()">নম্বর কপি করুন</button><p id="payCopyMsg" class="muted"></p></div><input id="depositAmount" type="number" min="1" max="100000" placeholder="ডেমো কয়েনের পরিমাণ"><input id="demoTransactionId" maxlength="40" placeholder="নমুনা রেফারেন্স (বাস্তব পেমেন্ট নয়)"><button style="width:100%" onclick="submitDeposit()">ভার্চুয়াল অনুরোধ জমা দিন</button><p id="depositMsg" class="muted"></p><h3>আমার আবেদন</h3><div id="myDeposits"></div></div>  
+<div id="withdrawPanel" class="card hidden"><h2>🏧 উত্তোলন</h2><div class="notice">এটি শুধু ভার্চুয়াল কয়েন কমানোর অনুশীলন। আসল টাকা উত্তোলন হয় না।</div><input id="withdrawAmount" type="number" min="1" placeholder="কত ডেমো কয়েন কমাবেন?"><button onclick="demoWithdraw()">ভার্চুয়াল কয়েন ব্যবহার</button><p id="withdrawMsg" class="muted"></p></div>  
+<div class="games-shell"><div class="section-heading"><h2>🎮 আমাদের সকল গেম</h2><span>সব গেম দেখুন ➜</span></div><p style="color:#d9f7ff;font-size:12px;margin:0 0 10px">গেম বেছে নিন • শুধু ভার্চুয়াল কয়েন</p><div class="grid" id="gamesGrid"></div></div>  
+<div id="gamePanel" class="card hidden"><h2 id="gameTitle"></h2><p id="gameDesc" class="muted"></p><div id="wheel" class="wheel hidden">🎡</div><div class="result" id="gameResult">খেলার জন্য কয়েন নির্বাচন করুন</div><input id="betAmount" type="number" min="10" value="100"><div class="row"><button class="secondary" onclick="setBet(50)">৫০</button><button class="secondary" onclick="setBet(100)">১০০</button><button class="secondary" onclick="setBet(500)">৫০০</button></div><button id="playButton" style="width:100%" onclick="playGame()">গেম খেলুন</button><button class="secondary" style="width:100%" onclick="closeGamePanel()">বন্ধ করুন</button><p id="gameMsg" class="muted"></p></div>  
+<div class="card"><h2>📢 ঘোষণা</h2><div id="announcements" class="muted">কোনো ঘোষণা নেই।</div></div><div class="card"><button class="danger" style="width:100%" onclick="logout()">লগআউট</button></div>  
+</section>  
+<section id="adminPanel" class="hidden">  
+<div class="card"><h2>🛡️ Royal Invest BD — Admin Dashboard</h2><p class="notice">এখানকার সব ব্যালেন্স ও গেমের হিসাব ভার্চুয়াল ডেমো কয়েন।</p>  
+<div class="menu admin-menu">  
+<button onclick="openAdminTab('adminOverview')">📊 ওভারভিউ</button>  
+<button onclick="openAdminTab('adminMembers')">👥 সদস্য</button>  
+<button onclick="openAdminTab('adminDepositsTab')">💰 ভার্চুয়াল অনুরোধ</button>  
+<button onclick="openAdminTab('adminAnnouncementsTab')">📢 ঘোষণা</button>  
+<button onclick="openAdminTab('adminGameReports')">🎮 গেম রিপোর্ট</button>  
+<button onclick="openAdminTab('adminToolsInfo')">⚙️ অন্যান্য টুল</button>  
+</div></div>  
+<div class="card admin-tab" id="adminOverview">  
+<h3>📊 ড্যাশবোর্ড পরিসংখ্যান</h3>  
+<div class="grid">  
+<div class="request"><small>মোট সদস্য</small><h2 id="statMembers">লোড হয়নি</h2></div>  
+<div class="request"><small>সক্রিয় সদস্য</small><h2 id="statActive">লোড হয়নি</h2></div>  
+<div class="request"><small>নিষ্ক্রিয় সদস্য</small><h2 id="statDisabled">লোড হয়নি</h2></div>  
+<div class="request"><small>মোট ডেমো কয়েন</small><h2 id="statCoins">লোড হয়নি</h2></div>  
+<div class="request"><small>মোট গেম রেকর্ড</small><h2 id="statGames">লোড হয়নি</h2></div>  
+</div>  
+<button class="secondary" onclick="loadAdminOverview()">রিফ্রেশ পরিসংখ্যান</button>  
+</div>  
+<div class="card admin-tab hidden" id="adminMembers">  
+<h3>👥 সদস্য নিয়ন্ত্রণ</h3><input id="memberSearch" placeholder="ইমেইল বা নাম দিয়ে খুঁজুন" oninput="filterMembers()"><div id="membersList">লোড হচ্ছে...</div>  
+</div>  
+<div class="card admin-tab hidden" id="adminDepositsTab">  
+<h3>💰 ভার্চুয়াল অনুরোধ</h3><div id="adminDeposits">লোড হচ্ছে...</div>  
+</div>  
+<div class="card admin-tab hidden" id="adminAnnouncementsTab">  
+<h3>📢 ঘোষণা পরিচালনা</h3><textarea id="announcementText" placeholder="নতুন ঘোষণা লিখুন"></textarea><button onclick="publishAnnouncement()">প্রকাশ করুন</button><p id="adminMsg" class="muted"></p><h3>প্রকাশিত ঘোষণা</h3><div id="adminAnnouncements"></div>  
+</div>  
+<div class="card admin-tab hidden" id="adminGameReports">  
+<h3>🎮 গেমের রিপোর্ট</h3><p class="muted">সদস্যদের সাম্প্রতিক ডেমো গেমের রেকর্ড।</p><button class="secondary" onclick="loadAdminGameReports()">রিপোর্ট রিফ্রেশ</button><div id="adminGameHistory">লোড হচ্ছে...</div>  
+</div>  
+<div class="card admin-tab hidden" id="adminToolsInfo">  
+<h3>⚙️ অন্যান্য অ্যাডমিন টুল</h3>  
+<div class="request">🔔 নতুন সদস্য ও আবেদন পর্যবেক্ষণ — ড্যাশবোর্ড ও আবেদন তালিকায় দেখুন।</div>  
+<div class="request">🏆 VIP ও দৈনিক পুরস্কার — সদস্যের প্রোফাইল ও ডেমো কার্যক্রমে দেখা যাবে।</div>  
+<div class="request">🤝 রেফারেল রিপোর্ট — পরবর্তী ধাপে নিরাপদ রেফারেল যাচাইসহ যোগ করা হবে।</div>  
+<div class="request">🧾 অ্যাডমিন কার্যক্রম লগ — আলাদা নিরাপদ রেকর্ড ব্যবস্থা প্রয়োজন।</div>  
+<div class="request">🛠️ মেইনটেন্যান্স, ব্যানার ও অ্যাডমিন পারমিশন — অতিরিক্ত Firestore নিয়ম ও সেটআপ প্রয়োজন।</div>  
+</div>  
+</section>  
+<nav class="bottom-nav"><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="nav-icon">🏠</span>হোম</button><button onclick="document.getElementById('gamesGrid').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">🎮</span>গেমস</button><button onclick="document.getElementById('profilePanel').classList.remove('hidden');document.getElementById('profilePanel').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">📊</span>আমার হিসাব</button><button onclick="document.getElementById('newFeaturesPanel').classList.toggle('hidden');document.getElementById('newFeaturesPanel').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">⚙️</span>সেটিংস</button><button onclick="document.getElementById('announcements').scrollIntoView({behavior:'smooth'})"><span class="nav-icon">🎧</span>সাপোর্ট</button></nav>  
+</main>  
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>  
+<script>  
+const firebaseConfig={apiKey:"AIzaSyC203hF2Zo53VY1RKxI69xuFK52Fgsgx-M",authDomain:"royal-invest-bd.firebaseapp.com",projectId:"royal-invest-bd",storageBucket:"royal-invest-bd.firebasestorage.app",messagingSenderId:"638820779582",appId:"1:638820779582:web:89ec75d1308178e780f36f",measurementId:"G-15P53J2CMP"};  
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();const ADMIN_UID="ZdrxxXpGnierkCUTuie7BfdZ2kj2";  
+let currentUser=null,memberData=null,allMembers=[],currentGame="",depositUnsub=null,annUnsub=null;  
+const el=id=>document.getElementById(id),show=id=>el(id).classList.remove("hidden"),hide=id=>el(id).classList.add("hidden"),togglePanel=id=>el(id).classList.toggle("hidden");  
+let selectedDepositMethod="Rocket";  
+const demoPaymentNumbers={Rocket:"01880890459",Nagad:"01712-369545",bKash:"01712-369545"};  
+function selectDepositMethod(method){selectedDepositMethod=method;const names={Rocket:"🚀 Rocket (শুধু নমুনা)",Nagad:"🟠 নগদ Demo",bKash:"🩷 বিকাশ Demo"};el("payMethodTitle").textContent=names[method];el("payMethodNumber").textContent=demoPaymentNumbers[method];["Rocket","Nagad","bKash"].forEach(m=>el(m==="bKash"?"methodBkash":"method"+m).classList.toggle("selected",m===method));el("payCopyMsg").textContent=""}  
+function copyPaymentNumber(){const n=demoPaymentNumbers[selectedDepositMethod];if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(n).then(()=>el("payCopyMsg").textContent="নমুনা নম্বর কপি হয়েছে").catch(()=>el("payCopyMsg").textContent="নম্বর: "+n)}else{el("payCopyMsg").textContent="নম্বর: "+n}}  
+async function register(){const email=el("email").value.trim(),password=el("password").value;if(!email||password.length<6){el("authMsg").textContent="ইমেইল দিন, পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।";return}try{const refCode=new URLSearchParams(location.search).get("ref")||"";const c=await auth.createUserWithEmailAndPassword(email,password);const myCode=Math.random().toString(36).slice(2,10).toUpperCase();const newMember={uid:c.user.uid,email,name:email.split("@")[0],memberCode:myCode,demoBalance:refCode?200:0,disabled:false,totalWagered:0,lastDailyClaim:"",vipLevel:"Bronze",referredBy:refCode,createdAt:firebase.firestore.FieldValue.serverTimestamp()};await db.collection("members").doc(c.user.uid).set(newMember);if(refCode){const q=await db.collection("members").where("memberCode","==",refCode).limit(1).get();if(!q.empty&&q.docs[0].id!==c.user.uid){const inviter=q.docs[0].ref;const awardRef=inviter.collection("referrals").doc(c.user.uid);await db.runTransaction(async tx=>{const a=await tx.get(awardRef);if(!a.exists){const m=await tx.get(inviter);tx.set(awardRef,{newUid:c.user.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp(),bonus:500});tx.update(inviter,{demoBalance:Number(m.data().demoBalance||0)+500})}}).catch(()=>{});}}}catch(e){el("authMsg").textContent=e.message}}  
+async function login(){try{await auth.signInWithEmailAndPassword(el("email").value.trim(),el("password").value)}catch(e){el("authMsg").textContent=e.message}}  
+async function resetPassword(){const e=el("email").value.trim();if(!e){el("authMsg").textContent="আগে ইমেইল লিখুন।";return}try{await auth.sendPasswordResetEmail(e);el("authMsg").textContent="রিসেট লিংক পাঠানো হয়েছে।"}catch(x){el("authMsg").textContent=x.message}}  
+function openNewFeatures(){const p=el("newFeaturesPanel");p.classList.toggle("hidden");if(!p.classList.contains("hidden"))p.scrollIntoView({behavior:"smooth",block:"start"})}  
+function logout(){if(typeof aviatorRound!=="undefined"&&aviatorRound)aviatorCrash();if(typeof k3Timer!=="undefined"&&k3Timer){clearInterval(k3Timer);k3Timer=null}auth.signOut()}function toggleAuth(){show("auth");hide("dashboard");hide("adminPanel")}  
+function bal(){return Number(memberData?.demoBalance??0)}function showBal(){el("balance").textContent=bal().toLocaleString("en-US")}  
+async function saveBal(n){n=Math.max(0,Math.floor(n));await db.collection("members").doc(currentUser.uid).update({demoBalance:n});memberData.demoBalance=n;showBal()}  
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}  
+async function claimDailyReward(){const btn=el("dailyRewardBtn");btn.disabled=true;try{const r=db.collection("members").doc(currentUser.uid);await db.runTransaction(async tx=>{const s=await tx.get(r);const data=s.data()||{};if(data.lastDailyClaim===todayKey())throw Error("আজকের ১০০ কয়েন ইতিমধ্যে নেওয়া হয়েছে।");tx.update(r,{demoBalance:Number(data.demoBalance||0)+100,lastDailyClaim:todayKey()})});const s=await r.get();memberData=s.data();showBal();el("dailyRewardMsg").textContent="সফল! ১০০ ডেমো কয়েন যোগ হয়েছে।";}catch(e){el("dailyRewardMsg").textContent=e.message}finally{btn.disabled=false;refreshDailyButton()}}  
+function refreshDailyButton(){const claimed=memberData&&memberData.lastDailyClaim===todayKey();el("dailyRewardBtn").disabled=!!claimed;el("dailyRewardBtn").textContent=claimed?"আজকের পুরস্কার নেওয়া হয়েছে":"আজকের ১০০ কয়েন নিন";if(claimed)el("dailyRewardMsg").textContent="আগামীকাল আবার নিতে পারবেন।"}  
+function vipFor(total){if(total>=100000)return "Diamond";if(total>=25000)return "Gold";if(total>=5000)return "Silver";return "Bronze"}  
+function updateVip(){const total=Number(memberData.totalWagered||0),level=vipFor(total);el("vipLevel").textContent=level;const next=level==="Bronze"?5000:level==="Silver"?25000:level==="Gold"?100000:100000;el("vipProgress").textContent=level==="Diamond"?"সর্বোচ্চ VIP লেভেল": "মোট গেমে ব্যবহৃত ডেমো কয়েন: "+total.toLocaleString()+" • পরের লেভেল: "+next.toLocaleString()}  
+function copyInviteLink(){const v=el("inviteLink").value;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(()=>el("inviteMsg").textContent="লিংক কপি হয়েছে").catch(()=>{el("inviteLink").select();document.execCommand("copy");el("inviteMsg").textContent="লিংক কপি হয়েছে"})}else{el("inviteLink").select();document.execCommand("copy");el("inviteMsg").textContent="লিংক কপি হয়েছে"}}  
+async function addGameHistory(game,spent,returned,outcome){try{await db.collection("gameHistory").add({uid:currentUser.uid,game,spent:Number(spent)||0,returned:Number(returned)||0,outcome:String(outcome||""),createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("members").doc(currentUser.uid).update({totalWagered:firebase.firestore.FieldValue.increment(Number(spent)||0)});memberData.totalWagered=Number(memberData.totalWagered||0)+(Number(spent)||0);updateVip();loadGameHistory()}catch(e){console.warn("History save failed",e.message)}}  
+async function loadGameHistory(){try{const s=await db.collection("gameHistory").where("uid","==",currentUser.uid).limit(30).get();const b=el("gameHistory");b.innerHTML="";if(s.empty){b.textContent="এখনো কোনো গেম খেলা হয়নি।";return}const rows=s.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));rows.forEach(x=>{const p=document.createElement("p");p.className="request";const dt=x.createdAt?.toDate?x.createdAt.toDate().toLocaleString("bn-BD"):"";p.textContent=(x.game||"গেম")+" • খরচ "+(x.spent||0)+" • ফেরত "+(x.returned||0)+" • "+(x.outcome||"")+(dt?" • "+dt:"");b.appendChild(p)})}catch(e){el("gameHistory").textContent="ইতিহাস লোড হয়নি: "+e.message}}  auth.onAuthStateChanged(async u=>{currentUser=u;if(depositUnsub){depositUnsub();depositUnsub=null}if(annUnsub){annUnsub();annUnsub=null}if(!u){toggleAuth();return}try{const ref=db.collection("members").doc(u.uid);let s=await ref.get();if(!s.exists){await ref.set({uid:u.uid,email:u.email||"",name:(u.email||"সদস্য").split("@")[0],memberCode:Math.random().toString(36).slice(2,10).toUpperCase(),demoBalance:0,disabled:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()});s=await ref.get()}memberData=s.data();if(memberData.disabled===true&&u.uid!==ADMIN_UID){alert("এই অ্যাকাউন্টটি অ্যাডমিন সাময়িকভাবে নিষ্ক্রিয় করেছেন।");await auth.signOut();return}hide("auth");show("dashboard");showBal();el("memberName").textContent=memberData.name||"সদস্য";el("memberNameHero").textContent=memberData.name||"সদস্য";el("memberEmail").textContent=u.email||"";el("memberEmailHero").textContent=u.email||"";el("memberCode").textContent=memberData.memberCode||"—";el("memberCodeHero").textContent=memberData.memberCode||"—";el("refLink").value=location.href.split("?")[0]+"?ref="+(memberData.memberCode||"");el("inviteLink").value=el("refLink").value;refreshDailyButton();updateVip();loadGameHistory();watchMyDeposits();watchAnnouncements();if(u.uid===ADMIN_UID){show("adminPanel");openAdminTab("adminOverview");loadMembers();watchAdminDeposits();watchAdminAnnouncements()}else hide("adminPanel")}catch(e){alert("ডেটা লোড হয়নি: "+e.message)}});
 function copyReferral(){el("refLink").select();document.execCommand("copy");alert("লিংক কপি হয়েছে")}
-functatchAnnouncements(){annUnsub=db.collection("announcements").orderBy("createdAt","desc").limit(30).onSnapshot(s=>{const b=el("announcements");b.innerHTML="";if(s.empty){b.textContent="কোনো ঘোষণা নেই";return}s.forEach(d=>{const p=document.createElement("p");p.textContent="📢 "+(d.data().text||"");b.appendChild(p)})},e=>el("announcements").textContent=e.message)}
+function watchAnnouncements(){annUnsub=db.collection("announcements").orderBy("createdAt","desc").limit(30).onSnapshot(s=>{const b=el("announcements");b.innerHTML="";if(s.empty){b.textContent="কোনো ঘোষণা নেই";return}s.forEach(d=>{const p=document.createElement("p");p.textContent="📢 "+(d.data().text||"");b.appendChild(p)})},e=>el("announcements").textContent=e.message)}
 function openAdminTab(id){document.querySelectorAll(".admin-tab").forEach(x=>x.classList.add("hidden"));show(id);if(id==="adminOverview")loadAdminOverview();if(id==="adminGameReports")loadAdminGameReports();if(id==="adminMembers")loadMembers();if(id==="adminDepositsTab")watchAdminDeposits();if(id==="adminAnnouncementsTab")watchAdminAnnouncements()}
 async function loadAdminOverview(){const ids=["statMembers","statActive","statDisabled","statCoins","statGames"];ids.forEach(id=>el(id).textContent="লোড হচ্ছে...");try{const ms=await db.collection("members").get();let active=0,disabled=0,coins=0;ms.forEach(d=>{const x=d.data()||{};if(x.disabled===true)disabled++;else active++;coins+=Number(x.demoBalance||0)});el("statMembers").textContent=ms.size.toLocaleString("bn-BD");el("statActive").textContent=active.toLocaleString("bn-BD");el("statDisabled").textContent=disabled.toLocaleString("bn-BD");el("statCoins").textContent=coins.toLocaleString("bn-BD");const gs=await db.collection("gameHistory").get();el("statGames").textContent=gs.size.toLocaleString("bn-BD")}catch(e){ids.forEach(id=>el(id).textContent="লোড হয়নি");console.warn("পরিসংখ্যান লোড হয়নি:",e.message)}}
 async function loadAdminGameReports(){const box=el("adminGameHistory");box.textContent="লোড হচ্ছে...";try{const snap=await db.collection("gameHistory").limit(100).get();box.innerHTML="";if(snap.empty){box.textContent="এখনো কোনো গেম রেকর্ড নেই।";return}const rows=snap.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));rows.forEach(x=>{const row=document.createElement("div");row.className="request";row.textContent=(x.game||"গেম")+" • UID: "+(x.uid||"—")+" • খরচ: "+(x.spent||0)+" • ফেরত: "+(x.returned||0)+" • ফলাফল: "+(x.outcome||"—");box.appendChild(row)})}catch(e){box.textContent="রিপোর্ট লোড হয়নি: "+e.message}}
@@ -228,113 +223,114 @@ const games={wingo:{title:"Win Go",desc:"রঙ ও সংখ্যার ডে
 function buildGames(){const b=el("gamesGrid");b.innerHTML="";const art={k3:"👑🎱",wheel:"🎡",treasure:"🧰",aviator:"✈️",crash:"🚀",dice:"🎲",slot:"🎰",plinko:"🔮",wingo:"🔴🟢", "5d":"🔢",trx:"⚡",moto:"🏍️"};["k3","wheel","treasure","aviator","crash","dice","slot","plinko","wingo","5d","trx","moto"].filter(k=>games[k]).forEach(k=>{const g=games[k];const d=document.createElement("div");d.className="game";d.dataset.game=k;const pic=document.createElement("div");pic.className="game-art";pic.textContent=art[k]||"🎮";const name=document.createElement("div");name.className="game-name";name.textContent=g.title;const btn=document.createElement("button");btn.textContent="▶ খেলুন";btn.onclick=()=>openGame(k);d.onclick=e=>{if(e.target!==btn)openGame(k)};d.append(pic,name,btn);b.appendChild(d)})}
 function openGame(k){currentGame=k;el("gameTitle").textContent=games[k].title;el("gameDesc").textContent=games[k].desc;el("gameResult").textContent="খেলার জন্য কয়েন নির্বাচন করুন";el("gameMsg").textContent="";hide("wheel");if(k==="wheel")show("wheel");show("gamePanel");el("gamePanel").scrollIntoView({behavior:"smooth"})}
 function setBet(n){el("betAmount").value=n}
-async function playGame(){const bet=Math.floor(Number(el("betAmount").value)),g=games[currentGame];if(!g||!Number.isInteger(bet)||bet<10||bet>bal()){el("gameMsg").textContent="কমপক্ষে ১০ কয়েন এবং ব্যালেন্সের মধ্যে পরিমাণ দিন";return}el("playButton").disabled=true;el("gameMsg").textContent="ফলাফল তৈরি হচ্ছে...";setTimeout(async()=>{try{const i=Math.floor(Math.random()*g.mul.length),payout=Math.floor(bet*g.mul[i]);await saveBal(bal()-bet+payout);el("gameResult").textContent=g.out[i];el("gameMsg").textContent="খরচ: "+bet+" • ফেরত: "+payout+" • "+(payout>=bet?"ফেরত/লাভ: ":"ক্ষতি: ")+Math.abs(payout-bet)+" ভার্চুয়াল কয়েন";addGameHistory(g.title,bet,payout,g.out[i])}catch(e){el("gameMsg").textContent=e.message}el("playButton").disabled=false},currentGame==="wheel"?900:400)}
+async function playGame(){const bet=Math.floor(Number(el("betAmount").value)),g=games[currentGame];if(!g||!Number.isInteger(bet)||bet<10||bet>bal()){el("gameMsg").textContent="কমপক্ষে ১০ কয়েন এবং ব্যালেন্সের মধ্যে পরিমাণ দিন";return}el("playButton").disabled=true;el("gameMsg").textContent="ফলাফল তৈরি হচ্ছে...";setTimeout(async()=>{try{const i=Math.floor(Math.random()g.mul.length),payout=Math.floor(betg.mul[i]);await saveBal(bal()-bet+payout);el("gameResult").textContent=g.out[i];el("gameMsg").textContent="খরচ: "+bet+" • ফেরত: "+payout+" • "+(payout>=bet?"ফেরত/লাভ: ":"ক্ষতি: ")+Math.abs(payout-bet)+" ভার্চুয়াল কয়েন";addGameHistory(g.title,bet,payout,g.out[i])}catch(e){el("gameMsg").textContent=e.message}el("playButton").disabled=false},currentGame==="wheel"?900:400)}
 buildGames();
 
-/* K3 timed demo game: a new 60-second round starts each minute. */
+/* K3 timed demo game: a new 60-second round starts each minute. /
 let k3Timer=null,k3Choice="",k3Pending=null,k3History=[];
 function k3Round(){return Math.floor(Date.now()/60000)}
-function k3Dice(round){let x=(round*9301+49297)%233280;const arr=[];for(let i=0;i<3;i++){x=(x*9301+49297)%233280;arr.push(Math.floor(x/233280*6)+1)}return arr}
+function k3Dice(round){let x=(round9301+49297)%233280;const arr=[];for(let i=0;i<3;i++){x=(x9301+49297)%233280;arr.push(Math.floor(x/2332806)+1)}return arr}
 function k3Category(d){const sum=d.reduce((a,b)=>a+b,0);return {sum,size:sum>=11?"বড়":"ছোট",parity:sum%2===0?"জোড়":"বিজোড়"}}
 function k3StartTimer(){if(k3Timer)clearInterval(k3Timer);k3Timer=setInterval(k3Update,250);k3Update()}
 function k3Update(){const now=Date.now(),remain=60000-(now%60000),round=k3Round();el("k3Countdown").textContent="পরবর্তী ফলাফল: "+String(Math.floor(remain/1000)).padStart(2,"0")+" সেকেন্ড";el("k3Round").textContent="রাউন্ড #"+(round+1);if(k3Pending&&k3Pending.round<round)k3Settle(k3Pending)}
 function k3Build(){const old=el("k3Area");if(old)old.remove();const area=document.createElement("div");area.id="k3Area";area.className="k3-box";area.innerHTML='<div class="notice">এটি ১ মিনিটের স্থানীয় ডেমো রাউন্ড। ফলাফল ও টাইমার বাস্তব অর্থের খেলা বা পেমেন্ট নয়।</div><div id="k3Round" class="muted" style="text-align:center"></div><div id="k3Countdown" class="k3-clock">লোড হচ্ছে...</div><p><b>আপনার অনুমান বাছাই করুন</b></p><div class="k3-options"><button type="button" data-k3="ছোট">ছোট (৪–১০)</button><button type="button" data-k3="বড়">বড় (১১–১৮)</button><button type="button" data-k3="জোড়">জোড়</button><button type="button" data-k3="বিজোড়">বিজোড়</button></div><p class="muted">প্রতি রাউন্ডে ১০ কয়েন বা তার বেশি ডেমো কয়েন বেছে নিন। রাউন্ড শেষ হওয়ার আগে অনুমান জমা দিতে হবে।</p><input id="k3Bet" type="number" min="10" value="100" placeholder="ডেমো কয়েন"><button id="k3Submit" style="width:100%" type="button">এই রাউন্ডে জমা দিন</button><div id="k3Result" class="result">ফলাফলের অপেক্ষায়</div><h3>সাম্প্রতিক ফলাফল</h3><div id="k3History"></div>';el("gameDesc").after(area);area.querySelectorAll("[data-k3]").forEach(b=>b.addEventListener("click",()=>{k3Choice=b.dataset.k3;area.querySelectorAll("[data-k3]").forEach(x=>x.classList.toggle("selected",x===b))}));el("k3Submit").onclick=k3Submit;el("k3History").innerHTML=k3History.length?k3History.join(""):"এখনো কোনো ফলাফল নেই";k3StartTimer()}
 function k3Submit(){if(k3Pending){el("k3Result").textContent="আগের রাউন্ডের ফলাফল আসা পর্যন্ত অপেক্ষা করুন";return}const bet=Math.floor(Number(el("k3Bet").value));if(!k3Choice){el("k3Result").textContent="আগে ছোট/বড়/জোড়/বিজোড় নির্বাচন করুন";return}if(!Number.isInteger(bet)||bet<10||bet>bal()){el("k3Result").textContent="১০ কয়েন বা তার বেশি, ব্যালেন্সের মধ্যে লিখুন";return}const round=k3Round();if(60000-(Date.now()%60000)<1500){el("k3Result").textContent="রাউন্ড শেষ হচ্ছে, পরের রাউন্ডে চেষ্টা করুন";return}k3Pending={round,bet,choice:k3Choice};el("k3Submit").disabled=true;el("k3Result").textContent="রাউন্ড #"+(round+1)+"-এ আপনার অনুমান জমা হয়েছে: "+k3Choice+" • ফলাফলের জন্য অপেক্ষা করুন";saveBal(bal()-bet).then(()=>{}).catch(e=>el("k3Result").textContent=e.message)}
-async function k3Settle(p){if(!k3Pending||k3Pending.round!==p.round)return;const dice=k3Dice(p.round),cat=k3Category(dice),won=p.choice===cat.size||p.choice===cat.parity,payout=won?p.bet*2:0;k3Pending=null;const line='<div class="k3-history">🎲 '+dice.join(" • ")+' = '+cat.sum+' | '+cat.size+' / '+cat.parity+' | '+(won?"আপনি জিতেছেন":"মেলেনি")+'</div>';k3History.unshift(line);k3History=k3History.slice(0,10);if(el("k3History"))el("k3History").innerHTML=k3History.join("");if(el("k3Result"))el("k3Result").textContent="🎲 "+dice.join(" • ")+" = "+cat.sum+" | "+cat.size+" / "+cat.parity+" — "+(won?"অনুমান মিলেছে! ফেরত "+payout+" ডেমো কয়েন":"অনুমান মেলেনি");if(won){try{await saveBal(bal()+payout)}catch(e){el("k3Result").textContent+=" (ব্যালেন্স আপডেট হয়নি: "+e.message+")"}}addGameHistory("K3",p.bet,payout,won?"জিতেছেন":"মেলেনি");if(el("k3Submit"))el("k3Submit").disabled=false;k3Choice="";if(el("k3Area"))el("k3Area").querySelectorAll("[data-k3]").forEach(b=>b.classList.remove("selected"))}
+async function k3Settle(p){if(!k3Pending||k3Pending.round!==p.round)return;const dice=k3Dice(p.round),cat=k3Category(dice),won=p.choice===cat.size||p.choice===cat.parity,payout=won?p.bet2:0;k3Pending=null;const line='<div class="k3-history">🎲 '+dice.join(" • ")+' = '+cat.sum+' | '+cat.size+' / '+cat.parity+' | '+(won?"আপনি জিতেছেন":"মেলেনি")+'</div>';k3History.unshift(line);k3History=k3History.slice(0,10);if(el("k3History"))el("k3History").innerHTML=k3History.join("");if(el("k3Result"))el("k3Result").textContent="🎲 "+dice.join(" • ")+" = "+cat.sum+" | "+cat.size+" / "+cat.parity+" — "+(won?"অনুমান মিলেছে! ফেরত "+payout+" ডেমো কয়েন":"অনুমান মেলেনি");if(won){try{await saveBal(bal()+payout)}catch(e){el("k3Result").textContent+=" (ব্যালেন্স আপডেট হয়নি: "+e.message+")"}}addGameHistory("K3",p.bet,payout,won?"জিতেছেন":"মেলেনি");if(el("k3Submit"))el("k3Submit").disabled=false;k3Choice="";if(el("k3Area"))el("k3Area").querySelectorAll("[data-k3]").forEach(b=>b.classList.remove("selected"))}
 let aviatorTimer=null;
 let aviatorCountdownTimer=null;
 let aviatorQueuedBet=0;
 const aviatorFlights={};
 let aviatorRecent=[];
 function aviatorBuild(){
-  const old=el("aviatorArea");if(old)old.remove();
-  const area=document.createElement("div");area.id="aviatorArea";area.className="aviator-box";
-  area.innerHTML='<div class="notice">শুধু ভার্চুয়াল ডেমো কয়েন। কোনো আসল টাকা, জমা বা উত্তোলন নেই।</div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#ff5268">✈ ROYAL FLIGHT</b><span style="color:#aaa;font-size:12px">DEMO MODE</span></div><div class="aviator-stage"><div id="aviatorMult1" class="aviator-mult">1.00x</div><div id="aviatorPlane1" class="aviator-plane">✈</div></div><div id="aviatorState1" class="aviator-state">বিমান প্রস্তুত হচ্ছে...</div><input id="aviatorBet" type="number" min="10" value="100" placeholder="ডেমো কয়েন"><div class="aviator-controls"><button id="aviatorStart1" type="button" disabled>অপেক্ষা করুন</button><button id="aviatorCash1" type="button" disabled style="background:linear-gradient(90deg,#ff354d,#a90022)">DEMO CASH OUT</button></div><div style="margin-top:15px;background:#19191f;padding:12px;border-radius:12px"><b>সাম্প্রতিক ফলাফল</b><div id="aviatorRecent" style="margin-top:10px;color:#ff7888">এখনো কোনো রাউন্ড নেই</div></div><p class="muted" style="color:#c9e7ff">প্রতি রাউন্ডে ১০ সেকেন্ড প্রস্তুতির সময়। ফ্লাইটের ফল ১০x–২০০x-এর মধ্যে ভার্চুয়াল র‍্যান্ডম ফলাফল।</p>';
-  el("gameDesc").after(area);
-  el("aviatorStart1").onclick=()=>aviatorQueueBet();
-  el("aviatorCash1").onclick=()=>aviatorCash(1);
-  aviatorRecentRender();
-  aviatorPreview(1);
+const old=el("aviatorArea");if(old)old.remove();
+const area=document.createElement("div");area.id="aviatorArea";area.className="aviator-box";
+area.innerHTML='<div class="notice">শুধু ভার্চুয়াল ডেমো কয়েন। কোনো আসল টাকা, জমা বা উত্তোলন নেই।</div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#ff5268">✈ ROYAL FLIGHT</b><span style="color:#aaa;font-size:12px">DEMO MODE</span></div><div class="aviator-stage"><div id="aviatorMult1" class="aviator-mult">1.00x</div><div id="aviatorPlane1" class="aviator-plane">✈</div></div><div id="aviatorState1" class="aviator-state">বিমান প্রস্তুত হচ্ছে...</div><input id="aviatorBet" type="number" min="10" value="100" placeholder="ডেমো কয়েন"><div class="aviator-controls"><button id="aviatorStart1" type="button" disabled>অপেক্ষা করুন</button><button id="aviatorCash1" type="button" disabled style="background:linear-gradient(90deg,#ff354d,#a90022)">DEMO CASH OUT</button></div><div style="margin-top:15px;background:#19191f;padding:12px;border-radius:12px"><b>সাম্প্রতিক ফলাফল</b><div id="aviatorRecent" style="margin-top:10px;color:#ff7888">এখনো কোনো রাউন্ড নেই</div></div><p class="muted" style="color:#c9e7ff">প্রতি রাউন্ডে ১০ সেকেন্ড প্রস্তুতির সময়। ফ্লাইটের ফল ১০x–২০০x-এর মধ্যে ভার্চুয়াল র‍্যান্ডম ফলাফল।</p>';
+el("gameDesc").after(area);
+el("aviatorStart1").onclick=()=>aviatorQueueBet();
+el("aviatorCash1").onclick=()=>aviatorCash(1);
+aviatorRecentRender();
+aviatorPreview(1);
 }
 function aviatorRecentRender(){const box=el("aviatorRecent");if(box)box.innerHTML=aviatorRecent.length?aviatorRecent.map(x=>'<span style="display:inline-block;background:#302027;border-radius:7px;padding:6px;margin:3px">'+x+'</span>').join(""):'এখনো কোনো রাউন্ড নেই'}
 function aviatorPreview(id){
-  if(aviatorFlights[id])return;
-  aviatorQueuedBet=0;
-  el("aviatorBet").disabled=false;
-  el("aviatorStart1").disabled=false;
-  el("aviatorCash1").disabled=true;
-  el("aviatorStart1").textContent="বাজি নিশ্চিত করুন";
-  aviatorBeginCountdown(id);
+if(aviatorFlights[id])return;
+aviatorQueuedBet=0;
+el("aviatorBet").disabled=false;
+el("aviatorStart1").disabled=false;
+el("aviatorCash1").disabled=true;
+el("aviatorStart1").textContent="বাজি নিশ্চিত করুন";
+aviatorBeginCountdown(id);
 }
 function aviatorBeginCountdown(id){
-  if(aviatorCountdownTimer)clearInterval(aviatorCountdownTimer);
-  let left=10;
-  el("aviatorState1").textContent="পরবর্তী ফ্লাইটের আগে বাজি দেওয়ার সময়: ১০ সেকেন্ড";
-  el("aviatorStart1").disabled=false;
-  el("aviatorStart1").textContent=aviatorQueuedBet?"বাজি নিশ্চিত হয়েছে ✓":"বাজি নিশ্চিত করুন";
-  el("aviatorBet").disabled=false;
-  aviatorCountdownTimer=setInterval(async()=>{
-    left--;
-    el("aviatorState1").textContent="বাজি দেওয়ার সময়: "+left+" সেকেন্ড";
-    if(left<=0){
-      clearInterval(aviatorCountdownTimer);aviatorCountdownTimer=null;
-      el("aviatorBet").disabled=true;el("aviatorStart1").disabled=true;
-      if(aviatorQueuedBet>0){const queued=aviatorQueuedBet;aviatorQueuedBet=0;el("aviatorBet").value=queued;await aviatorStart(id);}
-      else aviatorLaunchPreview(id);
-    }
-  },1000);
+if(aviatorCountdownTimer)clearInterval(aviatorCountdownTimer);
+let left=10;
+el("aviatorState1").textContent="পরবর্তী ফ্লাইটের আগে বাজি দেওয়ার সময়: ১০ সেকেন্ড";
+el("aviatorStart1").disabled=false;
+el("aviatorStart1").textContent=aviatorQueuedBet?"বাজি নিশ্চিত হয়েছে ✓":"বাজি নিশ্চিত করুন";
+el("aviatorBet").disabled=false;
+aviatorCountdownTimer=setInterval(async()=>{
+left--;
+el("aviatorState1").textContent="বাজি দেওয়ার সময়: "+left+" সেকেন্ড";
+if(left<=0){
+clearInterval(aviatorCountdownTimer);aviatorCountdownTimer=null;
+el("aviatorBet").disabled=true;el("aviatorStart1").disabled=true;
+if(aviatorQueuedBet>0){const queued=aviatorQueuedBet;aviatorQueuedBet=0;el("aviatorBet").value=queued;await aviatorStart(id);}
+else aviatorLaunchPreview(id);
+}
+},1000);
 }
 function aviatorQueueBet(){
-  if(aviatorFlights[1]||!aviatorCountdownTimer)return;
-  const bet=Math.floor(Number(el("aviatorBet").value));
-  if(!Number.isInteger(bet)||bet<10||bet>bal()){
-    el("aviatorState1").textContent="কমপক্ষে ১০ ভার্চুয়াল কয়েন এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return;
-  }
-  aviatorQueuedBet=bet;
-  el("aviatorStart1").textContent="বাজি নিশ্চিত হয়েছে ✓";
-  el("aviatorState1").textContent=bet+" ভার্চুয়াল কয়েনের বাজি পরবর্তী ফ্লাইটের জন্য রাখা হয়েছে";
+if(aviatorFlights[1]||!aviatorCountdownTimer)return;
+const bet=Math.floor(Number(el("aviatorBet").value));
+if(!Number.isInteger(bet)||bet<10||bet>bal()){
+el("aviatorState1").textContent="কমপক্ষে ১০ ভার্চুয়াল কয়েন এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return;
+}
+aviatorQueuedBet=bet;
+el("aviatorStart1").textContent="বাজি নিশ্চিত হয়েছে ✓";
+el("aviatorState1").textContent=bet+" ভার্চুয়াল কয়েনের বাজি পরবর্তী ফ্লাইটের জন্য রাখা হয়েছে";
 }
 function aviatorLaunchPreview(id){
-  aviatorFlights[id]={bet:0,mult:1,crash:10+Math.random()*190,started:Date.now(),preview:true};
-  el("aviatorState1").textContent="বিনা বাজিতে প্রিভিউ ফ্লাইট চলছে";
-  el("aviatorStart1").disabled=true;el("aviatorCash1").disabled=true;
-  if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
+aviatorFlights[id]={bet:0,mult:1,crash:10+Math.random()190,started:Date.now(),preview:true};
+el("aviatorState1").textContent="বিনা বাজিতে প্রিভিউ ফ্লাইট চলছে";
+el("aviatorStart1").disabled=true;el("aviatorCash1").disabled=true;
+if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
 }
 async function aviatorStart(id){
-  if(aviatorFlights[id])return;
-  const bet=Math.floor(Number(el("aviatorBet").value));
-  if(!Number.isInteger(bet)||bet<10||bet>bal()){el("aviatorState1").textContent="কমপক্ষে ১০ ডেমো কয়েন এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return}
-  try{await saveBal(bal()-bet)}catch(e){el("aviatorState1").textContent=e.message;return}
-  aviatorFlights[id]={bet,mult:1,crash:10+Math.random()*190,started:Date.now(),preview:false};
-  el("aviatorStart1").disabled=true;el("aviatorStart1").textContent="বিমান উড়ছে…";el("aviatorCash1").disabled=false;
-  el("aviatorState1").textContent="বিমান উড়ছে—সময়মতো DEMO CASH OUT চাপুন";
-  if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
+if(aviatorFlights[id])return;
+const bet=Math.floor(Number(el("aviatorBet").value));
+if(!Number.isInteger(bet)||bet<10||bet>bal()){el("aviatorState1").textContent="কমপক্ষে ১০ ডেমো কয়েন এবং বর্তমান ব্যালেন্সের মধ্যে পরিমাণ দিন";return}
+try{await saveBal(bal()-bet)}catch(e){el("aviatorState1").textContent=e.message;return}
+aviatorFlights[id]={bet,mult:1,crash:10+Math.random()190,started:Date.now(),preview:false};
+el("aviatorStart1").disabled=true;el("aviatorStart1").textContent="বিমান উড়ছে…";el("aviatorCash1").disabled=false;
+el("aviatorState1").textContent="বিমান উড়ছে—সময়মতো DEMO CASH OUT চাপুন";
+if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
 }
 function aviatorTick(){
-  const f=aviatorFlights[1];if(!f){if(aviatorTimer){clearInterval(aviatorTimer);aviatorTimer=null}return}
-  const elapsed=(Date.now()-f.started)/1000;
-  f.mult=Math.min(200,1+elapsed*.22+elapsed*elapsed*.035);
-  el("aviatorMult1").textContent=f.mult.toFixed(2)+"x";
-  el("aviatorPlane1").style.left=Math.min(82,8+elapsed*8)+"%";
-  el("aviatorPlane1").style.bottom=Math.min(190,25+elapsed*13)+"px";
-  if(f.mult>=f.crash||f.mult>=200)aviatorCrash(1);
+const f=aviatorFlights[1];if(!f){if(aviatorTimer){clearInterval(aviatorTimer);aviatorTimer=null}return}
+const elapsed=(Date.now()-f.started)/1000;
+f.mult=Math.min(200,1+elapsed.22+elapsedelapsed.035);
+el("aviatorMult1").textContent=f.mult.toFixed(2)+"x";
+el("aviatorPlane1").style.left=Math.min(82,8+elapsed8)+"%";
+el("aviatorPlane1").style.bottom=Math.min(190,25+elapsed13)+"px";
+if(f.mult>=f.crash||f.mult>=200)aviatorCrash(1);
 }
 function aviatorReset(id){delete aviatorFlights[id];if(aviatorTimer){clearInterval(aviatorTimer);aviatorTimer=null}}
 function aviatorCrash(id){
-  const f=aviatorFlights[id];if(!f)return;
-  aviatorReset(id);const crashAt=f.crash.toFixed(2);
-  el("aviatorMult1").textContent=crashAt+"x";el("aviatorPlane1").style.left="82%";el("aviatorPlane1").style.bottom="190px";
-  if(f.preview){el("aviatorState1").innerHTML='<span class="aviator-crash">প্রিভিউ ক্র্যাশ: '+crashAt+'x — এখন ডেমো ফ্লাইট শুরু করতে পারবেন</span>';el("aviatorStart1").disabled=true;el("aviatorStart1").textContent="বাজি নিশ্চিত করুন";aviatorBeginCountdown(id);}
-  else{el("aviatorState1").innerHTML='<span class="aviator-crash">ক্র্যাশ হয়েছে '+crashAt+'x-এ। '+f.bet+' ডেমো কয়েন খরচ হয়েছে।</span>';el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="পরের ফ্লাইট";el("aviatorCash1").disabled=true;aviatorRecent.unshift(crashAt+'x');aviatorRecent=aviatorRecent.slice(0,8);aviatorRecentRender();addGameHistory("Aviator",f.bet,0,"ক্র্যাশ "+crashAt+"x");aviatorBeginCountdown(id);}
+const f=aviatorFlights[id];if(!f)return;
+aviatorReset(id);const crashAt=f.crash.toFixed(2);
+el("aviatorMult1").textContent=crashAt+"x";el("aviatorPlane1").style.left="82%";el("aviatorPlane1").style.bottom="190px";
+if(f.preview){el("aviatorState1").innerHTML='<span class="aviator-crash">প্রিভিউ ক্র্যাশ: '+crashAt+'x — এখন ডেমো ফ্লাইট শুরু করতে পারবেন</span>';el("aviatorStart1").disabled=true;el("aviatorStart1").textContent="বাজি নিশ্চিত করুন";aviatorBeginCountdown(id);}
+else{el("aviatorState1").innerHTML='<span class="aviator-crash">ক্র্যাশ হয়েছে '+crashAt+'x-এ। '+f.bet+' ডেমো কয়েন খরচ হয়েছে।</span>';el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="পরের ফ্লাইট";el("aviatorCash1").disabled=true;aviatorRecent.unshift(crashAt+'x');aviatorRecent=aviatorRecent.slice(0,8);aviatorRecentRender();addGameHistory("Aviator",f.bet,0,"ক্র্যাশ "+crashAt+"x");aviatorBeginCountdown(id);}
 }
 async function aviatorCash(id){
-  const f=aviatorFlights[id];if(!f||f.preview)return;
-  const payout=Math.floor(f.bet*f.mult),m=f.mult;aviatorReset(id);
-  try{await saveBal(bal()+payout);el("aviatorMult1").textContent=m.toFixed(2)+"x";el("aviatorState1").textContent="ডেমো সংগ্রহ সফল: "+payout+" ভার্চুয়াল কয়েন";el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="পরের ফ্লাইট";el("aviatorCash1").disabled=true;aviatorRecent.unshift(m.toFixed(2)+"x ✓");aviatorRecent=aviatorRecent.slice(0,8);aviatorRecentRender();addGameHistory("Aviator",f.bet,payout,"সংগ্রহ "+m.toFixed(2)+"x");aviatorBeginCountdown(id);}catch(e){el("aviatorState1").textContent="ব্যালেন্স আপডেট হয়নি: "+e.message;el("aviatorStart1").disabled=false;el("aviatorCash1").disabled=true}
+const f=aviatorFlights[id];if(!f||f.preview)return;
+const payout=Math.floor(f.bet*f.mult),m=f.mult;aviatorReset(id);
+try{await saveBal(bal()+payout);el("aviatorMult1").textContent=m.toFixed(2)+"x";el("aviatorState1").textContent="ডেমো সংগ্রহ সফল: "+payout+" ভার্চুয়াল কয়েন";el("aviatorStart1").disabled=false;el("aviatorStart1").textContent="পরের ফ্লাইট";el("aviatorCash1").disabled=true;aviatorRecent.unshift(m.toFixed(2)+"x ✓");aviatorRecent=aviatorRecent.slice(0,8);aviatorRecentRender();addGameHistory("Aviator",f.bet,payout,"সংগ্রহ "+m.toFixed(2)+"x");aviatorBeginCountdown(id);}catch(e){el("aviatorState1").textContent="ব্যালেন্স আপডেট হয়নি: "+e.message;el("aviatorStart1").disabled=false;el("aviatorCash1").disabled=true}
 }
 function closeGamePanel(){if(aviatorFlights[1])aviatorCrash(1);if(k3Timer){clearInterval(k3Timer);k3Timer=null}hide("gamePanel")}
 const originalOpenGame=openGame;
 openGame=function(k){if(k!=="aviator"&&aviatorFlights[1])aviatorCrash(1);if(k!=="k3"){if(k3Timer){clearInterval(k3Timer);k3Timer=null}const a=el("k3Area");if(a)a.remove();el("betAmount").classList.remove("hidden");el("playButton").classList.remove("hidden");el("gameResult").classList.remove("hidden");el("gameMsg").classList.remove("hidden");el("gamePanel").querySelector(".row").classList.remove("hidden")}const av=el("aviatorArea");if(av)av.remove();if(k==="k3"){currentGame=k;el("gameTitle").textContent=games[k].title;el("gameDesc").textContent=games[k].desc;hide("wheel");el("betAmount").classList.add("hidden");el("playButton").classList.add("hidden");el("gameResult").classList.add("hidden");el("gameMsg").classList.add("hidden");el("gamePanel").querySelector(".row").classList.add("hidden");show("gamePanel");k3Build()}else if(k==="aviator"){currentGame=k;el("gameTitle").textContent=games[k].title;el("gameDesc").textContent=games[k].desc;hide("wheel");el("betAmount").classList.add("hidden");el("playButton").classList.add("hidden");el("gameResult").classList.add("hidden");el("gameMsg").classList.add("hidden");el("gamePanel").querySelector(".row").classList.add("hidden");show("gamePanel");aviatorBuild()}else originalOpenGame(k);el("gamePanel").scrollIntoView({behavior:"smooth"})};
 window.addEventListener("beforeunload",()=>{if(aviatorTimer)clearInterval(aviatorTimer);if(aviatorCountdownTimer)clearInterval(aviatorCountdownTimer);if(k3Timer)clearInterval(k3Timer)});
 </script>
+
 </body></html>
