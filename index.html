@@ -249,7 +249,7 @@ let aviatorRecent=[];
 function aviatorBuild(){
   const old=el("aviatorArea");if(old)old.remove();
   const area=document.createElement("div");area.id="aviatorArea";area.className="aviator-box";
-  area.innerHTML='<div class="notice">শুধু ভার্চুয়াল ডেমো কয়েন। কোনো আসল টাকা, জমা বা উত্তোলন নেই।</div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#ff5268">✈ ROYAL FLIGHT</b><span style="color:#aaa;font-size:12px">DEMO MODE</span></div><div class="aviator-stage"><div id="aviatorMult1" class="aviator-mult">1.00x</div><div id="aviatorPlane1" class="aviator-plane">✈</div></div><div id="aviatorState1" class="aviator-state">বিমান প্রস্তুত হচ্ছে...</div><input id="aviatorBet" type="number" min="10" value="100" placeholder="ডেমো কয়েন"><div class="aviator-controls"><button id="aviatorStart1" type="button" disabled>অপেক্ষা করুন</button><button id="aviatorCash1" type="button" disabled style="background:linear-gradient(90deg,#ff354d,#a90022)">DEMO CASH OUT</button></div><div style="margin-top:15px;background:#19191f;padding:12px;border-radius:12px"><b>সাম্প্রতিক ফলাফল</b><div id="aviatorRecent" style="margin-top:10px;color:#ff7888">এখনো কোনো রাউন্ড নেই</div></div><p class="muted" style="color:#c9e7ff">প্রতি রাউন্ডে ১০ সেকেন্ড প্রস্তুতির সময়। ফ্লাইটের ফল ১০x–২০০x-এর মধ্যে ভার্চুয়াল র‍্যান্ডম ফলাফল।</p>';
+  area.innerHTML='<div class="notice">শুধু ভার্চুয়াল টাকা, জমা বা উত্তোলন।</div><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#ff5268">✈ ROYAL FLIGHT</b><span style="color:#aaa;font-size:12px">DEMO MODE</span></div><div class="aviator-stage"><div id="aviatorMult1" class="aviator-mult">1.00x</div><div id="aviatorPlane1" class="aviator-plane">✈</div></div><div id="aviatorState1" class="aviator-state">বিমান প্রস্তুত হচ্ছে...</div><input id="aviatorBet" type="number" min="10" value="100" placeholder="ডেমো কয়েন"><div class="aviator-controls"><button id="aviatorStart1" type="button" disabled>অপেক্ষা করুন</button><button id="aviatorCash1" type="button" disabled style="background:linear-gradient(90deg,#ff354d,#a90022)">DEMO CASH OUT</button></div><div style="margin-top:15px;background:#19191f;padding:12px;border-radius:12px"><b>সাম্প্রতিক ফলাফল</b><div id="aviatorRecent" style="margin-top:10px;color:#ff7888">এখনো কোনো রাউন্ড নেই</div></div><p class="muted" style="color:#c9e7ff">প্রতি রাউন্ডে ১০ সেকেন্ড প্রস্তুতির সময়। ফ্লাইটের ফল ১০x–২০০x-এর মধ্যে ভার্চুয়াল র‍্যান্ডম ফলাফল।</p>';
   el("gameDesc").after(area);
   el("aviatorStart1").onclick=()=>aviatorQueueBet();
   el("aviatorCash1").onclick=()=>aviatorCash(1);
@@ -307,7 +307,7 @@ async function aviatorStart(id){
   try{await saveBal(bal()-bet)}catch(e){el("aviatorState1").textContent=e.message;return}
   aviatorFlights[id]={bet,mult:1,crash:10+Math.random()*190,started:Date.now(),preview:false};
   el("aviatorStart1").disabled=true;el("aviatorStart1").textContent="বিমান উড়ছে…";el("aviatorCash1").disabled=false;
-  el("aviatorState1").textContent="বিমান উড়ছে—সময়মতো DEMO CASH OUT চাপুন";
+  el("aviatorState1").textContent="বিমান উড়ছে—সময়মতো CASH OUT চাপুন";
   if(!aviatorTimer)aviatorTimer=setInterval(aviatorTick,100);
 }
 function aviatorTick(){
